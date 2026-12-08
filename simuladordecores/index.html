@@ -54,14 +54,26 @@
   </aside>
   <div class="overlay" id="overlay"></div>
 
-<main class="color-veloz-page">
+<main class="color-veloz-page" id="colorVelozPage">
+
+  <!-- Aurora: manchas de luz que assumem a cor escolhida -->
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
   <!-- 1. Cabeçalho & Conceito -->
   <section class="color-hero-header">
     <div class="container">
-      <span class="badge-hero">Color Veloz Studio</span>
-      <h1>Encontre a cor ideal 
+      <span class="badge-hero"><i class="badge-dot"></i>Color Veloz Studio</span>
+      <h1>
+        <span class="w"><span style="--d:0">Encontre</span></span>
+        <span class="w"><span style="--d:1">a</span></span>
+        <span class="w"><span style="--d:2" class="grad-text">cor</span></span>
+        <span class="w"><span style="--d:3" class="grad-text">ideal</span></span>
         <br>
-        para o seu ambiente.</h1>
+        <span class="w"><span style="--d:4">para</span></span>
+        <span class="w"><span style="--d:5">o</span></span>
+        <span class="w"><span style="--d:6">seu</span></span>
+        <span class="w"><span style="--d:7">ambiente.</span></span>
+      </h1>
       <p>Escolher a cor ideal ficou mais simples. O Color Veloz utiliza a paleta oficial da Tintas Veloz e Inteligência Artificial para criar simulações realistas, permitindo visualizar o resultado no ambiente antes da aplicação da tinta.</p>
     </div>
   </section>
@@ -69,75 +81,161 @@
   <!-- 2. Metodologia em 3 passos -->
   <div class="color-onboarding">
     <div class="how-to-grid">
-      <div class="step-item">
+      <div class="step-item reveal" style="--r:0">
         <span class="step-number">01</span>
         <div class="step-icon-wrapper">
-          <!-- Troque o src abaixo pelo seu ícone (recomendado: 48x48px, fundo transparente) -->
           <img src="https://cdn-icons-png.flaticon.com/512/29/29860.png" alt="Ícone de paleta de cores">
         </div>
         <h4>Escolha a sua cor</h4>
+        <p>Navegue pelo leque oficial, filtre por família ou busque pelo nome.</p>
       </div>
 
-      <div class="step-item">
+      <div class="step-item reveal" style="--r:1">
         <span class="step-number">02</span>
         <div class="step-icon-wrapper">
           <img src="https://cdn-icons-png.flaticon.com/512/11865/11865338.png" alt="Ícone de seleção de cor">
         </div>
         <h4>Abra a I.A</h4>
+        <p>O ChatGPT abre com a cor já descrita, com nome, HEX e RGB.</p>
       </div>
 
-      <div class="step-item">
+      <div class="step-item reveal" style="--r:2">
         <span class="step-number">03</span>
         <div class="step-icon-wrapper">
           <img src="https://cdn-icons-png.flaticon.com/512/3342/3342176.png" alt="Ícone de inteligência artificial">
         </div>
         <h4>Cole a foto do seu ambiente</h4>
+        <p>Adicione a foto aqui e ela já vai copiada: é só colar no chat.</p>
       </div>
     </div>
   </div>
 
   <!-- 3. Interface do Simulador -->
   <div class="container">
-    <div class="color-card-main">
+    <div class="color-card-main reveal">
 
-      <!-- Lado Esquerdo: Leque de Cores agrupado -->
+      <!-- Lado Esquerdo: Leque de Cores -->
       <div class="color-config">
         <div class="config-header-row">
           <span class="step-tag">Leque de Cores Inteligente</span>
-          <span class="" id="colorsCounterTotal"></span>
+          <span class="counter-badge" id="colorsCounterTotal"></span>
         </div>
+
+        <div class="config-tools">
+          <label class="search-colors">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="colorSearch" placeholder="Buscar cor pelo nome..." autocomplete="off">
+          </label>
+        </div>
+        <div class="chips-wrap at-start" id="chipsWrap">
+          <button type="button" class="chips-arrow prev" id="chipsPrev" aria-label="Famílias anteriores"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="chips" id="familyChips" role="tablist" aria-label="Famílias de cor"></div>
+          <button type="button" class="chips-arrow next" id="chipsNext" aria-label="Próximas famílias"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+
         <div class="colors-wrapper" id="colorsContainer"></div>
+        <p class="empty-state" id="emptyState" hidden>Nenhuma cor encontrada. Tente outro nome ou família.</p>
       </div>
 
-      <!-- Lado Direito: Painel-tinta e Ações -->
+      <!-- Lado Direito: Quarto, leque de tons, foto e ações -->
       <div class="color-view" id="actionPanelAnchor">
+
+        <!-- Quarto de simulação: a parede é pintada ao vivo -->
+        <div class="room" id="room" aria-label="Pré-visualização ilustrativa da cor em um ambiente">
+          <div class="wall-layer base" id="wallBase"></div>
+          <div class="wall-layer fresh" id="wallFresh"></div>
+          <div class="room-light"></div>
+          <svg class="room-art" viewBox="0 0 400 250" aria-hidden="true">
+            <defs>
+              <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9bd93"/><stop offset="1" stop-color="#b8946a"/></linearGradient>
+              <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#f1f9ff"/></linearGradient>
+            </defs>
+            <rect y="170" width="400" height="80" fill="url(#gWood)"/>
+            <path d="M0 192H400M0 214H400M0 236H400" stroke="#a98456" stroke-opacity=".35" stroke-width="1.2"/>
+            <polygon points="60,172 150,172 240,250 30,250" fill="#fff" opacity=".2"/>
+            <rect y="163" width="400" height="9" fill="#fff" opacity=".93"/>
+            <rect y="172" width="400" height="3" fill="#000" opacity=".08"/>
+            <rect x="40" y="28" width="100" height="95" rx="3" fill="#fff"/>
+            <rect x="46" y="34" width="88" height="83" fill="url(#gSky)"/>
+            <path d="M90 34V117M46 75H134" stroke="#fff" stroke-width="4"/>
+            <rect x="205" y="34" width="64" height="48" fill="#fff" stroke="#2b2540" stroke-width="3"/>
+            <rect x="212" y="41" width="50" height="34" fill="#e8e2f6"/>
+            <circle cx="228" cy="55" r="7" fill="#6f42c1"/>
+            <path d="M212 70c10-12 18 4 28-6s14 2 22-3v14h-50z" fill="#4c2889" opacity=".85"/>
+            <ellipse cx="270" cy="222" rx="112" ry="17" fill="#f1ecfe" opacity=".9"/>
+            <ellipse cx="270" cy="173" rx="98" ry="5" fill="#000" opacity=".18"/>
+            <rect x="195" y="104" width="150" height="38" rx="13" fill="#5a5079"/>
+            <rect x="185" y="122" width="170" height="48" rx="13" fill="#4a4166"/>
+            <rect x="200" y="124" width="68" height="30" rx="9" fill="#6a5f8c"/>
+            <rect x="272" y="124" width="68" height="30" rx="9" fill="#6a5f8c"/>
+            <rect x="196" y="168" width="8" height="8" rx="2" fill="#2b2540"/>
+            <rect x="336" y="168" width="8" height="8" rx="2" fill="#2b2540"/>
+            <rect x="214" y="104" width="34" height="30" rx="8" fill="#f2ce5c" transform="rotate(-8 231 119)"/>
+            <path d="M372 62V170" stroke="#2b2540" stroke-width="3"/>
+            <polygon points="357,38 387,38 380,64 364,64" fill="#f2ce5c"/>
+            <ellipse cx="372" cy="171" rx="13" ry="3" fill="#2b2540"/>
+            <rect x="152" y="150" width="22" height="20" rx="3" fill="#b86b4b"/>
+            <ellipse cx="156" cy="138" rx="5" ry="14" fill="#3e7e60" transform="rotate(-24 156 138)"/>
+            <ellipse cx="163" cy="134" rx="5" ry="16" fill="#4c9a76"/>
+            <ellipse cx="170" cy="139" rx="5" ry="13" fill="#3e7e60" transform="rotate(24 170 139)"/>
+          </svg>
+          <span class="roller" id="roller"></span>
+          <span class="room-tag">Ilustração</span>
+        </div>
+
         <div class="canvas-panel" id="canvasPanel">
           <span class="status-label">Tom ativo, pronto para simular</span>
           <div class="status-preview-row">
             <div id="statusColorIndicator" class="status-indicator-circle"></div>
             <div class="status-text-meta">
               <h2 id="displayColorName">Selecione uma cor</h2>
-              <span id="displayColorHex">#000000</span>
+              <span><b id="displayColorHex">#000000</b> · <b id="displayColorRgb">0, 0, 0</b></span>
             </div>
+            <button type="button" class="mini-btn" id="copyHexBtn" title="Copiar código HEX">Copiar HEX</button>
+          </div>
+        </div>
+
+        <!-- Leque de tons da mesma família -->
+        <div class="fan-wrap">
+          <div class="fan-head">
+            <span class="fan-title">Leque de tons</span>
+            <span class="fan-family" id="fanFamily"></span>
+          </div>
+          <div class="fan" id="fan"></div>
+        </div>
+
+        <!-- Foto do ambiente -->
+        <div class="photssso-box" id="photoBox">
+          <input type="file" id="photoInput" accept="image/*" hidden>
+          <label class="dropz2one" id="dropzone" for="photoInput" tabindex="0">
+
+          </label>
+          <div class="phot222-preview" id="photoPreview" hidden>
+            <img id="photoImg" alt="Foto do seu ambiente">
+            <span class="photo-chip"><i id="photoChipDot"></i><em id="photoChipName"></em></span>
+            <button type="button" class="photo-remove" id="photoRemove" aria-label="Remover foto">×</button>
           </div>
         </div>
 
         <div class="action-area-veloz">
-          <button class="btn-action-veloz btn-chatgpt" onclick="openChatGPT()">
-            <!-- Troque o src abaixo pelo logo do ChatGPT (recomendado: 20x20px) -->
+          <button class="btn-action-veloz btn-chatgpt" id="btnChatGPT" onclick="openChatGPT()">
             <img src="https://static.vecteezy.com/system/resources/previews/022/227/367/non_2x/openai-chatgpt-logo-icon-free-png.png" alt="">
-            Simular no ChatGPT
+            <span id="btnChatGPTLabel">Simular no ChatGPT</span>
           </button>
-
-          <p class="action-hint">Ao abrir a IA, anexe a foto da sua parede na conversa e envie — a cor já estará descrita.</p>
-
+          <p class="action-hint" id="actionHint">Ao abrir a IA, anexe a foto da sua parede na conversa e envie — a cor já estará descrita.</p>
         </div>
       </div>
 
     </div>
   </div>
-</main>
 
+  <!-- Barra fixa (celular): a ação fica ao alcance sem rolar a página -->
+  <div class="mobile-cta" id="mobileCta">
+    <span class="mc-dot" id="mcDot"></span>
+    <div class="mc-text"><strong id="mcName"></strong><small id="mcHex"></small></div>
+    <button type="button" class="mc-btn" onclick="openChatGPT()">Simular</button>
+  </div>
+</main>
 
 <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
 <df-messenger
