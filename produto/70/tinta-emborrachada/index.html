@@ -9,38 +9,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
 </head>
   <body>
-  <header>
-    <div class="container">
-      <div class="header-top">
-        <img src="/assets/img/width_550.png" class="logo" alt="Veloz">
-        <div class="search-social">
-          <div class="search-bar">
-            <input type="text" id="inputBusca" placeholder="Pesquisar produtos...">
-          </div>
+<header class="site-header">
+    <div class="header-top-bar">
+      <div class="container">
+        <div class="header-card">
+          <a href="/index.html" class="logo-link">
+            <img src="/assets/img/width_550.png" class="logo" alt="Tintas Veloz">
+          </a>
+
+          <div class="search-social">
+            <div class="search-bar">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="text" id="inputBusca" placeholder="Pesquisar produtos...">
+            </div>
             <div class="social-links">
-          <span>Siga-nos</span>
-          <a href="https://www.instagram.com/tintasveloz"><img src="/assets/svg/instagram-icon-svgrepo-com.svg" class="social-icon" alt="Instagram"></a>
-          <a href="https://www.facebook.com/veloztintas"><img src="https://www.svgrepo.com/show/521654/facebook.svg" class="social-icon" alt="Facebook"></a>
+              <span>Siga-nos</span>
+              <a href="https://www.instagram.com/tintasveloz" target="_blank" rel="noopener noreferrer">
+                <img src="/assets/svg/instagram-icon-svgrepo-com.svg" class="social-icon" alt="Instagram">
+              </a>
+              <a href="https://www.facebook.com/veloztintas" target="_blank" rel="noopener noreferrer">
+                <img src="https://www.svgrepo.com/show/521654/facebook.svg" class="social-icon" alt="Facebook">
+              </a>
+              <a href="https://www.youtube.com/@Tintas_Veloz" target="_blank" rel="noopener noreferrer">
+                <img src="https://www.svgrepo.com/show/513089/youtube-168.svg" class="social-icon" alt="YouTube">
+              </a>
+            </div>
+
+          </div>
+
+          <button class="hamburger" id="openMenu" aria-label="Abrir menu">☰</button>
+          
         </div>
-        </div>
-        <button class="hamburger" id="openMenu">☰</button>
-      </div> 
-    </div> 
-    <div class="branco"> 
-    <nav class="nav-desktop">
-        <a  href="/index.html">Home</a> 
-        <a href="/index.html">História</a>
+      </div>
+      
+    </div>
+
+    <div class="branco">
+      <nav class="nav-desktop">
+        <a  href="/index.html">Home</a>
+        <a href="#">História</a>
         <a class="here" href="/produtos/index.html">Produtos</a>
-        <a href="/certificacoes/index.html">Certificações</a>
+        <a href="#">Certificações</a>
         <a href="#">Downloads</a>
-        <a href="/contato/index.html">Contato</a>
+        <a href="#">Contato</a>
         <a href="/lojaparceira/index.html">Loja parceira</a>
       </nav>
     </div>
-     <div class="page-indicator">
-    <div class="container">Produtos  - Tinta Emborrachada</div>
   </div>
+      <div class="page-indicator">
+      <div class="container">Produtos - Tinta Emborrachada</div>
+    </div>
   </header>
+
   <aside class="menu-mobile" id="menuMobile">
    
  <nav class="nav-mobile">
@@ -55,14 +75,16 @@
   </aside>
   <div class="overlay" id="overlay"></div>
   <main>
+
   <section class="produto">
+   
     <div class="banner-topo">
       <img src="https://i.postimg.cc/HnGhP7f6/Emborrachada-jpg.jpg" alt="Banner Produto">
     </div>
 
     <div class="linha-inferior">
       <div class="texto-produto-1">
-       
+                 
         <p>
           A Tinta Emborrachada Veloz é um produto de alta performance, formulado para proteger e tornar as superfícies impermeáveis. O seu alto poder de preenchimento proporciona uma cobertura mais completa e a sua excelente elasticidade permite acompanhar a dilatação e retração de micro trincas e/ou fissuras, combatendo e protegendo-as contra as infiltrações que ocorrem de fora para dentro.
 Seu acabamento semi acetinado permite uma lavabilidade, deixando as cores mais vibrantes e evitando o desbotamento precoce, proporcionando alta durabilidade. Seus componentes ativos e sua hidrorepelência previnem contra ações indesejadas do sol, chuvas, sereno, mofo, maresia, umidade do ar e demais intempéries.

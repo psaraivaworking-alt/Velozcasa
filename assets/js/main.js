@@ -36,51 +36,41 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("contextmenu", e => e.preventDefault());
 
    ========================================== */
-
-  document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
   const mosaicItems = document.querySelectorAll(".mosaic-custom-grid .mosaic-item");
   const productLists = document.querySelectorAll(".mosaic-products-area .products-list");
 
+  function activateMosaic(targetItem) {
+    if (!targetItem) return;
+
+    mosaicItems.forEach((item) => {
+      const isSelected = item === targetItem;
+      item.classList.toggle("active", isSelected);
+      item.setAttribute("aria-selected", String(isSelected));
+    });
+
+    const targetId = targetItem.getAttribute("data-target");
+    productLists.forEach((list) => {
+      list.classList.toggle("active", list.id === `prod-${targetId}`);
+    });
+  }
+
   mosaicItems.forEach((item) => {
-    item.addEventListener("click", function () {
-      // 1. Remove classe ativa de todas as imagens do mosaico
-      mosaicItems.forEach((i) => i.classList.remove("active"));
-      
-      // 2. Adiciona classe ativa na imagem clicada
-      this.classList.add("active");
+    item.setAttribute("role", "button");
+    item.setAttribute("tabindex", "0");
 
-      // 3. Pega o identificador do target
-      const targetId = this.getAttribute("data-target");
+    item.addEventListener("click", () => activateMosaic(item));
 
-      // 4. Esconde todas as listas de produtos
-      productLists.forEach((list) => list.classList.remove("active"));
-
-      // 5. Mostra apenas a lista correspondente
-      const targetList = document.getElementById(`prod-${targetId}`);
-      if (targetList) {
-        targetList.classList.add("active");
+    item.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        activateMosaic(item);
       }
     });
   });
-});
 
-indow.addEventListener("load", () => {
-    const imagens = [...document.images];
-
-    let i = 0;
-
-    function carregarProxima() {
-        if (i >= imagens.length) return;
-
-        const img = imagens[i++];
-        
-        if (img.src) {
-            const preload = new Image();
-            preload.src = img.src;
-        }
-
-        setTimeout(carregarProxima, 300);
-    }
-
-    carregarProxima();
+  // Garante sincronia inicial caso haja um item já marcado como .active no HTML
+  const initialActive =
+    document.querySelector(".mosaic-custom-grid .mosaic-item.active") || mosaicItems[0];
+  activateMosaic(initialActive);
 });

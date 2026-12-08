@@ -110,3 +110,51 @@ const fecharTudo = () => {
 
 if (btnFechar) btnFechar.addEventListener("click", fecharTudo);
 if (fundoEscuro) fundoEscuro.addEventListener("click", fecharTudo);
+
+
+/* ==========================================
+   ADICIONE NOVAS FUNÇÕES ABAIXO DESTA LINHA
+
+
+    function _0x3f2a(a){return a*2}
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+   ========================================== */
+document.addEventListener("DOMContentLoaded", function () {
+  const mosaicItems = document.querySelectorAll(".mosaic-custom-grid .mosaic-item");
+  const productLists = document.querySelectorAll(".mosaic-products-area .products-list");
+
+  function activateMosaic(targetItem) {
+    if (!targetItem) return;
+
+    mosaicItems.forEach((item) => {
+      const isSelected = item === targetItem;
+      item.classList.toggle("active", isSelected);
+      item.setAttribute("aria-selected", String(isSelected));
+    });
+
+    const targetId = targetItem.getAttribute("data-target");
+    productLists.forEach((list) => {
+      list.classList.toggle("active", list.id === `prod-${targetId}`);
+    });
+  }
+
+  mosaicItems.forEach((item) => {
+    item.setAttribute("role", "button");
+    item.setAttribute("tabindex", "0");
+
+    item.addEventListener("click", () => activateMosaic(item));
+
+    item.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        activateMosaic(item);
+      }
+    });
+  });
+
+  // Garante sincronia inicial caso haja um item já marcado como .active no HTML
+  const initialActive =
+    document.querySelector(".mosaic-custom-grid .mosaic-item.active") || mosaicItems[0];
+  activateMosaic(initialActive);
+});

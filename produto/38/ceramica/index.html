@@ -9,37 +9,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
 </head>
   <body>
-  <header>
-    <div class="container">
-      <div class="header-top">
-        <img src="/assets/img/width_550.png" class="logo" alt="Veloz">
-        <div class="search-social">
-          <div class="search-bar">
-            <input type="text" id="inputBusca" placeholder="Pesquisar produtos...">
-          </div>
+<header class="site-header">
+    <div class="header-top-bar">
+      <div class="container">
+        <div class="header-card">
+          <a href="/index.html" class="logo-link">
+            <img src="/assets/img/width_550.png" class="logo" alt="Tintas Veloz">
+          </a>
+
+          <div class="search-social">
+            <div class="search-bar">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="text" id="inputBusca" placeholder="Pesquisar produtos...">
+            </div>
             <div class="social-links">
-          <span>Siga-nos</span>
-          <a href="https://www.instagram.com/tintasveloz"><img src="/assets/svg/instagram-icon-svgrepo-com.svg" class="social-icon" alt="Instagram"></a>
-          <a href="https://www.facebook.com/veloztintas"><img src="https://www.svgrepo.com/show/521654/facebook.svg" class="social-icon" alt="Facebook"></a>
+              <span>Siga-nos</span>
+              <a href="https://www.instagram.com/tintasveloz" target="_blank" rel="noopener noreferrer">
+                <img src="/assets/svg/instagram-icon-svgrepo-com.svg" class="social-icon" alt="Instagram">
+              </a>
+              <a href="https://www.facebook.com/veloztintas" target="_blank" rel="noopener noreferrer">
+                <img src="https://www.svgrepo.com/show/521654/facebook.svg" class="social-icon" alt="Facebook">
+              </a>
+              <a href="https://www.youtube.com/@Tintas_Veloz" target="_blank" rel="noopener noreferrer">
+                <img src="https://www.svgrepo.com/show/513089/youtube-168.svg" class="social-icon" alt="YouTube">
+              </a>
+            </div>
+
+          </div>
+
+          <button class="hamburger" id="openMenu" aria-label="Abrir menu">☰</button>
+          
         </div>
-        </div>
-        <button class="hamburger" id="openMenu">☰</button>
-      </div> 
-    </div> 
-    <div class="branco"> 
+      </div>
+      
+    </div>
+
+    <div class="branco">
       <nav class="nav-desktop">
-        <a  href="/index.html">Home</a> 
-        <a href="/index.html">História</a>
+        <a  href="/index.html">Home</a>
+        <a href="#">História</a>
         <a class="here" href="/produtos/index.html">Produtos</a>
-        <a href="/certificacoes/index.html">Certificações</a>
+        <a href="#">Certificações</a>
         <a href="#">Downloads</a>
-        <a href="/contato/index.html">Contato</a>
+        <a href="#">Contato</a>
         <a href="/lojaparceira/index.html">Loja parceira</a>
       </nav>
     </div>
-     <div class="page-indicator">
-    <div class="container">Produtos  - Cerâmica</div>
   </div>
+      <div class="page-indicator">
+      <div class="container">Produtos - Cerâmica</div>
+    </div>
   </header>
   <aside class="menu-mobile" id="menuMobile">
    
