@@ -189,7 +189,7 @@
      ====================================================================== */
 
   const TEXTO =
-    'Aqui você consegue escolher o melhor produto para seu ambiente.';
+    '';
 
   const IMG = {
     paredes:
@@ -231,135 +231,137 @@
     desc: atributos || TEXTO
   });
 
-  const PRODUTOS = {
-    // --- PAREDES E TETOS ---
-    emborrachada: P(
-      'Emborrachada',
-      'Super Flexível  /Função Hidrorepelente / Resistente ao sol e chuva',
-      '#',
-      'https://i.postimg.cc/sD30gpx9/Emborrachada-3-6L-26.png'
-    ),
-    ceramica: P(
-      'Cerâmica',
-      'Atributo Cerâmica 1 / Atributo Cerâmica 2 / Atributo Cerâmica 3',
-      '#',
-      'https://i.postimg.cc/svTqV2Cr/Ceramica-3-6-L-26-(1).png'
-    ),
-    colore: P(
-      'Colore',
-      'Atributo Colore 1 / Atributo Colore 2 / Atributo Colore 3',
-      '/produto/1/colore-color-system/index.html',
-      'https://i.postimg.cc/nr1k8Ptg/Colore-3-6-26-(2).png'
-    ),
-    renoveFosco: P(
-      'Renove Fosco',
-      'Atributo Renove Fosco 1 / Atributo Renove Fosco 2 / Atributo Renove Fosco 3',
-      '/produtos/massa-corrida.html',
-      'https://i.postimg.cc/Ssgsw-6v7/Renove-Fosco-(2).png'
-    ),
-    renoveSemibrilho: P(
-      'Renove Semibrilho',
-      'Atributo Renove Semibrilho 1 / Atributo Renove Semibrilho 2 / Atributo Renove Semibrilho 3',
-      '/produtos/toque-de-seda.html',
-      'https://i.postimg.cc/ZRXRbbJZ/Renove-Semibrilho-(1).png'
-    ),
-    turbo: P(
-      'Turbo',
-      'Atributo Turbo 1 / Atributo Turbo 2 / Atributo Turbo 3',
-      '#',
-      'https://i.postimg.cc/QM9ZXpCQ/Turbo-26-(1).png'
-    ),
 
-    // --- MADEIRAS ---
-    vernizDuploFiltro: P(
-      'Verniz Duplo Filtro Solar e Marítimo',
-      'Atributo Verniz 1 / Atributo Verniz 2 / Atributo Verniz 3',
-      '#',
-      LATA
-    ),
-    seladorMadeira: P(
-      'Selador Madeira Concentrado e Acabamento',
-      'Atributo Selador 1 / Atributo Selador 2 / Atributo Selador 3',
-      '#',
-      LATA
-    ),
 
-    // --- METAIS ---
-    esmalteB52: P(
-      'Esmalte B-52',
-      'Atributo B-52 1 / Atributo B-52 2 / Atributo B-52 3',
-      '#',
-      LATA
-    ),
-    zarcao: P(
-      'Zarcão',
-      'Atributo Zarcão 1 / Atributo Zarcão 2 / Atributo Zarcão 3',
-      '#',
-      LATA
-    ),
-    esmalteMetalico: P(
-      'Esmalte Metálico Premium',
-      'Atributo Metálico 1 / Atributo Metálico 2 / Atributo Metálico 3',
-      '#',
-      LATA
-    ),
-    esmalteAgricola: P(
-      'Esmalte Sintético Agrícola',
-      'Atributo Agrícola 1 / Atributo Agrícola 2 / Atributo Agrícola 3',
-      '#',
-      LATA
-    ),
-    esmalteAltoBrilho: P(
-      'Esmalte Alto Brilho',
-      'Atributo Alto Brilho 1 / Atributo Alto Brilho 2 / Atributo Alto Brilho 3',
-      '#',
-      LATA
-    ),
-    galvetto: P(
-      'Galvetto',
-      'Atributo Galvetto 1 / Atributo Galvetto 2 / Atributo Galvetto 3',
-      '#',
-      LATA
-    ),
+const PRODUTOS = {
+  // --- PAREDES E TETOS ---
+  emborrachada: P(
+    'Emborrachada',
+    'Super Flexível / Função Hidrorepelente / Resistente ao sol e chuva',
+    '/produto/70/tinta-emborrachada/',
+    'https://i.postimg.cc/sD30gpx9/Emborrachada-3-6L-26.png'
+  ),
+  ceramica: P(
+    'Cerâmica',
+    'Impermeabiliza / Super resistente / Lavável',
+    '/produto/38/ceramica/',
+    'https://i.postimg.cc/svTqV2Cr/Ceramica-3-6-L-26-(1).png'
+  ),
+  colore: P(
+    'Colore',
+    'Máxima cobertura / Super resistente / Lavável',
+    '/produto/1/colore-color-system/',
+    'https://i.postimg.cc/nr1k8Ptg/Colore-3-6-26-(2).png'
+  ),
+  renoveFosco: P(
+    'Renove Fosco',
+    'Bom rendimento / Antimofo / Fácil aplicação',
+    '/produto/53/renove-fosco/',
+    'https://i.postimg.cc/Ssgsw-6v7/Renove-Fosco-(2).png'
+  ),
+  renoveSemibrilho: P(
+    'Renove Semibrilho',
+    'Bom rendimento / Antimofo / Fácil aplicação',
+    '/produto/9/renove-semibrilho/',
+    'https://i.postimg.cc/ZRXRbbJZ/Renove-Semibrilho-(1).png'
+  ),
+  turbo: P(
+    'Turbo',
+    'Bom rendimento / Ótima cobertura / Fácil aplicação',
+    '/produto/10/turbo/',
+    'https://i.postimg.cc/QM9ZXpCQ/Turbo-26-(1).png'
+  ),
 
-    // --- OUTRAS SUPERFÍCIES ---
-    outras1: P(
-      'Produto Outras 1',
-      'Atributo Outras 1A / Atributo Outras 1B / Atributo Outras 1C',
-      '#',
-      LATA
-    ),
-    outras2: P(
-      'Produto Outras 2',
-      'Atributo Outras 2A / Atributo Outras 2B / Atributo Outras 2C',
-      '#',
-      LATA
-    ),
-    outras3: P(
-      'Produto Outras 3',
-      'Atributo Outras 3A / Atributo Outras 3B / Atributo Outras 3C',
-      '#',
-      LATA
-    ),
-    outras4: P(
-      'Produto Outras 4',
-      'Atributo Outras 4A / Atributo Outras 4B / Atributo Outras 4C',
-      '#',
-      LATA
-    ),
-    outras5: P(
-      'Produto Outras 5',
-      'Atributo Outras 5A / Atributo Outras 5B / Atributo Outras 5C',
-      '#',
-      LATA
-    ),
-    outras6: P(
-      'Produto Outras 6',
-      'Atributo Outras 6A / Atributo Outras 6B / Atributo Outras 6C',
-      '#',
-      LATA
-    )
-  };
+  // --- MADEIRAS ---
+  vernizDuploFiltro: P(
+    'Verniz Duplo Filtro Solar e Marítimo',
+    'Secagem rápida / Ótimo alastramento / Fácil lixabilidade',
+    '/produto/21/verniz-duplo-filtro-solar-e-maritimo/',
+    'https://i.postimg.cc/GpKBPndh/Verniz-MAritimo-3-6L-(1).png'
+  ),
+  seladorMadeira: P(
+    'Selador Madeira Concentrado e Acabamento',
+    'Secagem rápida / Ótimo alastramento / Fácil lixabilidade',
+    '/produto/22/selador-madeira-concentrado-e-acabamento/',
+    'https://i.postimg.cc/t4HzR65B/Selamais-3-6l-26.png'
+  ),
+
+  // --- METAIS ---
+  esmalteB52: P(
+    'Esmalte B-52',
+    'Secagem rápida / Anticorrosivo / Brilho duradouro',
+    '/produto/8/esmalte-b-52/',
+    'https://i.postimg.cc/QxZ7c3TK/Esmalte-B52-3L.png'
+  ),
+  zarcao: P(
+    'Zarcão',
+    'Secagem rápida / Anticorrosivo / Fundo e acabamento',
+    '/produto/5/zarcao',
+    'https://i.postimg.cc/Fs05P2HY/Zarcao-3-L-26-(1)-(1).png'
+  ),
+  esmalteMetalico: P(
+    'Esmalte Metálico Premium',
+    'Secagem rápida / Anticorrosivo / Fundo e acabamento',
+    '/produto/55/esmalte-metalico/',
+    'https://i.postimg.cc/2SVz00MP/Esmalte-Metalicos-3-6l-26.png'
+  ),
+  esmalteAgricola: P(
+    'Esmalte Sintético Agrícola',
+    'Secagem rápida / Resistente ao sol e chuva / Pronto para uso',
+    '/produto/73/esmalte-agricola/',
+    'https://i.postimg.cc/8chW313D/Esmalte-Agricola-3-6l-(1).png'
+  ),
+  esmalteAltoBrilho: P(
+    'Esmalte Alto Brilho',
+    'Bom rendimento / Ótima cobertura / Fácil aplicação',
+    '/produto/11/esmalte-alto-brilho/',
+    'https://i.postimg.cc/Dynb03DN/Esmalte-Alto-Brilho-3-0L-26.png'
+  ),
+  galvetto: P(
+    'Galvetto',
+    'Secagem rápida / Resistente ao sol e chuva / Ótima aderência',
+    '/produto/58/galvetto-fundo-e-acabamento-p-galvanizado/',
+    'https://i.postimg.cc/NfKv15WD/Galvetto-3-6l-26.png'
+  ),
+
+  // --- OUTRAS SUPERFÍCIES ---
+  outras1: P(
+    'Produto Outras 1',
+    'Atributo Outras 1A / Atributo Outras 1B / Atributo Outras 1C',
+    '#',
+    LATA
+  ),
+  outras2: P(
+    'Produto Outras 2',
+    'Atributo Outras 2A / Atributo Outras 2B / Atributo Outras 2C',
+    '#',
+    LATA
+  ),
+  outras3: P(
+    'Produto Outras 3',
+    'Atributo Outras 3A / Atributo Outras 3B / Atributo Outras 3C',
+    '#',
+    LATA
+  ),
+  outras4: P(
+    'Produto Outras 4',
+    'Atributo Outras 4A / Atributo Outras 4B / Atributo Outras 4C',
+    '#',
+    LATA
+  ),
+  outras5: P(
+    'Produto Outras 5',
+    'Atributo Outras 5A / Atributo Outras 5B / Atributo Outras 5C',
+    '#',
+    LATA
+  ),
+  outras6: P(
+    'Produto Outras 6',
+    'Atributo Outras 6A / Atributo Outras 6B / Atributo Outras 6C',
+    '#',
+    LATA
+  )
+};
 
 
   /* ----------------------------------------------------------------------
