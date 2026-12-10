@@ -74,3 +74,5 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelector(".mosaic-custom-grid .mosaic-item.active") || mosaicItems[0];
   activateMosaic(initialActive);
 });
+
+

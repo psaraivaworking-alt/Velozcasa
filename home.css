@@ -1,0 +1,499 @@
+/* =========================================================================
+   home.css — novo <main> da home (Tintas Veloz)
+   Tudo escopado em .vm-main, então não mexe em header, menu mobile e footer.
+   Fonte: Exo 2 (só dentro do main). Para usar no site todo, troque
+   'Noto Sans JP' por 'Exo 2' na regra "* { font-family }" do style.css.
+   ========================================================================= */
+
+.vm-main {
+  --vm-ink: #2b2b30;
+  --vm-muted: #5b5b63;
+  --vm-card: #e4e4e8;
+  --vm-ease: cubic-bezier(.22, 1, .36, 1);
+  --vm-pop: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.vm-main,
+.vm-main * {
+  font-family: 'Exo 2', 'Noto Sans JP', sans-serif;
+}
+
+/* :where() zera a especificidade, assim o reset não sobrescreve as classes dos botões */
+:where(.vm-main) button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* =========================================================================
+   1) CARROSSEL DO BANNER
+   ========================================================================= */
+.vm-hero {
+  width: 90%;
+  max-width: 1200px;
+  /* 155px = altura do header fixo; +24px de respiro */
+  margin: calc(155px + 24px) auto 0;
+}
+
+.vm-hero__viewport {
+  position: relative;
+  aspect-ratio: 4 / 1;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #d9d9de;
+  box-shadow: 0 18px 40px rgba(40, 0, 60, .12);
+}
+
+.vm-hero__slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.1s ease, visibility 0s linear 1.1s;
+}
+
+.vm-hero__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+  transition: opacity 1.1s ease, visibility 0s;
+}
+
+.vm-hero__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.05);
+  transition: transform 0s;
+}
+
+.vm-hero__slide.is-active img {
+  transform: scale(1);
+  transition: transform 7s linear;
+}
+
+.vm-hero__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  margin-top: -21px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .78);
+  color: var(--roxo-veloz);
+  font-size: 28px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity .3s, background .3s, color .3s;
+}
+
+.vm-hero__nav--prev { left: 14px; }
+.vm-hero__nav--next { right: 14px; }
+.vm-hero__viewport:hover .vm-hero__nav,
+.vm-hero__nav:focus-visible { opacity: 1; }
+.vm-hero__nav:hover { background: var(--roxo-veloz); color: #fff; }
+
+.vm-hero__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.vm-hero__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .6);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+  transition: width .4s var(--vm-ease), background .3s;
+}
+
+.vm-hero__dot.is-active {
+  width: 28px;
+  background: #fff;
+}
+
+/* =========================================================================
+   2) PARA CADA AMBIENTE, UMA SOLUÇÃO
+   ========================================================================= */
+.vm-ambientes {
+  width: 90%;
+  max-width: 1200px;
+  margin: 56px auto 90px;
+}
+
+.vm-stage {
+  position: relative;
+  display: grid;
+  background: var(--vm-card);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: height .7s var(--vm-ease);
+}
+
+/* Todas as cenas ocupam a mesma célula; só a ativa aparece */
+.vm-scene {
+  grid-area: 1 / 1;
+  align-self: start;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  min-height: 440px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.vm-scene.is-active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.vm-scene--3 { grid-template-columns: 1fr 30%; }
+
+.vm-scene__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 56px);
+  min-width: 0;
+}
+
+.vm-scene__art {
+  --gap: 3px;
+  display: flex;
+  gap: var(--gap);
+  padding: 14px 20px 0 0;
+  min-width: 0;
+}
+
+/* ---------- Textos ---------- */
+.vm-title {
+  font-size: clamp(34px, 4.6vw, 60px);
+  line-height: 1.04;
+  color: var(--vm-ink);
+  letter-spacing: -.5px;
+}
+
+.vm-title .vm-light { font-weight: 300; }
+.vm-title strong { font-weight: 800; }
+
+.vm-lead {
+  margin-top: 20px;
+  max-width: 300px;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.3;
+  color: var(--vm-muted);
+}
+
+.vm-crumb {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--roxo-veloz);
+}
+
+.vm-ask {
+  margin-top: 34px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--vm-muted);
+}
+
+.vm-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.vm-choice {
+  padding: 11px 26px;
+  border-radius: 6px;
+  background: #d2d2d8;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--vm-ink);
+  transition: background .25s, color .25s, transform .25s var(--vm-pop);
+}
+
+.vm-choice:hover,
+.vm-choice:focus-visible {
+  background: var(--roxo-veloz);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Entrada suave dos textos (usa --r definido pelo JS) */
+.vm-rise {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.vm-scene.is-in .vm-rise {
+  opacity: 1;
+  transform: none;
+  transition: opacity .7s ease, transform .8s var(--vm-ease);
+  transition-delay: calc(var(--r, 0) * 90ms + 250ms);
+}
+
+/* ---------- Bandeiras e painéis (formato do designer) ---------- */
+.vm-shape {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: stretch;
+  display: block;
+  overflow: hidden;
+  background: #8a8a92;
+  color: #fff;
+  text-align: left;
+  clip-path: url(#vmShape);
+  -webkit-clip-path: url(#vmShape);
+}
+
+.vm-shape img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--vm-ease);
+}
+
+.vm-shape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(20, 20, 26, .72), rgba(20, 20, 26, 0) 42%);
+}
+
+.vm-shape__label {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+  right: 10px;
+  font-weight: 700;
+  font-size: clamp(13px, 1.45vw, 20px);
+  line-height: 1.1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+}
+
+.vm-shape--panel .vm-shape__label { font-size: clamp(16px, 1.9vw, 26px); }
+
+button.vm-shape:hover img,
+button.vm-shape:focus-visible img { transform: scale(1.08); }
+
+/* Título sempre branco (o reset `.vm-main button { color: inherit }`
+   estava deixando o texto dos botões escuro) */
+.vm-main .vm-shape,
+.vm-main .vm-shape__label { color: #fff; }
+
+/* Com 3 opções (Metais) os painéis ficam mais estreitos */
+.vm-scene__art[data-count="3"] .vm-shape--panel .vm-shape__label {
+  font-size: clamp(12px, 1.7vw, 22px);
+  overflow-wrap: anywhere;
+}
+
+button.vm-shape:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -8px;
+}
+
+/* ---------- Leque: entram da direita para a esquerda ---------- */
+.vm-fan {
+  transform-origin: 50% 100%;
+  transform:
+    translateX(calc((var(--n) - 1 - var(--i)) * (100% + var(--gap))))
+    rotate(calc((var(--n) - 1 - var(--i)) * 7deg));
+  opacity: 0;
+  transition: transform .6s cubic-bezier(.55, 0, .75, .3), opacity .4s ease;
+  transition-delay: calc(var(--i) * 55ms);
+}
+
+.vm-scene.is-in .vm-fan {
+  transform: none;
+  opacity: 1;
+  transition: transform 1.1s var(--vm-ease), opacity .6s ease;
+  transition-delay: calc((var(--n) - 1 - var(--i)) * 100ms + 150ms);
+}
+
+/* peça escolhida: fica parada enquanto as outras saem */
+.vm-fan.keep {
+  transform: none;
+  opacity: 1;
+  transition: none;
+}
+
+/* ---------- Cena 3: produtos ---------- */
+.vm-products {
+  justify-content: flex-start;
+  gap: 4px;
+  padding-right: 24px;
+}
+
+.vm-products .vm-lead { margin-top: 0; max-width: 360px; font-size: 15px; }
+
+.vm-group { margin-top: 22px; }
+
+.vm-group__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vm-ink);
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--vm-ink);
+}
+
+.vm-group__items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+/* Produtos "nascendo" um por um (usa --k definido pelo JS) */
+.vm-prod {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--vm-ink);
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(28px) scale(.35) rotate(-8deg);
+  transform-origin: 50% 100%;
+  transition: transform .35s ease, opacity .25s ease;
+  transition-delay: calc((5 - var(--k)) * 35ms);
+}
+
+.vm-scene.is-in .vm-prod {
+  opacity: 1;
+  transform: none;
+  transition: transform .9s var(--vm-pop), opacity .4s ease;
+  transition-delay: calc(var(--k) * 150ms + 500ms);
+}
+
+/* Caixa de tamanho fixo: reserva o espaço antes da imagem chegar (sem "pulo")
+   e acomoda latas de formatos diferentes (a imagem encaixa sem cortar,
+   apoiada na base). */
+.vm-prod__img {
+  flex: 0 0 74px;
+  width: 74px;
+  aspect-ratio: 5 / 6;
+  border-radius: 10px;
+  transition: transform .4s var(--vm-pop), background .3s;
+}
+
+.vm-prod__img.is-loading { background: rgba(0, 0, 0, .05); }
+.vm-prod__img.is-broken img { visibility: hidden; }
+
+.vm-prod__img img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .18));
+}
+
+.vm-prod:hover .vm-prod__img,
+.vm-prod:focus-visible .vm-prod__img { transform: translateY(-6px) scale(1.07) rotate(-2deg); }
+
+.vm-prod__txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.vm-prod__txt strong { font-size: 14px; font-weight: 700; }
+.vm-prod__txt small { font-size: 11px; line-height: 1.25; color: var(--vm-muted); }
+
+/* ---------- Voltar ---------- */
+.vm-back {
+  position: absolute;
+  right: 26px;
+  bottom: 10px;
+  z-index: 6;
+  padding: 6px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #55555d;
+  transition: color .25s, transform .25s var(--vm-ease);
+}
+
+.vm-back[hidden] { display: none; }
+.vm-back:hover { color: var(--roxo-veloz); transform: translateX(-4px); }
+
+/* =========================================================================
+   RESPONSIVO
+   ========================================================================= */
+@media (max-width: 900px) {
+  .vm-hero__viewport { aspect-ratio: 2.4 / 1; border-radius: 16px; }
+  .vm-hero__nav { display: none; }
+
+  .vm-ambientes { margin: 36px auto 70px; }
+  .vm-stage { border-radius: 18px; }
+
+  .vm-scene,
+  .vm-scene--3 {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .vm-scene__text { padding: 28px 22px 20px; }
+  .vm-lead { max-width: none; }
+
+  .vm-scene__art {
+    --gap: 4px;
+    height: 300px;
+    padding: 0 16px;
+  }
+
+  .vm-scene--2,
+  .vm-scene--3 { padding-bottom: 46px; }
+
+  .vm-back { right: 18px; bottom: 8px; }
+
+  /* Cena 3: o painel escolhido vira uma faixa no topo, produtos embaixo */
+  .vm-scene--3 .vm-scene__art--solo {
+    order: -1;
+    height: 150px;
+    padding: 0;
+  }
+
+  .vm-scene--3 .vm-shape {
+    clip-path: none;
+    -webkit-clip-path: none;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .vm-products { padding: 8px 22px 20px; }
+  .vm-products .vm-lead { display: none; }
+}
+
+@media (max-width: 600px) {
+  .vm-group__items { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+  .vm-prod { flex-direction: column; text-align: center; gap: 6px; }
+  .vm-prod__img { flex-basis: auto; width: 58px; }
+  .vm-prod__txt small { display: none; }
+
+  .vm-shape__label { top: 10px; left: 8px; right: 4px; font-size: 12px; }
+  .vm-shape--panel .vm-shape__label { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-main *,
+  .vm-main *::after {
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+}

@@ -6,12 +6,43 @@
   <title>Tintas Veloz | Química e Solventes</title>
   <link rel="icon" type="image/x-icon" href="/assets/img/LogoVeloz.jpeg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/home.css">
+
+  <!-- Scripts -->
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/home.js" defer></script>
 </head>
 
+<script>
+  window.addEventListener("load", () => {
+    const imagens = [...document.images];
 
+    let i = 0;
+
+    function carregarProxima() {
+        if (i >= imagens.length) return;
+
+        const img = imagens[i++];
+        
+        if (img.src) {
+            const preload = new Image();
+            preload.src = img.src;
+        }
+
+        setTimeout(carregarProxima, 300);
+    }
+
+    carregarProxima();
+});
+</script>
 <body>
  <header class="site-header">
     <div class="header-top-bar">
@@ -50,9 +81,12 @@
 
     <div class="branco">
       <nav class="nav-desktop">
-        <a  href="/index.html">Home</a>
+        <a
+        
+        class="here"
+        href="/index.html">Home</a>
         <a href="#">História</a>
-        <a class="here" href="/produtos/index.html">Produtos</a>
+        <a  href="/produtos/index.html">Produtos</a>
         <a href="#">Certificações</a>
         <a href="#">Downloads</a>
         <a href="#">Contato</a>
@@ -78,147 +112,89 @@
   <div class="overlay" id="overlay"></div>
 
 
-  <main>
-    <section class="hero-clean">
-      <img src="https://i.postimg.cc/FFgjG7hJ/Whats-App-Image-2026-01-19-at-15-27-58.jpg" alt="Banner Tintas Veloz">
-    </section>
+<main class="vm-main">
 
-    <section class="mosaic-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="badge">Especialidades</span>
-          <h2>Para cada ambiente, uma solução</h2>
-          <div class="line-detail"></div>
+  <!-- Molde das bandeiras (clip-path). Não apagar. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="vmShape" clipPathUnits="objectBoundingBox">
+        <path d="M0,0.055 Q0,0 0.13,0 H0.87 Q1,0 1,0.055 V0.66 Q1,0.715 0.9,0.74 L0,1 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- ===================== CARROSSEL DO BANNER =====================
+       Para cada slide: troque o href (link ao clicar) e o src da imagem.
+       Para ter mais slides, é só copiar um bloco <a class="vm-hero__slide">. -->
+  <section class="vm-hero" aria-roledescription="carrossel" aria-label="Destaques Tintas Veloz">
+    <div class="vm-hero__viewport">
+
+      <a class="vm-hero__slide is-active" href="/produto/1/colore-color-system/index.html">
+        <img src="https://i.postimg.cc/FFgjG7hJ/Whats-App-Image-2026-01-19-at-15-27-58.jpg"
+             alt="A tinta Premium que supera expectativas. Colore, 24 cores prontas para você">
+      </a>
+
+      <a class="vm-hero__slide" href="/produtos/index.html">
+        <img src="https://i.postimg.cc/FFgjG7hJ/Whats-App-Image-2026-01-19-at-15-27-58.jpg"
+             alt="Banner Tintas Veloz 2" loading="lazy">
+      </a>
+
+      <a class="vm-hero__slide" href="/lojaparceira/index.html">
+        <img src="https://i.postimg.cc/FFgjG7hJ/Whats-App-Image-2026-01-19-at-15-27-58.jpg"
+             alt="Banner Tintas Veloz 3" loading="lazy">
+      </a>
+
+      <button type="button" class="vm-hero__nav vm-hero__nav--prev" aria-label="Banner anterior">‹</button>
+      <button type="button" class="vm-hero__nav vm-hero__nav--next" aria-label="Próximo banner">›</button>
+      <div class="vm-hero__dots"></div>
+    </div>
+  </section>
+
+
+  <!-- ===================== PARA CADA AMBIENTE, UMA SOLUÇÃO =====================
+       Cena 1: bandeiras  ->  Cena 2: Exterior / Interior  ->  Cena 3: linhas e produtos
+       As imagens, nomes, linhas e links dos produtos ficam no topo do home.js (const DATA). -->
+  <section class="vm-ambientes" id="ambientes" aria-labelledby="vmTitulo">
+    <div class="vm-stage" id="vmStage">
+
+      <!-- CENA 1 -->
+      <div class="vm-scene" data-scene="1">
+        <div class="vm-scene__text">
+          <h2 class="vm-title vm-rise" id="vmTitulo">
+            <span class="vm-light">Para cada</span>
+            <strong>ambiente</strong>
+            <span class="vm-light">uma</span>
+            <strong>solução.</strong>
+          </h2>
+          <p class="vm-lead vm-rise">Aqui você consegue escolher o melhor produto para seu ambiente.</p>
         </div>
-
-        <div class="mosaic-custom-grid">
-
-          <div class="mosaic-item item-01 active" data-target="paredes"
-            style="background-image: url('https://i.postimg.cc/yBt5GN0J/5a5bd2f7df9f69ec5b60de5e371cca7d.jpg');">
-            <div class="mosaic-overlay">
-              <h3>Paredes Internas</h3>
-              <p>Produtos perfeitos para seu ambiente</p>
-            </div>
-          </div>
-
-          <div class="mosaic-item item-02" data-target="fachadas"
-            style="background-image: url('https://i.postimg.cc/Px8000tS/bc2dae337abd2b9a297e1fc88d73a822.jpg');">
-            <div class="mosaic-overlay">
-              <h3>Fachadas</h3>
-            </div>
-          </div>
-
-          <div class="mosaic-item item-03" data-target="pedras"
-            style="background-image: url('https://i.postimg.cc/DyYdb0rN/4d0281263dd657e6d830ebfd4b98c89c.jpg');">
-            <div class="mosaic-overlay">
-              <h3>Pedras e Pisos</h3>
-            </div>
-          </div>
-
-          <div class="mosaic-products-area">
-
-            <div class="products-list active" id="prod-paredes">
-              <h4>Indicados para Paredes</h4>
-              <div class="products-wrapper">
-                <a href="/produto/1/colore-color-system/index.html" class="product-link-item">Colore</a>
-                <a href="/produtos/toque-de-seda.html" class="product-link-item">Renove Semibrilho</a>
-                <a href="/produtos/massa-corrida.html" class="product-link-item">Renove Fosco</a>
-              </div>
-            </div>
-
-            <div class="products-list" id="prod-fachadas">
-              <h4>Indicados para Fachadas</h4>
-              <div class="products-wrapper">
-                <a href="/produtos/emborrachada.html" class="product-link-item">Tinta Emborrachada</a>
-                <a href="/produtos/acrilico-total.html" class="product-link-item">Acrílico Total Proteção</a>
-                <a href="/produtos/selador.html" class="product-link-item">Selador Acrílico</a>
-              </div>
-            </div>
-
-            <div class="products-list" id="prod-pedras">
-              <h4>Indicados para Pedras</h4>
-              <div class="products-wrapper">
-                <a href="/produtos/resina-impermeabilizante.html" class="product-link-item">Resina Acrílica Base
-                  Solvente</a>
-                <a href="/produtos/verniz-copal.html" class="product-link-item">Verniz Copal</a>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="color-studio">
-      <div class="container">
-        <div class="studio-card">
-
-          <div class="studio-visual">
-            <div class="visual-container">
-              <img src="https://i.postimg.cc/zfjbw4f4/Placa-para-a-Loja-Sistema-Tintometrico-Veloz.png" alt="Simulador"
-                class="studio-img-main" loading="lazy" class="studio-img-main">
-              <div class="color-orbit">
-                <div class="color-bubble c1"><span>Elegância Rústica</span></div>
-                <div class="color-bubble c2"><span>Safira</span></div>
-                <div class="color-bubble c3"><span>Rosa Capadócia</span></div>
-                <div class="color-bubble c4"><span>Amarelo Ouro</span></div>
-                <div class="color-bubble c5"><span>Verde Oliva</span></div>
-                <div class="color-bubble c6"><span>Branco Neve</span></div>
-                <div class="color-bubble c7"><span>Azul Marinho</span></div>
-                <div class="color-bubble c8"><span>Terracota</span></div>
-                <div class="color-bubble c9"><span>Grafite</span></div>
-                <div class="color-bubble c10"><span>Lavanda</span></div>
-                <div class="color-bubble c11"><span>Açai</span></div>
-                <div class="color-bubble c12"><span>Verde Água</span></div>
-              </div>
-            </div>
-            <div class="glow-effect"></div>
-          </div>
-
-          <div class="studio-text">
-            <span class="badge">Simulador Inteligente</span>
-            <h2>Cores oficias da <span class="text-purple"> Tintas Veloz .</span></h2>
-            <p>Use a Inteligência Artificial para escolher a cor ideal e visualize com precisão como ela ficará no seu
-              ambiente.</p>
-            <div class="studio-stats">
-              <div class="stat"><strong>+2000</strong><span>Tons</span></div>
-              <div class="stat"><strong>IA</strong><span>Realismo</span></div>
-            </div>
-            <a href="/simuladordecores/index.html"><button class="btn-studio">Abrir Experiência Digital</button></a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="partners-new-era">
-      <div class="partner-card store">
-
-        <div class="partner-bg"
-          style="background-image: url('https://i.postimg.cc/vmT9Ngyn/Whats-App-Image-2026-02-03-at-10-33-32.jpg');">
-        </div>
-        <div class="partner-info">
-          <h3>Onde encontrar</h3>
-          <p>Visite uma de nossas lojas parceiras e conheça nossos produtos.</p>
-          <a href="/lojaparceira/index.html" class="p-button">Ache a loja próxima</a>
-        </div>
+        <div class="vm-scene__art" id="vmFlags"></div>
       </div>
 
-      <div class="partner-card painter">
-        <div class="partner-bg"
-          style="background-image: url('https://i.postimg.cc/BZRMw1v9/Pintores-a-frente-de-casa-branca.png');"></div>
-        <div class="partner-info">
-          <h3>Pintores Veloz</h3>
-          <p>Profissionais qualificados para transformar seu projeto em realidade.</p>
-          <a target="_blank" href="https://pintorparceiroveloz.com.br/busca" class="p-button">Contratar Especialista</a>
+      <!-- CENA 2 -->
+      <div class="vm-scene vm-scene--2" data-scene="2">
+        <div class="vm-scene__text">
+          <p class="vm-crumb vm-rise" id="vmCrumb"></p>
+          <p class="vm-lead vm-rise">Aqui você consegue escolher o melhor produto para seu ambiente.</p>
+          <p class="vm-ask vm-rise" id="vmAsk">Escolha o ambiente a ser aplicada a tinta</p>
+          <div class="vm-choices vm-rise" id="vmChoices"><!-- botões gerados pelo home.js --></div>
         </div>
+        <div class="vm-scene__art" id="vmPanels"></div>
       </div>
-    </section>
-  </main>
 
+      <!-- CENA 3 -->
+      <div class="vm-scene vm-scene--3" data-scene="3">
+        <div class="vm-scene__text vm-products" id="vmProducts"></div>
+        <div class="vm-scene__art vm-scene__art--solo" id="vmSolo"></div>
+      </div>
 
+      <button type="button" class="vm-back" id="vmBack" hidden>
+        <span aria-hidden="true">←</span> Voltar
+      </button>
+    </div>
+  </section>
 
+</main>
 
 
 

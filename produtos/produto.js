@@ -119,6 +119,15 @@ if (fundoEscuro) fundoEscuro.addEventListener("click", fecharTudo);
     function _0x3f2a(a){return a*2}
 document.addEventListener("contextmenu", e => e.preventDefault());
 
+
+
+ Necessário o js puxar enquanto abre um, os outros produtos de img para colocar quando for rodar as
+ coisas necessárias, por exemplo, vou puxar outras fotos e app.
+
+  
+
+
+
    ========================================== */
 document.addEventListener("DOMContentLoaded", function () {
   const mosaicItems = document.querySelectorAll(".mosaic-custom-grid .mosaic-item");
