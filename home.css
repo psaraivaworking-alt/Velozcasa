@@ -1,8 +1,8 @@
+
 /* =========================================================================
    home.css — novo <main> da home (Tintas Veloz)
    Tudo escopado em .vm-main, então não mexe em header, menu mobile e footer.
-   Fonte: Exo 2 (só dentro do main). Para usar no site todo, troque
-   'Noto Sans JP' por 'Exo 2' na regra "* { font-family }" do style.css.
+   Fonte: Exo 2 (só dentro do main).
    ========================================================================= */
 
 .vm-main {
@@ -16,9 +16,11 @@
 .vm-main,
 .vm-main * {
   font-family: 'Exo 2', 'Noto Sans JP', sans-serif;
+  
 }
 
-/* :where() zera a especificidade, assim o reset não sobrescreve as classes dos botões */
+
+/* Reset dos botões */
 :where(.vm-main) button {
   font: inherit;
   color: inherit;
@@ -30,20 +32,21 @@
 /* =========================================================================
    1) CARROSSEL DO BANNER
    ========================================================================= */
+
 .vm-hero {
   width: 90%;
   max-width: 1200px;
-  /* 155px = altura do header fixo; +24px de respiro */
-  margin: calc(155px + 24px) auto 0;
+  /* 155px = referência da altura do header fixo */
+  margin: 134px auto 0;
 }
 
 .vm-hero__viewport {
   position: relative;
   aspect-ratio: 4 / 1;
-  border-radius: 22px;
+  border-radius: 0;
   overflow: hidden;
   background: #d9d9de;
-  box-shadow: 0 18px 40px rgba(40, 0, 60, .12);
+  box-shadow: none;
 }
 
 .vm-hero__slide {
@@ -96,9 +99,16 @@
 
 .vm-hero__nav--prev { left: 14px; }
 .vm-hero__nav--next { right: 14px; }
+
 .vm-hero__viewport:hover .vm-hero__nav,
-.vm-hero__nav:focus-visible { opacity: 1; }
-.vm-hero__nav:hover { background: var(--roxo-veloz); color: #fff; }
+.vm-hero__nav:focus-visible {
+  opacity: 1;
+}
+
+.vm-hero__nav:hover {
+  background: var(--roxo-veloz);
+  color: #fff;
+}
 
 .vm-hero__dots {
   position: absolute;
@@ -127,17 +137,18 @@
 /* =========================================================================
    2) PARA CADA AMBIENTE, UMA SOLUÇÃO
    ========================================================================= */
+
 .vm-ambientes {
   width: 90%;
   max-width: 1200px;
-  margin: 56px auto 90px;
+  margin: 0 auto;
 }
 
 .vm-stage {
   position: relative;
   display: grid;
   background: var(--vm-card);
-  border-radius: 24px;
+  border-radius: 0;
   overflow: hidden;
   transition: height .7s var(--vm-ease);
 }
@@ -158,7 +169,9 @@
   pointer-events: auto;
 }
 
-.vm-scene--3 { grid-template-columns: 1fr 30%; }
+.vm-scene--3 {
+  grid-template-columns: 1fr 30%;
+}
 
 .vm-scene__text {
   display: flex;
@@ -172,11 +185,12 @@
   --gap: 3px;
   display: flex;
   gap: var(--gap);
-  padding: 14px 20px 0 0;
+  padding: 15px;
   min-width: 0;
 }
 
 /* ---------- Textos ---------- */
+
 .vm-title {
   font-size: clamp(34px, 4.6vw, 60px);
   line-height: 1.04;
@@ -184,8 +198,13 @@
   letter-spacing: -.5px;
 }
 
-.vm-title .vm-light { font-weight: 300; }
-.vm-title strong { font-weight: 800; }
+.vm-title .vm-light {
+  font-weight: 100;
+}
+
+.vm-title strong {
+  font-weight: 500;
+}
 
 .vm-lead {
   margin-top: 20px;
@@ -196,12 +215,14 @@
 }
 
 .vm-crumb {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--roxo-veloz);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 90px;
+  color: var(--vm-ink);
 }
+
+/* ---------- Perguntas e escolhas ---------- */
 
 .vm-ask {
   margin-top: 34px;
@@ -234,7 +255,8 @@
   transform: translateY(-2px);
 }
 
-/* Entrada suave dos textos (usa --r definido pelo JS) */
+/* ---------- Entrada suave dos textos ---------- */
+
 .vm-rise {
   opacity: 0;
   transform: translateY(16px);
@@ -248,7 +270,10 @@
   transition-delay: calc(var(--r, 0) * 90ms + 250ms);
 }
 
-/* ---------- Bandeiras e painéis (formato do designer) ---------- */
+/* =========================================================================
+   3) BANDEIRAS E PAINÉIS
+   ========================================================================= */
+
 .vm-shape {
   position: relative;
   flex: 1 1 0;
@@ -277,7 +302,11 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(20, 20, 26, .72), rgba(20, 20, 26, 0) 42%);
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 20, 26, .72),
+    rgba(20, 20, 26, 0) 42%
+  );
 }
 
 .vm-shape__label {
@@ -292,17 +321,22 @@
   text-shadow: 0 2px 8px rgba(0, 0, 0, .3);
 }
 
-.vm-shape--panel .vm-shape__label { font-size: clamp(16px, 1.9vw, 26px); }
+.vm-shape--panel .vm-shape__label {
+  font-size: clamp(16px, 1.9vw, 26px);
+}
 
 button.vm-shape:hover img,
-button.vm-shape:focus-visible img { transform: scale(1.08); }
+button.vm-shape:focus-visible img {
+  transform: scale(1.08);
+}
 
-/* Título sempre branco (o reset `.vm-main button { color: inherit }`
-   estava deixando o texto dos botões escuro) */
+/* Título das bandeiras sempre branco */
 .vm-main .vm-shape,
-.vm-main .vm-shape__label { color: #fff; }
+.vm-main .vm-shape__label {
+  color: #fff;
+}
 
-/* Com 3 opções (Metais) os painéis ficam mais estreitos */
+/* Com 3 opções (Metais), os painéis ficam mais estreitos */
 .vm-scene__art[data-count="3"] .vm-shape--panel .vm-shape__label {
   font-size: clamp(12px, 1.7vw, 22px);
   overflow-wrap: anywhere;
@@ -313,7 +347,10 @@ button.vm-shape:focus-visible {
   outline-offset: -8px;
 }
 
-/* ---------- Leque: entram da direita para a esquerda ---------- */
+/* =========================================================================
+   4) ANIMAÇÃO DO LEQUE
+   ========================================================================= */
+
 .vm-fan {
   transform-origin: 50% 100%;
   transform:
@@ -331,23 +368,32 @@ button.vm-shape:focus-visible {
   transition-delay: calc((var(--n) - 1 - var(--i)) * 100ms + 150ms);
 }
 
-/* peça escolhida: fica parada enquanto as outras saem */
+/* Peça escolhida: fica parada enquanto as outras saem */
 .vm-fan.keep {
   transform: none;
   opacity: 1;
   transition: none;
 }
 
-/* ---------- Cena 3: produtos ---------- */
+/* =========================================================================
+   5) CENA 3 — PRODUTOS
+   ========================================================================= */
+
 .vm-products {
   justify-content: flex-start;
   gap: 4px;
   padding-right: 24px;
 }
 
-.vm-products .vm-lead { margin-top: 0; max-width: 360px; font-size: 15px; }
+.vm-products .vm-lead {
+  margin-top: 0;
+  max-width: 360px;
+  font-size: 15px;
+}
 
-.vm-group { margin-top: 22px; }
+.vm-group {
+  margin-top: 22px;
+}
 
 .vm-group__title {
   font-size: 14px;
@@ -364,7 +410,7 @@ button.vm-shape:focus-visible {
   margin-top: 14px;
 }
 
-/* Produtos "nascendo" um por um (usa --k definido pelo JS) */
+/* Produtos entrando um por um */
 .vm-prod {
   display: flex;
   align-items: center;
@@ -385,9 +431,7 @@ button.vm-shape:focus-visible {
   transition-delay: calc(var(--k) * 150ms + 500ms);
 }
 
-/* Caixa de tamanho fixo: reserva o espaço antes da imagem chegar (sem "pulo")
-   e acomoda latas de formatos diferentes (a imagem encaixa sem cortar,
-   apoiada na base). */
+/* Caixa de tamanho fixo para as imagens dos produtos */
 .vm-prod__img {
   flex: 0 0 74px;
   width: 74px;
@@ -396,8 +440,13 @@ button.vm-shape:focus-visible {
   transition: transform .4s var(--vm-pop), background .3s;
 }
 
-.vm-prod__img.is-loading { background: rgba(0, 0, 0, .05); }
-.vm-prod__img.is-broken img { visibility: hidden; }
+.vm-prod__img.is-loading {
+  background: rgba(0, 0, 0, .05);
+}
+
+.vm-prod__img.is-broken img {
+  visibility: hidden;
+}
 
 .vm-prod__img img {
   width: 100%;
@@ -409,13 +458,32 @@ button.vm-shape:focus-visible {
 }
 
 .vm-prod:hover .vm-prod__img,
-.vm-prod:focus-visible .vm-prod__img { transform: translateY(-6px) scale(1.07) rotate(-2deg); }
+.vm-prod:focus-visible .vm-prod__img {
+  transform: translateY(-6px) scale(1.07) rotate(-2deg);
+}
 
-.vm-prod__txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.vm-prod__txt strong { font-size: 14px; font-weight: 700; }
-.vm-prod__txt small { font-size: 11px; line-height: 1.25; color: var(--vm-muted); }
+.vm-prod__txt {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
 
-/* ---------- Voltar ---------- */
+.vm-prod__txt strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.vm-prod__txt small {
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--vm-muted);
+}
+
+/* =========================================================================
+   6) BOTÃO VOLTAR
+   ========================================================================= */
+
 .vm-back {
   position: absolute;
   right: 26px;
@@ -428,18 +496,53 @@ button.vm-shape:focus-visible {
   transition: color .25s, transform .25s var(--vm-ease);
 }
 
-.vm-back[hidden] { display: none; }
-.vm-back:hover { color: var(--roxo-veloz); transform: translateX(-4px); }
+.vm-back[hidden] {
+  display: none;
+}
+
+.vm-back:hover {
+  color: var(--roxo-veloz);
+  transform: translateX(-4px);
+}
 
 /* =========================================================================
-   RESPONSIVO
+   7) RESPONSIVO — TABLETS E CELULARES
    ========================================================================= */
-@media (max-width: 900px) {
-  .vm-hero__viewport { aspect-ratio: 2.4 / 1; border-radius: 16px; }
-  .vm-hero__nav { display: none; }
 
-  .vm-ambientes { margin: 36px auto 70px; }
-  .vm-stage { border-radius: 18px; }
+@media (max-width: 900px) {
+
+  .vm-hero {
+  width: 90%;
+  max-width: 1200px;
+  /* 155px = referência da altura do header fixo */
+  margin: 85px auto 0;
+}
+
+  .vm-hero__viewport {
+    aspect-ratio: 2.4 / 1;
+    border-radius: 0;
+  }
+
+  .vm-hero__nav {
+    display: none;
+  }
+
+  /* Mantém o banner e os ambientes colados */
+  .vm-ambientes {
+    margin: 0 auto;
+  }
+
+  .vm-stage {
+    border-radius: 0;
+  }
+
+  .vm-crumb {
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 0;
+    color: var(--vm-ink);
+  }
 
   .vm-scene,
   .vm-scene--3 {
@@ -447,51 +550,968 @@ button.vm-shape:focus-visible {
     min-height: 0;
   }
 
-  .vm-scene__text { padding: 28px 22px 20px; }
-  .vm-lead { max-width: none; }
+  .vm-scene__text {
+    padding: 28px 22px 20px;
+  }
+
+  .vm-lead {
+    max-width: none;
+  }
 
   .vm-scene__art {
     --gap: 4px;
     height: 300px;
-    padding: 0 16px;
+    padding: 15px;
   }
 
   .vm-scene--2,
-  .vm-scene--3 { padding-bottom: 46px; }
+  .vm-scene--3 {
+    padding-bottom: 46px;
+  }
 
-  .vm-back { right: 18px; bottom: 8px; }
+  .vm-back {
+    right: 18px;
+    bottom: 8px;
+  }
 
-  /* Cena 3: o painel escolhido vira uma faixa no topo, produtos embaixo */
+  /* Cena 3: painel escolhido no topo, produtos embaixo */
   .vm-scene--3 .vm-scene__art--solo {
     order: -1;
     height: 150px;
-    padding: 0;
+    padding: 15px;
   }
 
   .vm-scene--3 .vm-shape {
     clip-path: none;
     -webkit-clip-path: none;
-    border-radius: 18px 18px 0 0;
+    border-radius: 0;
   }
 
-  .vm-products { padding: 8px 22px 20px; }
-  .vm-products .vm-lead { display: none; }
+  .vm-products {
+    padding: 8px 22px 20px;
+  }
+
+  .vm-products .vm-lead {
+    display: none;
+  }
 }
+
+/* =========================================================================
+   8) RESPONSIVO — CELULARES
+   ========================================================================= */
 
 @media (max-width: 600px) {
-  .vm-group__items { grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
-  .vm-prod { flex-direction: column; text-align: center; gap: 6px; }
-  .vm-prod__img { flex-basis: auto; width: 58px; }
-  .vm-prod__txt small { display: none; }
+  .vm-group__items {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
 
-  .vm-shape__label { top: 10px; left: 8px; right: 4px; font-size: 12px; }
-  .vm-shape--panel .vm-shape__label { font-size: 16px; }
+  .vm-prod {
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+  }
+
+  .vm-prod__img {
+    flex-basis: auto;
+    width: 58px;
+  }
+
+  .vm-prod__txt small {
+    display: none;
+  }
+
+  .vm-shape__label {
+    top: 10px;
+    left: 8px;
+    right: 4px;
+    font-size: 12px;
+  }
+
+  .vm-shape--panel .vm-shape__label {
+    font-size: 16px;
+  }
 }
 
+/* =========================================================================
+   9) ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ========================================================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
   .vm-main *,
   .vm-main *::after {
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+}
+
+/* =========================================================================
+   velozcoloria.css — Seção "VelozColor IA · Catálogo Cores Prontas"
+   Tudo escopado em .vc (não mexe em header, menu, footer nem nas outras
+   seções da home). Fonte: Exo 2 (já carregada na home).
+   ========================================================================= */
+
+.vc {
+  --vc-roxo: #6b0c79;               /* fundo da cena 1 (igual ao PDF) */
+  --vc-bg: var(--vc-roxo);          /* muda conforme a família / o tom */
+  --vc-ink: #2b2b30;
+  --vc-ease: cubic-bezier(.22, 1, .36, 1);
+  --vc-pop: cubic-bezier(.34, 1.56, .64, 1);
+  --vc-pad: clamp(22px, 4vw, 48px); /* margem lateral interna */
+  --vc-right: 4.5%;                 /* margem direita da foto / quadro */
+
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.vc,
+.vc * {
+  font-family: 'Exo 2', sans-serif;
+  box-sizing: border-box;
+}
+
+:where(.vc) button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:where(.vc) h2,
+:where(.vc) h3,
+:where(.vc) h4,
+:where(.vc) p,
+:where(.vc) ol {
+  margin: 0;
+  padding: 0;
+}
+
+.vc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   1) PALCO (o fundo troca de cor suavemente)
+   ========================================================================= */
+
+.vc-stage {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  color: #fff;
+  background-color: var(--vc-bg);
+  transition: background-color .9s ease, height .7s var(--vc-ease);
+}
+
+/* Todas as cenas ocupam a mesma célula; só a ativa aparece */
+.vc-scene {
+  grid-area: 1 / 1;
+  align-self: start;
+  display: grid;
+  min-height: clamp(470px, 43vw, 520px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.vc-scene.is-active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.vc-scene--1 { grid-template-columns: 31% 1fr; }
+.vc-scene--2 { grid-template-columns: 36% 1fr; }
+.vc-scene--3 { grid-template-columns: 1fr 46%; }
+
+.vc-side {
+  padding: clamp(128px, 12.5vw, 150px) var(--vc-pad) 40px;
+  min-width: 0;
+}
+
+.vc-main {
+  min-width: 0;
+  padding: 62px var(--vc-right) 58px 0;
+}
+
+/* =========================================================================
+   2) MARCA E "CATÁLOGO CORES PRONTAS" (fixos)
+   ========================================================================= */
+
+.vc-brand {
+  position: absolute;
+  z-index: 5;
+  top: clamp(30px, 4.3vw, 52px);
+  left: var(--vc-pad);
+  pointer-events: none;
+}
+
+.vc-logo {
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1;
+  letter-spacing: -1.2px;
+  white-space: nowrap;
+}
+
+.vc-logo b    { font-weight: 700; }
+.vc-logo span { font-weight: 300; }
+
+.vc-bars {
+  display: flex;
+  gap: .22em;
+  margin: 5px 0 0 14%;
+  font-size: clamp(30px, 3.5vw, 46px);
+}
+
+.vc-bars i {
+  width: .2em;
+  height: .32em;
+  background: var(--c);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 78%);
+  transform-origin: 50% 0;
+  animation: vc-bar 1s var(--vc-pop) both;
+  animation-delay: calc(var(--b) * 55ms + 200ms);
+}
+
+.vc-bars i:nth-child(1)  { --b: 0;  --c: #1600dc; }
+.vc-bars i:nth-child(2)  { --b: 1;  --c: #7300df; }
+.vc-bars i:nth-child(3)  { --b: 2;  --c: #cf00e2; }
+.vc-bars i:nth-child(4)  { --b: 3;  --c: #e50099; }
+.vc-bars i:nth-child(5)  { --b: 4;  --c: #e8003e; }
+.vc-bars i:nth-child(6)  { --b: 5;  --c: #eb2300; }
+.vc-bars i:nth-child(7)  { --b: 6;  --c: #ee8300; }
+.vc-bars i:nth-child(8)  { --b: 7;  --c: #f0e800; }
+.vc-bars i:nth-child(9)  { --b: 8;  --c: #9af300; }
+.vc-bars i:nth-child(10) { --b: 9;  --c: #35f600; }
+.vc-bars i:nth-child(11) { --b: 10; --c: #00f92e; }
+.vc-bars i:nth-child(12) { --b: 11; --c: #00fc97; }
+.vc-bars i:nth-child(13) { --b: 12; --c: #00ffff; }
+
+@keyframes vc-bar {
+  from { transform: scaleY(0); opacity: 0; }
+  to   { transform: none;      opacity: 1; }
+}
+
+/* As barrinhas "respiram" quando a seção aparece */
+.vc.is-seen .vc-bars i {
+  animation: vc-bar 1s var(--vc-pop) both, vc-wave 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--b) * 55ms + 200ms), calc(var(--b) * 90ms + 1.4s);
+}
+
+@keyframes vc-wave {
+  0%, 70%, 100% { transform: none; }
+  80%           { transform: translateY(3px) scaleY(1.25); }
+}
+
+.vc-catalog {
+  position: absolute;
+  z-index: 5;
+  top: clamp(18px, 2.2vw, 26px);
+  right: var(--vc-right);
+  font-size: clamp(14px, 1.55vw, 20px);
+  font-weight: 300;
+  letter-spacing: -.2px;
+}
+
+.vc-catalog strong { font-weight: 700; }
+
+/* =========================================================================
+   3) TEXTOS
+   ========================================================================= */
+
+.vc-hook {
+  white-space: nowrap;
+  font-size: clamp(20px, 2.2vw, 29px);
+  font-weight: 300;
+  line-height: 1.08;
+}
+
+.vc-txt {
+  margin-top: 26px;
+  max-width: 255px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.vc-family {
+  font-size: clamp(46px, 5.8vw, 74px);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -1px;
+  margin-bottom: 18px;
+}
+
+.vc-family--sm {
+  font-size: clamp(40px, 4.4vw, 58px);
+  margin-bottom: 0;
+}
+
+.vc-steps {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  max-width: 290px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.vc-scene--2 .vc-txt { max-width: 290px; }
+
+.vc-sub {
+  font-size: clamp(16px, 1.7vw, 22px);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+/* Entrada suave dos textos */
+.vc-rise {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.vc-scene.is-in .vc-rise {
+  opacity: 1;
+  transform: none;
+  transition: opacity .7s ease, transform .8s var(--vc-ease);
+  transition-delay: calc(var(--r, 0) * 90ms + 200ms);
+}
+
+/* Quadros brancos entram crescendo */
+.vc-pop {
+  opacity: 0;
+  transform: translateY(20px) scale(.97);
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.vc-scene.is-in .vc-pop {
+  opacity: 1;
+  transform: none;
+  transition: opacity .6s ease, transform .9s var(--vc-ease);
+  transition-delay: .12s;
+}
+
+/* =========================================================================
+   4) BANDEIRA (molde usado nas famílias, nos tons e na cor escolhida)
+   ========================================================================= */
+
+.vc-flag {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 155 / 235;
+  background: var(--c, #ccc);
+  clip-path: url(#vcFlag);
+  -webkit-clip-path: url(#vcFlag);
+  color: #fff;
+}
+
+.vc-flag.is-light { color: var(--vc-ink); }
+
+/* Sombra fica no "pai", porque o clip-path corta box-shadow */
+.vc-shadow {
+  filter: drop-shadow(0 6px 7px rgba(0, 0, 0, .28));
+}
+
+/* =========================================================================
+   5) CENA 1 — FOTO + BANDEIRAS DAS FAMÍLIAS
+   ========================================================================= */
+
+.vc-art {
+  position: relative;
+  margin: 62px var(--vc-right) 0 0;
+  overflow: hidden;
+  /* Fundo genérico caso a foto não carregue */
+  background:
+    linear-gradient(180deg, #7fb2e6 0%, #b9d6ee 38%, #f3d79a 39%, #e9c27a 78%, #7aa35b 79%, #5c8a45 100%);
+}
+
+.vc-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 1.2s var(--vc-ease), opacity .6s ease;
+}
+
+.vc-scene--1.is-in .vc-photo {
+  transform: scale(1);
+  transition: transform 9s cubic-bezier(.2, .6, .3, 1), opacity .6s ease;
+}
+
+.vc-tabs {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  padding-right: 1px;
+}
+
+.vc-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin-left: -2.2%;
+  display: block;
+  text-align: center;
+  /* Bandeira "desenrola" de cima para baixo */
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform .45s cubic-bezier(.55, 0, .75, .3), opacity .3s ease;
+  transition-delay: calc((7 - var(--i)) * 40ms);
+}
+
+.vc-tab:first-child { margin-left: 0; }
+
+.vc-scene--1.is-in .vc-tab {
+  transform: none;
+  opacity: 1;
+  transition: transform 1s var(--vc-pop), opacity .4s ease;
+  transition-delay: calc(var(--i) * 85ms + 250ms);
+}
+
+/* Peça escolhida: fica parada enquanto as outras sobem */
+.vc-scene--1 .vc-tab.keep {
+  transform: translateY(10px);
+  opacity: 1;
+  transition: transform .4s var(--vc-ease);
+}
+
+.vc-tab .vc-flag {
+  transition: transform .45s var(--vc-pop);
+  transform-origin: 50% 0;
+}
+
+.vc-tab__label {
+  position: absolute;
+  top: 10%;
+  left: 4px;
+  right: 4px;
+  font-size: clamp(11px, 1.2vw, 15.5px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #fff;
+  pointer-events: none;
+}
+
+.vc-scene--1.is-in .vc-tab:hover .vc-flag,
+.vc-scene--1.is-in .vc-tab:focus-visible .vc-flag {
+  transform: scaleY(1.09);
+}
+
+.vc-scene--1.is-in .vc-tab:hover,
+.vc-scene--1.is-in .vc-tab:focus-visible {
+  z-index: 3;
+}
+
+.vc-tab:focus-visible { outline: none; }
+
+.vc-tab:focus-visible .vc-tab__label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* =========================================================================
+   6) CENA 2 — QUADRO DE TONS
+   ========================================================================= */
+
+.vc-board {
+  position: relative;
+  background: #fff;
+  padding: clamp(10px, 1.4vw, 16px);
+}
+
+.vc-tones {
+  --cols: 5;
+  --g: clamp(8px, 1.2vw, 14px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--g)) / var(--cols));
+  gap: var(--g);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.vc-tones::-webkit-scrollbar { display: none; }
+
+/* Poucos tons (ex.: resultado da busca): preenche linha por linha */
+.vc-tones.is-few {
+  grid-auto-flow: row;
+  grid-template-rows: none;
+  grid-template-columns: repeat(var(--cols), 1fr);
+}
+
+.vc-tone {
+  display: block;
+  scroll-snap-align: start;
+  padding: 0;
+  /* Tons nascendo um a um */
+  opacity: 0;
+  transform: translateY(26px) scale(.8) rotate(-5deg);
+  transform-origin: 50% 100%;
+  transition: transform .3s ease, opacity .2s ease;
+}
+
+.vc-scene--2.is-in .vc-tone {
+  opacity: 1;
+  transform: none;
+  transition: transform .8s var(--vc-pop), opacity .4s ease;
+  transition-delay: calc(var(--k) * 45ms + 300ms);
+}
+
+.vc-tone.keep {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.vc-tone .vc-flag {
+  filter: none;
+  transition: transform .4s var(--vc-pop);
+}
+
+/* Tons claros ganham um contorno leve para não sumirem no branco */
+.vc-tone__wrap {
+  display: block;
+  filter: drop-shadow(0 0 .6px rgba(0, 0, 0, .35)) drop-shadow(0 4px 6px rgba(0, 0, 0, .1));
+  transition: filter .3s;
+}
+
+.vc-scene--2.is-in .vc-tone:hover .vc-flag,
+.vc-scene--2.is-in .vc-tone:focus-visible .vc-flag {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.vc-tone:focus-visible { outline: none; }
+
+.vc-tone:focus-visible .vc-tone__wrap {
+  filter: drop-shadow(0 0 0 #000) drop-shadow(0 0 2px var(--vc-ink));
+}
+
+.vc-flag__txt {
+  position: absolute;
+  inset: 0 6% 30% 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.vc-flag__name {
+  font-size: clamp(11px, 1.15vw, 15px);
+  font-weight: 500;
+}
+
+.vc-flag__hex {
+  font-size: clamp(9.5px, .85vw, 11.5px);
+  font-weight: 600;
+  letter-spacing: .6px;
+  opacity: .8;
+}
+
+/* Setas do quadro (aparecem só quando há mais tons) */
+.vc-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  line-height: 1;
+  background: rgba(255, 255, 255, .95) !important;
+  color: var(--vc-ink) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+  transition: opacity .3s, transform .3s var(--vc-pop);
+}
+
+.vc-arrow--prev { left: -14px; }
+.vc-arrow--next { right: -14px; }
+
+.vc-arrow:hover { transform: scale(1.1); }
+
+.vc-board.at-start .vc-arrow--prev,
+.vc-board.at-end .vc-arrow--next,
+.vc-board.no-scroll .vc-arrow {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vc-empty {
+  padding: 40px 10px;
+  text-align: center;
+  color: var(--vc-ink);
+  font-size: 15px;
+}
+
+/* Busca por nome */
+.vc-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 18px;
+  margin-top: 10px;
+  font-size: clamp(13px, 1.2vw, 15.5px);
+}
+
+.vc-search input {
+  width: min(185px, 100%);
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: var(--vc-ink);
+  font-size: 14px;
+  outline: none;
+  transition: width .5s var(--vc-ease), box-shadow .3s;
+}
+
+.vc-search input:focus {
+  width: min(260px, 100%);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .35);
+}
+
+/* =========================================================================
+   7) CENA 3 — PRODUTOS + CARTÃO DO CHATGPT
+   ========================================================================= */
+
+.vc-side--wide {
+  padding-right: 18px;
+}
+
+.vc-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 30px;
+  margin-top: 2px;
+}
+
+.vc-line {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.vc-line__title {
+  font-size: clamp(13px, 1.3vw, 16px);
+  font-weight: 300;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid #fff;
+  white-space: nowrap;
+}
+
+.vc-line__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+}
+
+.vc-prod {
+  width: clamp(92px, 9.6vw, 120px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+  /* Produtos nascendo um a um */
+  opacity: 0;
+  transform: translateY(28px) scale(.4) rotate(-8deg);
+  transform-origin: 50% 100%;
+  transition: transform .3s ease, opacity .2s ease;
+}
+
+.vc-scene--3.is-in .vc-prod {
+  opacity: 1;
+  transform: none;
+  transition: transform .9s var(--vc-pop), opacity .4s ease;
+  transition-delay: calc(var(--k) * 140ms + 550ms);
+}
+
+.vc-prod__img {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 10px;
+  transition: transform .4s var(--vc-pop), background .3s;
+}
+
+.vc-prod__img.is-loading { background: rgba(255, 255, 255, .08); }
+.vc-prod__img.is-broken img { visibility: hidden; }
+
+.vc-prod__img img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .3));
+}
+
+.vc-prod:hover .vc-prod__img,
+.vc-prod:focus-visible .vc-prod__img {
+  transform: translateY(-6px) scale(1.06) rotate(-2deg);
+}
+
+.vc-prod:focus-visible { outline: none; }
+
+.vc-prod__txt {
+  align-self: stretch;
+  margin-top: 6px;
+  padding-left: 10%;
+  font-size: 11px;
+  line-height: 1.05;
+  font-weight: 300;
+}
+
+.vc-prod__txt strong {
+  display: block;
+  font-weight: 600;
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+/* Cartão branco */
+.vc-card {
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  gap: clamp(14px, 2vw, 24px);
+  align-items: start;
+  background: #fff;
+  color: var(--vc-ink);
+  padding: clamp(14px, 1.9vw, 22px) clamp(14px, 1.9vw, 22px) clamp(14px, 1.5vw, 18px);
+}
+
+.vc-chosen .vc-flag__name {
+  font-size: clamp(14px, 1.7vw, 22px);
+  font-weight: 400;
+}
+
+.vc-chosen .vc-flag__hex {
+  font-size: clamp(11px, 1vw, 13px);
+}
+
+.vc-card__txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.vc-card__txt h4 {
+  font-size: clamp(19px, 2.1vw, 28px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.3px;
+}
+
+.vc-card__txt p {
+  margin-top: clamp(10px, 1.5vw, 18px);
+  font-size: clamp(13.5px, 1.4vw, 18px);
+  font-weight: 300;
+  line-height: 1.22;
+}
+
+.vc-cta {
+  align-self: flex-end;
+  margin-top: 10px;
+  padding: 4px 18px;
+  border-radius: 8px;
+  border: 1px solid #c9c9cf !important;
+  background: #e3e3e6 !important;
+  color: var(--vc-ink) !important;
+  font-size: clamp(14px, 1.3vw, 17px) !important;
+  font-weight: 300 !important;
+  transition: background .25s, color .25s, border-color .25s, transform .3s var(--vc-pop);
+}
+
+.vc-cta:hover,
+.vc-cta:focus-visible {
+  background: var(--vc-bg) !important;
+  border-color: var(--vc-bg) !important;
+  color: #fff !important;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Pulso discreto chamando o clique */
+.vc-scene--3.is-in .vc-cta {
+  animation: vc-ping 2.4s ease-out 1.6s infinite;
+}
+
+@keyframes vc-ping {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 0, 0, .18); }
+  70%  { box-shadow: 0 0 0 10px rgba(0, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+
+/* =========================================================================
+   8) VOLTAR E AVISO
+   ========================================================================= */
+
+.vc-back {
+  position: absolute;
+  z-index: 6;
+  right: var(--vc-right);
+  bottom: 14px;
+  padding: 4px 2px;
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 300;
+  color: #fff;
+  transition: transform .25s var(--vc-ease), opacity .25s;
+}
+
+.vc-back[hidden] { display: none; }
+
+.vc-back:hover { transform: translateX(-4px); }
+
+.vc-toast {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  bottom: 18px;
+  max-width: min(460px, 90%);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(20, 20, 26, .92);
+  color: #fff;
+  font-size: 13.5px;
+  line-height: 1.3;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition: opacity .3s, transform .4s var(--vc-ease);
+}
+
+.vc-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =========================================================================
+   9) RESPONSIVO — TABLETS
+   ========================================================================= */
+
+@media (max-width: 900px) {
+
+  .vc { --vc-right: 22px; --vc-pad: 22px; }
+
+  .vc-scene,
+  .vc-scene--1,
+  .vc-scene--2,
+  .vc-scene--3 {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .vc-side {
+    padding: 112px var(--vc-pad) 22px;
+  }
+
+  .vc-txt,
+  .vc-steps,
+  .vc-scene--2 .vc-txt { max-width: none; }
+
+  .vc-main {
+    padding: 0 var(--vc-pad) 56px;
+  }
+
+  .vc-art {
+    margin: 0 var(--vc-pad);
+    height: 400px;
+  }
+
+  .vc-scene--1 { padding-bottom: 0; }
+
+  .vc-family { margin-bottom: 12px; }
+
+  .vc-steps { gap: 8px; }
+
+  .vc-side--wide { padding-bottom: 18px; }
+
+  .vc-catalog {
+    top: auto;
+    right: auto;
+    left: var(--vc-pad);
+    top: 92px;
+    font-size: 14px;
+  }
+
+  .vc-side { padding-top: 124px; }
+}
+
+/* =========================================================================
+   10) RESPONSIVO — CELULARES
+   ========================================================================= */
+
+@media (max-width: 600px) {
+
+  /* Bandeiras em 2 linhas de 4 sobre a foto */
+  .vc-art { height: 460px; }
+
+  .vc-hook { white-space: normal; }
+
+  .vc-tabs {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .vc-tab {
+    flex: 0 0 25%;
+    margin-left: 0;
+  }
+
+  .vc-tab:nth-child(n + 5) { margin-top: 4px; }
+
+  .vc-tab__label { font-size: 11.5px; top: 9%; }
+
+  .vc-tones { --cols: 3; }
+
+  .vc-arrow { display: none; }
+
+  .vc-search { justify-content: flex-start; }
+  .vc-search input,
+  .vc-search input:focus { width: 100%; height: 34px; }
+
+  .vc-card { grid-template-columns: 34% 1fr; }
+
+  .vc-lines { gap: 4px 18px; }
+
+  .vc-prod { width: 88px; }
+
+  .vc-prod__txt { padding-left: 0; text-align: center; }
+}
+
+/* =========================================================================
+   11) ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .vc *,
+  .vc *::before,
+  .vc *::after {
     transition-duration: .01ms !important;
     transition-delay: 0s !important;
     animation: none !important;

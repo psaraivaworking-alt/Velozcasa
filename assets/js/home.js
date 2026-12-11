@@ -1369,3 +1369,884 @@ const PRODUTOS = {
 
 })();
 
+/* =========================================================================
+   velozcoloria.js — Seção "VelozColor IA · Catálogo Cores Prontas"
+   1) Dados: famílias, cores (com HEX), produtos e cartelas
+   2) Cena 1: bandeiras das famílias
+   3) Cena 2: tons da família + busca por nome
+   4) Cena 3: cor escolhida + produtos onde ela existe + ChatGPT
+   5) Transições (FLIP), fundo que muda com o tom, carregamento leve
+   ========================================================================= */
+
+(() => {
+  'use strict';
+
+  /* ======================================================================
+     1. DADOS — ALTERE AQUI
+     ====================================================================== */
+
+  // Lata padrão (provisória) para produtos sem foto própria.
+  const LATA = 'https://i.postimg.cc/QCWXVbpy/1708646476-%284%29.png';
+
+  // Texto que aparece embaixo de cada lata (igual ao PDF).
+  const TEXTO_PRODUTO = 'Aqui você consegue escolher o melhor produto para seu ambiente.';
+
+  /* ----------------------------------------------------------------------
+     PRODUTOS
+     linha: título do grupo na cena 3 (ex.: 'Standard - Exterior').
+     Produtos com a mesma linha ficam juntos, embaixo do mesmo título.
+     ---------------------------------------------------------------------- */
+  const PRODUTOS = {
+    emborrachada: {
+      nome: 'Emborrachada',
+      linha: 'Premium - Exterior',
+      href: '/produto/70/tinta-emborrachada/',
+      img: 'https://i.postimg.cc/sD30gpx9/Emborrachada-3-6L-26.png'
+    },
+    colore: {
+      nome: 'Colore',
+      linha: 'Premium - Exterior e Interior',
+      href: '/produto/1/colore-color-system/',
+      img: 'https://i.postimg.cc/nr1k8Ptg/Colore-3-6-26-(2).png'
+    },
+    renoveFosco: {
+      nome: 'Renove Fosco',
+      linha: 'Standard - Exterior',
+      href: '/produto/53/renove-fosco/',
+      img: 'https://i.postimg.cc/Ssgsw-6v7/Renove-Fosco-(2).png'
+    },
+    renoveSemibrilho: {
+      nome: 'Renove Semibrilho',
+      linha: 'Standard - Exterior',
+      href: '/produto/9/renove-semibrilho/',
+      img: 'https://i.postimg.cc/ZRXRbbJZ/Renove-Semibrilho-(1).png'
+    },
+    turbo: {
+      nome: 'Turbo',
+      linha: 'Standard - Exterior',
+      href: '/produto/10/turbo/',
+      img: 'https://i.postimg.cc/QM9ZXpCQ/Turbo-26-(1).png'
+    },
+    destack: {
+      nome: 'Destack',
+      linha: 'Ecônomico - Interior',
+      href: '/produto/12/destack/',            // TODO: link da página do Destack
+      img: 'https://ik.imagekit.io/r5go3drjx/Destack%2026.png'             // TODO: foto da lata do Destack
+    },
+    novoLar: {
+      nome: 'Novo Lar',
+      linha: 'Ecônomico - Interior',
+      href: '/produto/13/novo-lar/',            // TODO: link da página do Novo Lar
+      img: 'https://ik.imagekit.io/r5go3drjx/Novo%20Lar%2026%20(2).png'             // TODO: foto da lata do Novo Lar
+    }
+  };
+
+  // Ordem dos grupos na cena 3.
+  const ORDEM_LINHAS = [
+    'Premium - Exterior',
+    'Premium - Exterior e Interior',
+    'Standard - Exterior e Interior',
+    'Ecônomico - Interior'
+  ];
+
+  /* ----------------------------------------------------------------------
+     CARTELAS -> PRODUTOS
+     Cada cor diz em quais cartelas está; a cartela diz quais produtos mostrar.
+     ---------------------------------------------------------------------- */
+  const CARTELAS = {
+    destack:      ['destack', 'novoLar'],                        // Destack e Novo Lar
+    renove:       ['renoveSemibrilho', 'renoveFosco', 'turbo'],  // Renove SB, Renove F e Turbo
+    colore:       ['colore'],                                    // Colore
+    emborrachada: ['emborrachada']                               // Tinta Emborrachada
+  };
+
+  /* ----------------------------------------------------------------------
+     FAMÍLIAS E CORES
+     ['Nome', '#HEX', 'cartelas onde a cor existe']
+     Separadas só pela tonalidade do HEX (do mais claro ao mais escuro).
+     Cores com o mesmo nome e mesmo HEX em várias cartelas viram uma só.
+     ---------------------------------------------------------------------- */
+  const FAMILIAS = [
+    { id: 'offwhites', nome: 'Off-Whites', cor: '#bbbdc0' },
+    { id: 'vermelhos', nome: 'Vermelhos',  cor: '#a25642' },
+    { id: 'laranjas',  nome: 'Laranjas',   cor: '#f5821f' },
+    { id: 'amarelos',  nome: 'Amarelos',   cor: '#ffc707' },
+    { id: 'verdes',    nome: 'Verdes',     cor: '#4fb848' },
+    { id: 'azuis',     nome: 'Azuis',      cor: '#3b64a8' },
+    { id: 'violetas',  nome: 'Violetas',   cor: '#9e76b4' },
+    { id: 'neutros',   nome: 'Neutros',    cor: '#ac8b78' }
+  ];
+
+  const CORES = {
+    offwhites: [
+   
+      ['Branco Polar', '#efeff0', 'emborrachada'],
+      ['Algodão Egípcio', '#efeff0', 'emborrachada'],
+      ['Branco Neve', '#ebebeb', 'colore, renove, destack'],
+      ['Marfim', '#f0ebc3', 'destack,renove'],
+      ['Pérola', '#eee7d4', 'destack,renove'],
+      ['Rosa Eterno', '#f2e1e3', 'renove'],
+      ['Pérola', '#ede8c8', 'emborrachada'],
+      ['Rosa Pálido', '#eed1df', 'destack,renove'],
+      ['Gelo Seco', '#dcdad7', 'destack'],
+      ['Palha', '#e0dbbc', 'emborrachada'],
+      ['Palha', '#d9d4c6', 'destack,renove'],
+      ['Marfim', '#d4d0b6', 'emborrachada'],
+      ['Branco Gelo', '#ccccc7', 'emborrachada'],
+      ['Branco Gelo', '#c0c0c0', 'renove'],
+      ['Branco Gelo', '#bebebe', 'destack,colore'],
+    ],
+    vermelhos: [
+      ['Rosa Bebê', '#e89ba4', 'destack,renove'],
+      ['Amora', '#dfa097', 'destack'],
+      ['Peroba', '#cc9e9d', 'emborrachada'],
+      ['Leveza', '#df8dae', 'destack'],
+      ['Rosa Plissê', '#bd93b2', 'emborrachada'],
+      ['Blush', '#c98ea0', 'renove'],
+      ['Rosa Sintonia', '#d78583', 'renove'],
+      ['Rosa Pink', '#c87bac', 'renove'],
+      ['Vermelho Veneza', '#d2786f', 'destack'],
+      ['Pitáia', '#d16a8b', 'renove'],
+      ['Vermelho Rubi', '#b4535e', 'destack'],
+      ['Rosa', '#905b90', 'renove'],
+      ['Licor Framboesa', '#a54a4f', 'emborrachada'],
+      ['Vermelho Amor', '#c13e3d', 'renove'],
+      ['Melancia', '#8d2a39', 'renove'],
+    ],
+    laranjas: [
+      ['Flor da Serra', '#e8bda9', 'renove'],
+      ['Pêssego', '#f3b994', 'renove'],
+      ['Pêssego', '#e3b794', 'destack'],
+      ['Salmão', '#dfb59a', 'destack'],
+      ['Salmão', '#df9e7c', 'renove'],
+      ['Cenoura', '#d67f34', 'renove'],
+      ['Cerâmica Natural', '#e3682b', 'emborrachada'],
+    ],
+    amarelos: [
+      ['Ipê Amarelo', '#fef19c', 'colore'],
+      ['Amarelo Canário', '#f0e372', 'destack,renove'],
+      ['El Royale', '#f2ce5c', 'emborrachada'],
+      ['Margarida', '#eccf5a', 'destack'],
+
+      ['Damasco', '#eabd81', 'destack'],
+      ['Amarelo Ouro', '#eec439', 'destack,renove,colore'],
+      ['Ocre', '#cf9b39', 'renove'],
+    ],
+    verdes: [
+      ['Lago Pesqueiro', '#cde7dc', 'emborrachada'],
+      ['Verde Norte', '#cde7dc', 'emborrachada'],
+      ['Cristal', '#d1e0b4', 'renove'],
+      ['Verde Primavera', '#dce07e', 'renove'],
+      ['Verde Malva', '#c3dcca', 'colore'],
+      ['Chuva de Granizo', '#c1d1ba', 'colore'],
+      ['Hortelã Selvagem', '#b4d0a9', 'destack'],
+      ['Verde Limão', '#b0d588', 'destack,renove'],
+      ['Cidreira', '#bbc6a0', 'renove'],
+      ['Cristal', '#b1c3b2', 'destack'],
+      ['Verde Piscina', '#a8c4bf', 'destack'],
+      ['Verde Angra', '#99ad6e', 'destack'],
+      ['Verde Aruana', '#77aba8', 'destack'],
+      ['Verde Alface', '#82b359', 'renove'],
+      ['Verde Imperial', '#55b59d', 'renove'],
+      ['Verde Paisagem', '#739ea8', 'destack'],
+      ['Verde Astral', '#709ba6', 'destack'],
+      ['Alga Marinha', '#659aa6', 'renove'],
+      ['Verde Campo', '#629663', 'renove'],
+      ['Verde Malva', '#5e8d98', 'colore'],
+      ['Verde Atlântico', '#408260', 'renove'],
+      ['Verde Floresta', '#3e7e60', 'destack'],
+    ],
+    azuis: [
+      ['Safira', '#c4dfe2', 'colore'],
+      ['Azul Céu', '#c0d6e6', 'destack'],
+      ['Azul Fofura', '#94d9f8', 'emborrachada'],
+      ['Azul Céu', '#a8c6db', 'renove'],
+      ['Jeans Novo', '#b1bdc9', 'colore'],
+      ['Azul Jeans', '#80b1db', 'destack'],
+      ['Cinza Iluminado', '#8cadc2', 'emborrachada'],
+      ['Verde Costeiro', '#45bedf', 'emborrachada'],
+      ['Jeans Novo', '#8f9cbb', 'colore'],
+      ['Azul Celeste', '#5092c2', 'destack'],
+      ['Azul Oceano', '#548dca', 'renove'],
+      ['Azul Tritom', '#6b8391', 'emborrachada'],
+      ['Azul Oceano', '#0986b1', 'emborrachada'],
+      ['Azul Oceano', '#466290', 'destack'],
+      ['Azul Cobalto', '#414f8d', 'renove'],
+      ['Azul Profundo', '#354778', 'renove'],
+      ['Azul Leal', '#214182', 'emborrachada'],
+    ],
+    violetas: [
+      ['Lilás', '#dcb7c7', 'destack'],
+      ['Aroma de Orvalho', '#b8b5bb', 'destack'],
+      ['Aroma de Orvalho', '#b2b4cc', 'renove'],
+      ['Azaléia', '#cca1ba', 'destack'],
+      ['Licor de Alfazema', '#8aaef2', 'emborrachada'],
+      ['Lilás', '#b98fb3', 'renove'],
+      ['Lilás Plenitude', '#7899d6', 'emborrachada'],
+      ['Lavanda', '#967d93', 'destack'],
+      ['Rosa Açai', '#806675', 'destack'],
+      ['Orquídea', '#6767a4', 'renove'],
+      ['Açai', '#3c283c', 'renove'],
+    ],
+    neutros: [
+      ['Cinza Prata', '#e0ddd3', 'emborrachada'],
+      ['Areia do Araguaia', '#ded6c0', 'destack'],
+      ['Areia', '#d7cbbd', 'destack,renove'],
+      ['Castanha', '#c9c0ae', 'destack'],
+      ['Viúva Negra', '#bab9ba', 'colore'],
+      ['Casca de Amendoim', '#cfbb70', 'colore'],
+      ['Cinza Bronze', '#b8b6b1', 'emborrachada'],
+      ['Areia', '#c7b097', 'emborrachada'],
+      ['Cipó Seco', '#bab1a3', 'colore'],
+      ['Chuvisco', '#a4aea7', 'destack,renove'],
+      ['Cimento Queimado', '#9e9e9e', 'renove'],
+      ['Cipó Seco', '#a39c94', 'colore'],
+      ['Cinza Médio', '#9c9c9c', 'renove'],
+      ['Tijolo Queimado', '#ba985c', 'colore'],
+      ['Camurça', '#a69a85', 'destack,renove'],
+      ['Ocre Escuro', '#b5965f', 'destack'],
+      ['Níquel', '#9394a0', 'renove'],
+      ['Renda Sicília', '#969192', 'colore'],
+      ['Cinza Neutro', '#94918a', 'destack,renove'],
+      ['Cinza Médio', '#8b8b96', 'destack'],
+      ['Milenium', '#848ba0', 'renove'],
+      ['Superfície Lunar', '#738c8c', 'emborrachada'],
+      ['Amêndoa', '#9e7e49', 'destack'],
+      ['Porcelana', '#937c67', 'renove'],
+      ['Casca de Amendoim', '#92804b', 'colore'],
+      ['Cinza Histórico', '#7e807f', 'emborrachada'],
+      ['Concreto', '#80795c', 'destack'],
+      ['Chuva de Granizo', '#6d769d', 'colore'],
+      ['Cerrado', '#87755d', 'destack'],
+      ['Tijolo Queimado', '#986846', 'colore'],
+      ['Palhoça do Norte', '#856e43', 'colore'],
+      ['Fortaleza de Pedra', '#a65d39', 'emborrachada'],
+      ['Meio Amargo', '#86673c', 'renove'],
+      ['Meio Amargo', '#7e5e50', 'destack'],
+      ['Marrom Absoluto', '#434d32', 'emborrachada'],
+      ['Café', '#593d32', 'renove'],
+      ['Cerâmica', '#692b1d', 'emborrachada'],
+      ['Preto', '#2e2e2d', 'destack,renove'],
+    ],
+  };
+
+  /* ======================================================================
+     2. CONFIGURAÇÕES E UTILITÁRIOS
+     ====================================================================== */
+
+  const root = document.getElementById('velozColorIA');
+  if (!root) return;
+
+  const $ = (sel, el = root) => el.querySelector(sel);
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[c]);
+
+  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  const ROXO = getComputedStyle(root).getPropertyValue('--vc-roxo').trim() || '#6b0c79';
+
+  // --- Cor ---
+  const rgbOf = (hex) => ({
+    r: parseInt(hex.slice(1, 3), 16),
+    g: parseInt(hex.slice(3, 5), 16),
+    b: parseInt(hex.slice(5, 7), 16)
+  });
+
+  // Luminância relativa (WCAG) — decide texto claro/escuro e o fundo.
+  function lum(hex) {
+    const { r, g, b } = rgbOf(hex);
+    const f = (v) => {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+
+  function toHsl(hex) {
+    let { r, g, b } = rgbOf(hex);
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    let h = 0;
+    let s = 0;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h /= 6;
+    }
+    return { h, s, l };
+  }
+
+  function fromHsl(h, s, l) {
+    const hue = (p, q, t) => {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    };
+    let r = l;
+    let g = l;
+    let b = l;
+    if (s) {
+      const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+      const p = 2 * l - q;
+      r = hue(p, q, h + 1 / 3);
+      g = hue(p, q, h);
+      b = hue(p, q, h - 1 / 3);
+    }
+    const x = (v) => Math.round(v * 255).toString(16).padStart(2, '0');
+    return `#${x(r)}${x(g)}${x(b)}`;
+  }
+
+  // Fundo da seção a partir de um tom: mantém o matiz e escurece
+  // até o texto branco ficar legível. ("O fundo muda conforme o tom")
+  function fundo(hex) {
+    const { h, s } = toHsl(hex);
+    let { l } = toHsl(hex);
+    let out = hex;
+    while (lum(out) > 0.17 && l > 0.06) {
+      l -= 0.015;
+      out = fromHsl(h, s, l);
+    }
+    return out;
+  }
+
+  const claro = (hex) => lum(hex) > 0.42;
+
+  function setBg(hex) {
+    root.style.setProperty('--vc-bg', hex);
+  }
+
+  /* ======================================================================
+     3. MONTAGEM DO CATÁLOGO
+     ====================================================================== */
+
+  const todas = [];
+
+  FAMILIAS.forEach((fam) => {
+    fam.tons = (CORES[fam.id] || []).map(([nome, hex, cartelas], i) => {
+      const cor = {
+        id: `${fam.id}-${i}`,
+        nome,
+        hex: hex.toLowerCase(),
+        fam,
+        cartelas: cartelas.split(',').map((c) => c.trim()).filter(Boolean)
+      };
+      todas.push(cor);
+      return cor;
+    });
+  });
+
+  const porId = new Map(todas.map((c) => [c.id, c]));
+
+  // Produtos onde a cor existe, agrupados por linha.
+  function linhasDaCor(cor) {
+    const ids = [];
+    cor.cartelas.forEach((cartela) => {
+      (CARTELAS[cartela] || []).forEach((id) => {
+        if (!ids.includes(id)) ids.push(id);
+      });
+    });
+
+    const grupos = new Map();
+    ids.forEach((id) => {
+      const p = PRODUTOS[id];
+      if (!p) {
+        console.warn(`[velozcoloria.js] produto não cadastrado: "${id}"`);
+        return;
+      }
+      const linha = p.linha || 'Linhas';
+      if (!grupos.has(linha)) grupos.set(linha, []);
+      grupos.get(linha).push(p);
+    });
+
+    const ordem = (n) => {
+      const i = ORDEM_LINHAS.indexOf(n);
+      return i < 0 ? 99 : i;
+    };
+
+    return [...grupos.entries()]
+      .sort((a, b) => ordem(a[0]) - ordem(b[0]))
+      .map(([nome, produtos]) => ({ nome, produtos }));
+  }
+
+  /* ======================================================================
+     4. ELEMENTOS
+     ====================================================================== */
+
+  const stage = $('#vcStage');
+  const scenes = {
+    1: $('.vc-scene[data-scene="1"]'),
+    2: $('.vc-scene[data-scene="2"]'),
+    3: $('.vc-scene[data-scene="3"]')
+  };
+  const tabsBox = $('#vcTabs');
+  const board = $('#vcBoard');
+  const tonesBox = $('#vcTones');
+  const emptyEl = $('#vcEmpty');
+  const famEl = $('#vcFamily');
+  const fam3El = $('#vcFamily3');
+  const searchEl = $('#vcSearch');
+  const linesBox = $('#vcLines');
+  const chosenBox = $('#vcChosen');
+  const ctaBtn = $('#vcCta');
+  const backBtn = $('#vcBack');
+  const toastEl = $('#vcToast');
+
+  if (!stage || !scenes[1] || !scenes[2] || !scenes[3] || !tabsBox || !tonesBox) return;
+
+  function indexRise(scene) {
+    scene.querySelectorAll('.vc-rise').forEach((el, i) => el.style.setProperty('--r', i));
+  }
+  Object.values(scenes).forEach(indexRise);
+
+  /* ======================================================================
+     5. CENA 1 — BANDEIRAS DAS FAMÍLIAS
+     ====================================================================== */
+
+  tabsBox.innerHTML = FAMILIAS.map((fam, i) => `
+    <button type="button" class="vc-tab vc-shadow" style="--i:${i};z-index:${i + 1}"
+            data-fam="${esc(fam.id)}" aria-label="${esc(fam.nome)}: ver tons">
+      <span class="vc-flag" style="--c:${esc(fam.cor)}"></span>
+      <span class="vc-tab__label">${esc(fam.nome)}</span>
+    </button>
+  `).join('');
+
+  /* ======================================================================
+     6. CENA 2 — TONS
+     ====================================================================== */
+
+  function flagInner(cor) {
+    return `
+      <span class="vc-flag__txt">
+        <span class="vc-flag__name">${esc(cor.nome)}</span>
+        <span class="vc-flag__hex">${esc(cor.hex.toUpperCase())}</span>
+      </span>`;
+  }
+
+  function renderTones(lista) {
+    tonesBox.innerHTML = lista.map((cor, i) => `
+      <button type="button" class="vc-tone" style="--k:${Math.min(i, 14)}"
+              data-id="${esc(cor.id)}" aria-label="${esc(cor.nome)} ${esc(cor.hex.toUpperCase())}">
+        <span class="vc-tone__wrap">
+          <span class="vc-flag${claro(cor.hex) ? ' is-light' : ''}" style="--c:${esc(cor.hex)}">
+            ${flagInner(cor)}
+          </span>
+        </span>
+      </button>
+    `).join('');
+
+    const cols = parseInt(getComputedStyle(tonesBox).getPropertyValue('--cols'), 10) || 5;
+    tonesBox.classList.toggle('is-few', lista.length <= cols * 2);
+
+    emptyEl.hidden = lista.length > 0;
+    tonesBox.hidden = lista.length === 0;
+    tonesBox.scrollLeft = 0;
+    requestAnimationFrame(updateArrows);
+  }
+
+  function updateArrows() {
+    const max = tonesBox.scrollWidth - tonesBox.clientWidth;
+    board.classList.toggle('no-scroll', max <= 2 || tonesBox.hidden);
+    board.classList.toggle('at-start', tonesBox.scrollLeft <= 2);
+    board.classList.toggle('at-end', tonesBox.scrollLeft >= max - 2);
+  }
+
+  tonesBox.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
+
+  const page = (dir) => {
+    tonesBox.scrollBy({ left: dir * tonesBox.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  $('#vcPrev')?.addEventListener('click', () => page(-1));
+  $('#vcNext')?.addEventListener('click', () => page(1));
+
+  // Roda do mouse vira rolagem horizontal dentro do quadro (só se houver mais tons).
+  tonesBox.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const max = tonesBox.scrollWidth - tonesBox.clientWidth;
+    if (max <= 2) return;
+    const indo = e.deltaY > 0;
+    if ((indo && tonesBox.scrollLeft >= max - 2) || (!indo && tonesBox.scrollLeft <= 2)) return;
+    e.preventDefault();
+    tonesBox.scrollBy({ left: e.deltaY * 1.4, behavior: 'auto' });
+  }, { passive: false });
+
+  /* ======================================================================
+     7. CENA 3 — COR ESCOLHIDA + PRODUTOS
+     ====================================================================== */
+
+  function buildProducts(cor) {
+    fam3El.textContent = cor.fam.nome;
+
+    const grupos = linhasDaCor(cor);
+    let k = 0;
+
+    linesBox.innerHTML = grupos.map((g) => `
+      <section class="vc-line vc-rise">
+        <h4 class="vc-line__title">${esc(g.nome)}</h4>
+        <div class="vc-line__items">
+          ${g.produtos.map((p) => `
+            <a class="vc-prod" style="--k:${k++}" href="${esc(p.href || '#')}"
+               aria-label="${esc(p.nome)}: ver produto">
+              <span class="vc-prod__img is-loading">
+                <img src="${esc(p.img || LATA)}" alt="${esc(p.nome)}" decoding="async">
+              </span>
+              <span class="vc-prod__txt">${esc(p.texto || TEXTO_PRODUTO)}</span>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+    `).join('');
+
+    chosenBox.innerHTML = `
+      <div class="vc-shadow">
+        <span class="vc-flag${claro(cor.hex) ? ' is-light' : ''}" style="--c:${esc(cor.hex)}">
+          ${flagInner(cor)}
+        </span>
+      </div>`;
+
+    indexRise(scenes[3]);
+  }
+
+  // Estado das latas: carregando / com erro.
+  linesBox.addEventListener('load', (e) => {
+    if (e.target.tagName === 'IMG') e.target.parentElement.classList.remove('is-loading');
+  }, true);
+  linesBox.addEventListener('error', (e) => {
+    if (e.target.tagName !== 'IMG') return;
+    const caixa = e.target.parentElement;
+    caixa.classList.remove('is-loading');
+    caixa.classList.add('is-broken');
+  }, true);
+
+  /* ======================================================================
+     8. CARREGAMENTO LEVE DAS IMAGENS
+     As latas só são pedidas quando a pessoa mostra intenção (mouse, foco
+     ou toque num tom). Com "Economia de dados" ligada, nada é antecipado.
+     ====================================================================== */
+
+  const economiza = Boolean(navigator.connection && navigator.connection.saveData);
+  const pedidos = new Map();
+
+  function prefetch(url, prioridade = 'low') {
+    if (!url || economiza || pedidos.has(url)) return;
+    const img = new Image();
+    img.decoding = 'async';
+    img.fetchPriority = prioridade;
+    img.src = url;
+    pedidos.set(url, img);
+  }
+
+  const prefetchCor = (cor, prioridade) => {
+    linhasDaCor(cor).forEach((g) => g.produtos.forEach((p) => prefetch(p.img || LATA, prioridade)));
+  };
+
+  /* ======================================================================
+     9. CENAS E TRANSIÇÕES
+     ====================================================================== */
+
+  const state = { fam: null, cor: null, busca: '' };
+  let current = 1;
+  let busy = false;
+
+  const fitHeight = () => {
+    const scene = scenes[current];
+    if (scene) stage.style.height = `${scene.offsetHeight}px`;
+  };
+
+  function activate(n) {
+    scenes[current].classList.remove('is-active', 'is-in');
+    current = n;
+    scenes[n].classList.add('is-active');
+    backBtn.hidden = n === 1;
+    void scenes[n].offsetWidth;
+    fitHeight();
+    requestAnimationFrame(fitHeight);
+  }
+
+  // FLIP: o elemento "voa" da posição antiga até a nova.
+  function flip(el, first) {
+    if (reduce || !el || !el.animate || !first) return Promise.resolve();
+    const last = el.getBoundingClientRect();
+    if (!last.width || !last.height || !first.width || !first.height) return Promise.resolve();
+
+    const anim = el.animate([
+      {
+        transformOrigin: 'top left',
+        transform: `translate(${first.left - last.left}px, ${first.top - last.top}px)
+                    scale(${first.width / last.width}, ${first.height / last.height})`
+      },
+      { transformOrigin: 'top left', transform: 'none' }
+    ], { duration: 850, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+
+    return anim.finished.catch(() => {});
+  }
+
+  // Cena 1 -> Cena 2
+  async function abrirFamilia(famId, trigger) {
+    if (busy || current !== 1) return;
+    const fam = FAMILIAS.find((f) => f.id === famId);
+    if (!fam) return;
+
+    busy = true;
+    state.fam = fam;
+    state.busca = '';
+    if (searchEl) searchEl.value = '';
+
+    trigger?.classList.add('keep');
+    setBg(fundo(fam.cor));
+    scenes[1].classList.remove('is-in');
+
+    await wait(620);
+
+    trigger?.classList.remove('keep');
+    famEl.textContent = fam.nome;
+    renderTones(fam.tons);
+    activate(2);
+    scenes[2].classList.add('is-in');
+
+    busy = false;
+  }
+
+  // Cena 2 -> Cena 3
+  async function escolherCor(id) {
+    if (busy || current !== 2) return;
+    const cor = porId.get(id);
+    if (!cor) return;
+
+    busy = true;
+    state.cor = cor;
+
+    const btn = tonesBox.querySelector(`[data-id="${id}"]`);
+    const flagEl = btn?.querySelector('.vc-flag');
+    const first = flagEl ? flagEl.getBoundingClientRect() : null;
+
+    btn?.classList.add('keep');
+    setBg(fundo(cor.hex));
+    scenes[2].classList.remove('is-in');
+
+    await wait(520);
+
+    buildProducts(cor);
+    activate(3);
+
+    const moved = flip($('.vc-flag', chosenBox), first);
+    scenes[3].classList.add('is-in');
+
+    await moved;
+    busy = false;
+  }
+
+  // Voltar
+  async function back() {
+    if (busy || current === 1) return;
+    busy = true;
+
+    if (current === 3) {
+      const chosen = $('.vc-flag', chosenBox);
+      const first = chosen ? chosen.getBoundingClientRect() : null;
+
+      scenes[3].classList.remove('is-in');
+      await wait(480);
+
+      setBg(fundo(state.fam ? state.fam.cor : state.cor.fam.cor));
+      activate(2);
+
+      const btn = tonesBox.querySelector(`[data-id="${state.cor.id}"]`);
+      const moved = flip(btn?.querySelector('.vc-flag'), first);
+      scenes[2].classList.add('is-in');
+
+      await moved;
+      btn?.classList.remove('keep');
+      state.cor = null;
+
+    } else {
+      tonesBox.querySelectorAll('.keep').forEach((el) => el.classList.remove('keep'));
+      scenes[2].classList.remove('is-in');
+      setBg(ROXO);
+
+      await wait(560);
+
+      activate(1);
+      scenes[1].classList.add('is-in');
+      state.fam = null;
+    }
+
+    busy = false;
+  }
+
+  /* ======================================================================
+     10. BUSCA POR NOME
+     Vazia: mostra a família escolhida. Com texto: procura no catálogo todo.
+     ====================================================================== */
+
+  let debounce;
+  searchEl?.addEventListener('input', () => {
+    clearTimeout(debounce);
+    debounce = setTimeout(() => {
+      const q = norm(searchEl.value.trim());
+      state.busca = q;
+
+      if (!q) {
+        famEl.textContent = state.fam ? state.fam.nome : '';
+        renderTones(state.fam ? state.fam.tons : []);
+      } else {
+        const achadas = todas.filter((c) =>
+          norm(c.nome).includes(q) || c.hex.includes(q.replace('#', ''))
+        );
+        famEl.textContent = achadas.length === 1 ? achadas[0].fam.nome : 'Busca';
+        renderTones(achadas);
+      }
+
+      // Reinicia a entrada dos tons.
+      scenes[2].classList.remove('is-in');
+      void scenes[2].offsetWidth;
+      scenes[2].classList.add('is-in');
+      fitHeight();
+    }, 160);
+  });
+
+  searchEl?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const primeiro = tonesBox.querySelector('[data-id]');
+      if (primeiro) escolherCor(primeiro.dataset.id);
+    }
+  });
+
+  /* ======================================================================
+     11. CHATGPT (mesmo prompt do simulador de cores)
+     ====================================================================== */
+
+  function prompt(cor) {
+    const { r, g, b } = rgbOf(cor.hex);
+    const hex = cor.hex.toUpperCase();
+    return `Aja como um especialista em visualização arquitetônica e edição fotorealista.
+Na imagem que vou enviar a seguir, identifique exclusivamente as superfícies de parede principais e aplique a cor oficial da marca Tintas Veloz (Nome: ${cor.nome}, HEX: ${hex}, RGB: ${r}, ${g}, ${b}).
+
+Utilize exatamente os valores informados, sem qualquer ajuste, interpretação ou variação de tonalidade.
+
+Preserve integralmente:
+- iluminação natural e artificial
+- sombras e oclusão de luz
+- textura da alvenaria ou acabamento existente
+
+A aplicação deve respeitar limites físicos reais da parede (quinas, portas, janelas), sem invadir móveis ou objetos.
+Mantenha a imagem original como base absoluta e altere apenas a cor da parede com acabamento acetinado realista.`;
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 4200);
+  }
+
+  function abrirChatGPT() {
+    if (!state.cor) return;
+    const texto = prompt(state.cor);
+
+    // Abre no próprio clique, para o navegador não bloquear.
+    const win = window.open(`https://chatgpt.com/?q=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+
+    // Cópia de segurança do prompt.
+    try { navigator.clipboard?.writeText(texto).catch(() => {}); } catch (e) { /* sem área de transferência */ }
+
+    toast(win === null
+      ? 'O navegador bloqueou a nova aba. Permita pop-ups para este site.'
+      : 'ChatGPT aberto com a cor pronta. Agora anexe a foto do seu ambiente e envie.');
+  }
+
+  /* ======================================================================
+     12. EVENTOS
+     ====================================================================== */
+
+  tabsBox.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-fam]');
+    if (btn && tabsBox.contains(btn)) abrirFamilia(btn.dataset.fam, btn);
+  });
+
+  tonesBox.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-id]');
+    if (!btn || !tonesBox.contains(btn)) return;
+    const cor = porId.get(btn.dataset.id);
+    if (cor) prefetchCor(cor, 'high');
+    escolherCor(btn.dataset.id);
+  });
+
+  // Passar o mouse / focar / tocar num tom: o fundo prevê a cor e as latas já começam a vir.
+  const preview = (e) => {
+    if (current !== 2 || busy) return;
+    const btn = e.target.closest('[data-id]');
+    if (!btn) return;
+    const cor = porId.get(btn.dataset.id);
+    if (!cor) return;
+    setBg(fundo(cor.hex));
+    prefetchCor(cor);
+  };
+  tonesBox.addEventListener('pointerover', preview);
+  tonesBox.addEventListener('focusin', preview);
+  tonesBox.addEventListener('touchstart', preview, { passive: true });
+
+  board.addEventListener('pointerleave', () => {
+    if (current === 2 && !busy && state.fam) setBg(fundo(state.fam.cor));
+  });
+
+  ctaBtn?.addEventListener('click', abrirChatGPT);
+  backBtn.addEventListener('click', back);
+
+  // ESC volta, só quando a seção está na tela.
+  let naTela = false;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && (naTela || root.contains(document.activeElement))) back();
+  });
+
+  /* ======================================================================
+     13. INICIALIZAÇÃO
+     ====================================================================== */
+
+  setBg(ROXO);
+  scenes[1].classList.add('is-active');
+  fitHeight();
+
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(fitHeight);
+    Object.values(scenes).forEach((s) => ro.observe(s));
+  } else {
+    window.addEventListener('resize', fitHeight);
+  }
+
+  const reveal = () => {
+    root.classList.add('is-seen');
+    if (current === 1) scenes[1].classList.add('is-in');
+  };
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveal();
+    naTela = true;
+  } else {
+    let revelado = false;
+    new IntersectionObserver((entries) => {
+      const e = entries[0];
+      naTela = e.isIntersecting;
+      if (e.isIntersecting && !revelado) {
+        revelado = true;
+        reveal();
+      }
+    }, { threshold: 0.3 }).observe(stage);
+  }
+})();

@@ -21,28 +21,7 @@
   <script src="/assets/js/home.js" defer></script>
 </head>
 
-<script>
-  window.addEventListener("load", () => {
-    const imagens = [...document.images];
 
-    let i = 0;
-
-    function carregarProxima() {
-        if (i >= imagens.length) return;
-
-        const img = imagens[i++];
-        
-        if (img.src) {
-            const preload = new Image();
-            preload.src = img.src;
-        }
-
-        setTimeout(carregarProxima, 300);
-    }
-
-    carregarProxima();
-});
-</script>
 <body>
  <header class="site-header">
     <div class="header-top-bar">
@@ -161,12 +140,13 @@
       <div class="vm-scene" data-scene="1">
         <div class="vm-scene__text">
           <h2 class="vm-title vm-rise" id="vmTitulo">
-            <span class="vm-light">Para cada</span>
+            <span class="vm-light">Para cada</span> <br>
             <strong>ambiente</strong>
+            <br>
             <span class="vm-light">uma</span>
             <strong>solução.</strong>
           </h2>
-          <p class="vm-lead vm-rise">Aqui você consegue escolher o melhor produto para seu ambiente.</p>
+          <p class="vm-lead vm-rise">Aqui você <br> consegue escolher <br> o melhor produto <br> para seu ambiente.</p>
         </div>
         <div class="vm-scene__art" id="vmFlags"></div>
       </div>
@@ -193,7 +173,103 @@
       </button>
     </div>
   </section>
+<!-- ===================== VELOZCOLOR IA — CATÁLOGO CORES PRONTAS =====================
+       Cena 1: famílias (bandeiras sobre a foto)  ->  Cena 2: tons da família  ->  Cena 3: cor escolhida + produtos + ChatGPT
+       Cores, produtos e textos ficam no topo do velozcoloria.js.
+       Para trocar a foto de fundo, troque o src de .vc-photo. -->
+  <section class="vc" id="velozColorIA" aria-labelledby="vcTitulo">
 
+    <!-- Molde das bandeiras (clip-path). Não apagar. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="vcFlag" clipPathUnits="objectBoundingBox">
+          <path d="M0,0.05 Q0,0 0.075,0 H0.925 Q1,0 1,0.05 V1 L0.15,0.755 Q0,0.715 0,0.6 Z"/>
+        </clipPath>
+      </defs>
+    </svg>
+
+    <div class="vc-stage" id="vcStage">
+
+      <!-- Fixos em todas as cenas -->
+      <div class="vc-brand" aria-hidden="true">
+        <p class="vc-logo"><b>Veloz</b><span>Color</span><b>IA</b></p>
+        <div class="vc-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <p class="vc-catalog">Catálogo <strong>Cores Prontas</strong></p>
+
+      <!-- CENA 1 — FAMÍLIAS -->
+      <div class="vc-scene vc-scene--1" data-scene="1">
+        <div class="vc-side">
+          <h2 class="vc-hook vc-rise" id="vcTitulo">
+            <span class="vc-sr">VelozColor IA: </span>Clique na cor,<br>escolha o tom,<br>pinte seu ambiente.
+          </h2>
+          <p class="vc-txt vc-rise">
+            É fácil.<br>
+            Escolha sua cor preferida em nossos catálogos e descubra como ela ficará no seu ambiente!<br>
+            Com a ajuda da Inteligência Artificial Veloz, é simples.<br>
+            Escolha a cor, envie uma foto do espaço que deseja pintar para o link que abrirá e veja a transformação acontecer.
+          </p>
+        </div>
+
+        <div class="vc-art">
+          <img class="vc-photo"
+               src="https://i.postimg.cc/yBt5GN0J/5a5bd2f7df9f69ec5b60de5e371cca7d.jpg"
+               alt="" loading="lazy" decoding="async">
+          <div class="vc-tabs" id="vcTabs"><!-- bandeiras geradas pelo velozcoloria.js --></div>
+        </div>
+      </div>
+
+      <!-- CENA 2 — TONS DA FAMÍLIA -->
+      <div class="vc-scene vc-scene--2" data-scene="2">
+        <div class="vc-side">
+          <h3 class="vc-family vc-rise" id="vcFamily"></h3>
+          <ol class="vc-steps vc-rise">
+            <li>1 - Escolha uma de nossas cores do catálogo ao lado.</li>
+            <li>2 - Clique no link da cor escolhida.</li>
+            <li>3 - Envie a foto do seu ambiente para o link que abrirá no ChatGPT.</li>
+          </ol>
+          <p class="vc-txt vc-rise">Veja o resultado na hora, mostrando como o espaço vai ficar na prática com a cor escolhida.</p>
+        </div>
+
+        <div class="vc-main">
+          <div class="vc-board vc-pop" id="vcBoard">
+            <button type="button" class="vc-arrow vc-arrow--prev" id="vcPrev" aria-label="Tons anteriores">‹</button>
+            <div class="vc-tones" id="vcTones"><!-- tons gerados pelo velozcoloria.js --></div>
+            <button type="button" class="vc-arrow vc-arrow--next" id="vcNext" aria-label="Próximos tons">›</button>
+            <p class="vc-empty" id="vcEmpty" hidden>Nenhuma cor encontrada. Tente outro nome.</p>
+          </div>
+
+          <label class="vc-search vc-rise">
+            <span>Caso você tenha a cor, digite o nome aqui</span>
+            <input type="search" id="vcSearch" autocomplete="off" aria-label="Buscar cor pelo nome">
+          </label>
+        </div>
+      </div>
+
+      <!-- CENA 3 — COR ESCOLHIDA, PRODUTOS E CHATGPT -->
+      <div class="vc-scene vc-scene--3" data-scene="3">
+        <div class="vc-side vc-side--wide">
+          <h3 class="vc-family vc-family--sm vc-rise" id="vcFamily3"></h3>
+          <p class="vc-sub vc-rise">A cor escolhida você encontra nestas linhas</p>
+          <div class="vc-lines" id="vcLines"><!-- produtos gerados pelo velozcoloria.js --></div>
+        </div>
+
+        <div class="vc-main">
+          <div class="vc-card vc-pop">
+            <div class="vc-chosen" id="vcChosen"></div>
+            <div class="vc-card__txt">
+              <h4>Agora coloque a cor escolhida no ambiente.</h4>
+              <p>Basta você clicar abaixo, colocar uma foto do ambiente escolhido no prompt do ChatGPT e verá como ficará seu ambiente pintado com a cor escolhida.</p>
+              <button type="button" class="vc-cta" id="vcCta">Clique aqui</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="vc-back" id="vcBack" hidden>Voltar</button>
+      <div class="vc-toast" id="vcToast" role="status" aria-live="polite"></div>
+    </div>
+  </section>
 </main>
 
 
