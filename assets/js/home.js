@@ -1425,7 +1425,7 @@ const PRODUTOS = {
       nome: 'Turbo',
       linha: 'Standard - Exterior',
       href: '/produto/10/turbo/',
-      img: 'https://ik.imagekit.io/r5go3drjx/Renove-Semibrilho-(1).png'
+      img: 'https://ik.imagekit.io/r5go3drjx/Turbo-26-(1).png?updatedAt=1797250269935'
     },
     destack: {
       nome: 'Destack',
