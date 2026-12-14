@@ -222,7 +222,7 @@
      ---------------------------------------------------------------------- */
 
   const LATA =
-    'https://i.postimg.cc/QCWXVbpy/1708646476-%284%29.png';
+    'https://ik.imagekit.io/r5go3drjx/Emborrachada-3-6L-26.png';
 
   const P = (nome, atributos = '', href = '#', img = LATA) => ({
     nome,
@@ -239,37 +239,37 @@ const PRODUTOS = {
     'Emborrachada',
     'Super Flexível / Função Hidrorepelente / Resistente ao sol e chuva',
     '/produto/70/tinta-emborrachada/',
-    'https://i.postimg.cc/sD30gpx9/Emborrachada-3-6L-26.png'
+    'https://ik.imagekit.io/r5go3drjx/Emborrachada-3-6L-26.png'
   ),
   ceramica: P(
     'Cerâmica',
     'Impermeabiliza / Super resistente / Lavável',
     '/produto/38/ceramica/',
-    'https://i.postimg.cc/svTqV2Cr/Ceramica-3-6-L-26-(1).png'
+    'https://ik.imagekit.io/r5go3drjx/Ceramica-3-6-L-26-(1).png'
   ),
   colore: P(
     'Colore',
     'Máxima cobertura / Super resistente / Lavável',
     '/produto/1/colore-color-system/',
-    'https://i.postimg.cc/nr1k8Ptg/Colore-3-6-26-(2).png'
+    'https://ik.imagekit.io/r5go3drjx/Colore-3-6-26-(2)%20(1).png'
   ),
   renoveFosco: P(
     'Renove Fosco',
     'Bom rendimento / Antimofo / Fácil aplicação',
     '/produto/53/renove-fosco/',
-    'https://i.postimg.cc/Ssgsw-6v7/Renove-Fosco-(2).png'
+    'https://ik.imagekit.io/r5go3drjx/Renove-Fosco-(2).png'
   ),
   renoveSemibrilho: P(
     'Renove Semibrilho',
     'Bom rendimento / Antimofo / Fácil aplicação',
     '/produto/9/renove-semibrilho/',
-    'https://i.postimg.cc/ZRXRbbJZ/Renove-Semibrilho-(1).png'
+    'https://ik.imagekit.io/r5go3drjx/Renove-Semibrilho-(1).png'
   ),
   turbo: P(
     'Turbo',
     'Bom rendimento / Ótima cobertura / Fácil aplicação',
     '/produto/10/turbo/',
-    'https://i.postimg.cc/QM9ZXpCQ/Turbo-26-(1).png'
+    'https://ik.imagekit.io/r5go3drjx/Turbo-26-(1).png'
   ),
 
   // --- MADEIRAS ---
@@ -277,13 +277,13 @@ const PRODUTOS = {
     'Verniz Duplo Filtro Solar e Marítimo',
     'Secagem rápida / Ótimo alastramento / Fácil lixabilidade',
     '/produto/21/verniz-duplo-filtro-solar-e-maritimo/',
-    'https://i.postimg.cc/GpKBPndh/Verniz-MAritimo-3-6L-(1).png'
+    'https://ik.imagekit.io/r5go3drjx/Verniz-MAritimo-3-6L-(1)%20(2).png'
   ),
   seladorMadeira: P(
     'Selador Madeira Concentrado e Acabamento',
     'Secagem rápida / Ótimo alastramento / Fácil lixabilidade',
     '/produto/22/selador-madeira-concentrado-e-acabamento/',
-    'https://i.postimg.cc/t4HzR65B/Selamais-3-6l-26.png'
+    'https://ik.imagekit.io/r5go3drjx/Selamais-3-6l-26.png'
   ),
 
   // --- METAIS ---
@@ -291,37 +291,37 @@ const PRODUTOS = {
     'Esmalte B-52',
     'Secagem rápida / Anticorrosivo / Brilho duradouro',
     '/produto/8/esmalte-b-52/',
-    'https://i.postimg.cc/QxZ7c3TK/Esmalte-B52-3L.png'
+    'https://ik.imagekit.io/r5go3drjx/Esmalte-B52-3L.png'
   ),
   zarcao: P(
     'Zarcão',
     'Secagem rápida / Anticorrosivo / Fundo e acabamento',
     '/produto/5/zarcao',
-    'https://i.postimg.cc/Fs05P2HY/Zarcao-3-L-26-(1)-(1).png'
+    'https://ik.imagekit.io/r5go3drjx/Zarcao-3-L-26-(1)-(1).png'
   ),
   esmalteMetalico: P(
     'Esmalte Metálico Premium',
     'Secagem rápida / Anticorrosivo / Fundo e acabamento',
     '/produto/55/esmalte-metalico/',
-    'https://i.postimg.cc/2SVz00MP/Esmalte-Metalicos-3-6l-26.png'
+    'https://ik.imagekit.io/r5go3drjx/Esmalte-Alto-Brilho-3-0L-26.png'
   ),
   esmalteAgricola: P(
     'Esmalte Sintético Agrícola',
     'Secagem rápida / Resistente ao sol e chuva / Pronto para uso',
     '/produto/73/esmalte-agricola/',
-    'https://i.postimg.cc/8chW313D/Esmalte-Agricola-3-6l-(1).png'
+    'https://ik.imagekit.io/r5go3drjx/Esmalte-Agricola-3-6l-(1).png'
   ),
   esmalteAltoBrilho: P(
     'Esmalte Alto Brilho',
     'Bom rendimento / Ótima cobertura / Fácil aplicação',
     '/produto/11/esmalte-alto-brilho/',
-    'https://i.postimg.cc/Dynb03DN/Esmalte-Alto-Brilho-3-0L-26.png'
+    'https://ik.imagekit.io/r5go3drjx/Esmalte-Alto-Brilho-3-0L-26.png'
   ),
   galvetto: P(
     'Galvetto',
     'Secagem rápida / Resistente ao sol e chuva / Ótima aderência',
     '/produto/58/galvetto-fundo-e-acabamento-p-galvanizado/',
-    'https://i.postimg.cc/NfKv15WD/Galvetto-3-6l-26.png'
+    'https://ik.imagekit.io/r5go3drjx/Galvetto-3-6l-26.png'
   ),
 
   // --- OUTRAS SUPERFÍCIES ---
@@ -1401,43 +1401,43 @@ const PRODUTOS = {
       nome: 'Emborrachada',
       linha: 'Premium - Exterior',
       href: '/produto/70/tinta-emborrachada/',
-      img: 'https://i.postimg.cc/sD30gpx9/Emborrachada-3-6L-26.png'
+      img: 'https://ik.imagekit.io/r5go3drjx/Emborrachada-3-6L-26.png'
     },
     colore: {
       nome: 'Colore',
       linha: 'Premium - Exterior e Interior',
       href: '/produto/1/colore-color-system/',
-      img: 'https://i.postimg.cc/nr1k8Ptg/Colore-3-6-26-(2).png'
+      img: 'https://ik.imagekit.io/r5go3drjx/Emborrachada-3-6L-26.png'
     },
     renoveFosco: {
       nome: 'Renove Fosco',
       linha: 'Standard - Exterior',
       href: '/produto/53/renove-fosco/',
-      img: 'https://i.postimg.cc/Ssgsw-6v7/Renove-Fosco-(2).png'
+      img: 'https://ik.imagekit.io/r5go3drjx/Renove-Fosco-(2).png'
     },
     renoveSemibrilho: {
       nome: 'Renove Semibrilho',
       linha: 'Standard - Exterior',
       href: '/produto/9/renove-semibrilho/',
-      img: 'https://i.postimg.cc/ZRXRbbJZ/Renove-Semibrilho-(1).png'
+      img: 'https://ik.imagekit.io/r5go3drjx/Renove-Semibrilho-(1).png'
     },
     turbo: {
       nome: 'Turbo',
       linha: 'Standard - Exterior',
       href: '/produto/10/turbo/',
-      img: 'https://i.postimg.cc/QM9ZXpCQ/Turbo-26-(1).png'
+      img: 'https://ik.imagekit.io/r5go3drjx/Renove-Semibrilho-(1).png'
     },
     destack: {
       nome: 'Destack',
       linha: 'Ecônomico - Interior',
       href: '/produto/12/destack/',            // TODO: link da página do Destack
-      img: 'https://ik.imagekit.io/r5go3drjx/Destack%2026.png'             // TODO: foto da lata do Destack
+      img: 'https://ik.imagekit.io/r5go3drjx/Destack%2026.png?updatedAt=1797009241027'             // TODO: foto da lata do Destack
     },
     novoLar: {
       nome: 'Novo Lar',
       linha: 'Ecônomico - Interior',
       href: '/produto/13/novo-lar/',            // TODO: link da página do Novo Lar
-      img: 'https://ik.imagekit.io/r5go3drjx/Novo%20Lar%2026%20(2).png'             // TODO: foto da lata do Novo Lar
+      img: 'https://ik.imagekit.io/r5go3drjx/Novo%20Lar%2026%20(2).png?updatedAt=1797009241390'             // TODO: foto da lata do Novo Lar
     }
   };
 
@@ -2144,7 +2144,7 @@ Preserve integralmente:
 - textura da alvenaria ou acabamento existente
 
 A aplicação deve respeitar limites físicos reais da parede (quinas, portas, janelas), sem invadir móveis ou objetos.
-Mantenha a imagem original como base absoluta e altere apenas a cor da parede com acabamento acetinado realista.`;
+Mantenha a imagem original como base absoluta e altere apenas a cor da parede com acabamento realista.`;
   }
 
   let toastTimer;
