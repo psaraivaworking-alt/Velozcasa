@@ -1,6 +1,6 @@
 /* VARIÁVEIS DE CORES */
 :root {
- 
+
   --roxo-medio: #4B1C66;
   --roxo-claro: #6F3A8A;
  --roxo-veloz: #5a007a;
@@ -30,11 +30,11 @@
 
 
 /* RESET E CONFIGURAÇÕES GERAIS */
-* { 
-  margin: 0; 
-  padding: 0; 
-  box-sizing: border-box; 
-  font-family: 'Noto Sans JP', sans-serif; 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Noto Sans JP', sans-serif;
 }
 
 /* Estilo do Preloader (Adicionado para funcionar com seu JS) */
@@ -71,454 +71,52 @@ body {
   flex-direction: column;
 }
 
-main { 
-  flex: 1; 
+main {
+  flex: 1;
   width: 100%;
   overflow-x: hidden; /* Se algo tentar sair da margem, o navegador corta e não cria a barra de rolagem lateral */
 }
-.container { 
-  width: 90%; 
-  max-width: 1200px; 
-  margin: 0 auto; 
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 /* --- HEADER --- */
 
 
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-  background: var(--roxo-veloz);
-}
 
-.header-top-bar {
-  padding: 12px 0 0;
-  background: var(--roxo-veloz);
-}
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
 
-/* Bloco branco com canto superior esquerdo arredondado e ponta direita chanfrada */
-.header-card {
-  position: relative;
-  background-color: transparent;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M 16,0 H 1140 Q 1154,0 1161,13 L 1196,71 Q 1202,84 1188,84 H 16 Q 0,84 0,68 V 16 Q 0,0 16,0 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  padding: 12px 54px 12px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
 
-.logo-link {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
 
-.logo {
-  height: 54px;
-  width: auto;
-  display: block;
-}
 
-.search-social {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 28px;
-  flex-grow: 1;
-}
 
-.search-bar {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
 
-.search-icon {
-  position: absolute;
-  left: 12px;
-  font-size: 13px;
-  opacity: 0.55;
-  pointer-events: none;
-}
 
-.search-bar input {
-  width: 280px;
-  padding: 7px 14px 7px 34px;
-  background: #e5e5e5;
-  border: 1px solid #d4d4d4;
-  border-radius: 2px;
-  font-size: 14px;
-  color: #222;
-  outline: none;
-  transition: background-color 0.2s, border-color 0.2s;
-}
 
-.search-bar input:focus {
-  background: #f2f2f2;
-  border-color: var(--roxo-veloz);
-}
 
-.social-links {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #111;
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-}
 
-.social-links a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.social-icon {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.social-icon:hover {
-  transform: scale(1.1);
-  opacity: 0.8;
-}
-
-/* --- NAVEGAÇÃO --- */
-.site-header .branco {
-  background: var(--roxo-veloz);
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.nav-desktop {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 6px 16px;
-}
-
-.nav-desktop a {
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 400;
-  padding: 8px 16px;
-  border-radius: 2px;
-  transition: background-color 0.25s ease;
-}
-
-.nav-desktop a:hover,
-.nav-desktop a.here {
-  background-color: var(--roxo-escuro);
-  font-weight: 500;
-}
-
-/* Botão mobile (oculto no desktop) */
-.hamburger {
-  display: none;
-  background: transparent;
-  border: none;
-  font-size: 24px;
-  color: var(--roxo-veloz);
-  cursor: pointer;
-}
-
-/* Responsividade */
-@media (max-width: 900px) {
-  .header-card {
-    background-image: none;
-    background-color: #ffffff;
-    border-radius: 14px;
-    padding: 10px 16px;
-  }
-
-  .search-bar input {
-    width: 180px;
-  }
-}
-@media (max-width: 768px) {
-  .search-social,
-  .nav-desktop {
-    display: none;
-  }
-
-  .hamburger {
-    display: block;
-  }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* --- FOOTER --- */
-.footer { background: #fff; width: 100%; }
-.footer-strip { height: 60px; width: 100%; background: var(--roxo-veloz); padding: 0;}
-.footer-main { max-width: 1280px; margin: 0 auto; padding: 60px 40px; display: grid; grid-template-columns: 1.2fr 1fr 1.5fr; gap: 40px; align-items: flex-start; }
-.footer-col-logo { position: relative; margin-top: -16px; }
-.footer-logo { width: 220px; margin-top: -300px; }
-.footer-text { margin-top: 20px; font-size: 12px; color: #1d1d1f; line-height: 1.5; }
-.footer-col-selos { display: flex; flex-direction: column; gap: 25px; }
-.selos-top, .selos-middle { display: flex; gap: 20px; align-items: center; }
-.selos-top img, .selos-middle img { height: 50px; }
-.social-icons { display: flex; gap: 12px; }
-.footer-social { width: 24px; height: 24px; filter: brightness(0); transition: 0.3s; }
-.footer-col-menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-.menu-col h4 { font-size: 14px; margin-bottom: 12px; }
-.menu-col ul { list-style: none; }
-.menu-col li { font-size: 13px; margin-bottom: 8px; cursor: pointer; }
-.menu-col ul li a {
-  text-decoration: none; color: #1d1d1f;
-}
-
-img.ok{
-  width: auto;
-  height: 27px;   /* ajusta aqui */
-  object-fit: contain;
-}
-
-/* --- MOBILE --- */
-.hamburger { display: none; background: none; border: none; color: var(--roxo-veloz); font-size: 30px; cursor: pointer; z-index: 999999999999999999999999999999999999999999999; }
-
-@media (max-width: 900px) {
-  .nav-desktop, .search-social { display: none; }
-  .hamburger { display: block;  }
-  .footer-main { grid-template-columns: 1fr; text-align: center; }
-  .footer-logo { margin: -120px auto 0; }
-  .selos-top, .selos-middle, .social-icons { justify-content: center; }
-  .footer-col-menu { grid-template-columns: 1fr; gap: 25px; }
-}
-
-
-
-
-.menu-mobile { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: var(--roxo-escuro); padding: 30px; z-index: 100; transition: 0.4s;  z-index: 99999999999999999999999999999999999999;}
-.menu-mobile.active { right: 0;  }
-.nav-mobile { display: flex; flex-direction: column; margin-top: 40px; }
-.nav-mobile a { color: white; text-decoration: none; font-size: 18px; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-.overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; z-index: 90; }
-.overlay.active { display: block; }
-
-.page-indicator { 
-  background: #a86cac; 
-  color: white; 
-  padding: 12px 0; 
-  font-weight: 700; 
-  text-transform: uppercase; 
-  font-size: 14px; 
-}
-
-
-
-
-
-
-
-
-
-
-.selos-top {
-  display: flex;
-  gap: 20px;
-}
-
-.selos-top img {
-  height: 50px;
-}
-
-.selo-quadrado {
-  aspect-ratio: 1 / 1;
-}
-
-.selos-middle {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.selos-middle img {
-  height: 50px;
-}
-
-.social-icons {
-  display: flex;
-  gap: 12px;
-}
-
-.footer-social {
-  width: 24px;
-  height: 24px;
-
-  filter: brightness(0);
-  transition: opacity 0.3s ease;
-}
-img.ok{
-  width: auto;
-  height: 27px;   /* ajusta aqui */
-  object-fit: contain;
- 
-}
-
-.footer-social:hover {
-  opacity: 0.7;
-}
-
-
-.footer-col-menu {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-}
-
-.footer-text{
-  margin-left: 0px;
-
-}
-
-.menu-col h4 {
-  font-size: 14px;
-  margin-bottom: 12px;
-}
-
-.menu-col ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.menu-col li {
-  font-size: 13px;
-  margin-bottom: 8px;
-  cursor: pointer;
-}
-
-
-@media (max-width: 900px) {
-  .footer-main {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .footer-logo {
-    margin: -120px auto 0;
-  }
-
-  .selos-top,
-  .selos-middle,
-  .social-icons {
-    justify-content: center;
-  }
-
-  .footer-col-menu {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-}
-
-
-
-/* --- MOBILE --- */
-.hamburger { 
-  display: none; 
-  background: none; 
-  border: none; 
-  color: var(--roxo-veloz); 
-  font-size: 30px; 
-  cursor: pointer; 
-  z-index: 999999999999999999999;
-}
-
-@media (max-width: 900px) {
-  .nav-desktop, .search-social { display: none; }
-  .hamburger { display: block;
-    z-index: 999999999999999999999; }
-}
-
-/* MENU LATERAL MOBILE */
-.menu-mobile {
-  position: fixed;
-  top: 0;
-  right: -100%;
-  width: 280px;
-  height: 100vh;
-  background: var(--roxo-escuro);
-  padding: 30px;
-  z-index: 100;
-  transition: 0.4s;
-    z-index: 999999999999999999999;
-}
-
-.menu-mobile.active { right: 0; 
- }
-
-.nav-mobile { display: flex; flex-direction: column; margin-top: 40px; }
-
-.nav-mobile a {
-  color: white;
-  text-decoration: none;
-  font-size: 18px;
-  padding: 15px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-   z-index: 99999999999999999999999;
-}
-
-.overlay {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(0,0,0,0.5);
-  display: none;
-  z-index: 90;
-}
-
-.overlay.active { display: block; }
-
-
-
-
-
-
-
-
+/* =========================================================================
+   PRODUTO — encaixe com o header e o footer (mesmo padrão da home)
+   - mesma largura das outras seções do site: 90% / máx. 1200px
+   - sem margem em cima e embaixo: o banner nasce logo abaixo do header
+     e o footer começa logo depois do conteúdo
+   - --topo-h = altura do header fixo (logo + menu + faixa "Produtos - ...").
+     Se sobrar espaço ou o banner ficar escondido, ajuste só esse número.
+   ========================================================================= */
 
 .produto {
+  --topo-h: 185px;
+  width: 90%;
   max-width: 1200px;
-  margin: 50px auto;
+  margin: 0 auto;
   font-family: Arial, sans-serif;
-  border: 1px solid #ddd; /* Opcional: apenas para ver o limite */
 }
 
 /* BANNER: Ocupa 100% da largura do container */
 .banner-topo img {
-  margin-top: 170px;
+  margin-top: var(--topo-h);
   width: 100%;
   display: block; /* Remove o espaço fantasma abaixo da imagem */
   height: auto;
@@ -527,7 +125,7 @@ img.ok{
 /* LINHA INFERIOR: Colada no banner */
 .linha-inferior {
   display: grid;
-  grid-template-columns: 38% 62%; 
+  grid-template-columns: minmax(0, 38%) minmax(0, 62%);
   background: #ffffff;
   /* Sem padding-top para ficar colado no banner */
 }
@@ -600,14 +198,27 @@ img.ok{
 
 /* RESPONSIVO: Mantendo a estrutura de 2 colunas como pedido */
 @media (max-width: 900px) {
-  .produto { margin: 20px; }
-  .linha-inferior { 
-    grid-template-columns: 1fr; /* Muda para uma coluna só no celular */
+  /* header mobile é mais baixo (sem o menu): o banner sobe junto */
+  .produto { --topo-h: 135px; }
+
+  .linha-inferior {
+    grid-template-columns: minmax(0, 1fr); /* Muda para uma coluna só no celular */
   }
   .texto-produto-1 {
     border-right: none;
     border-bottom: 1px solid #eee;
   }
+
+  /* abas um pouco maiores para o toque */
+  .opcoes button { padding: 9px 14px; font-size: 13px; }
+}
+
+@media (max-width: 600px) {
+  .texto-produto-1,
+  .texto-produto-2 { padding: 16px; }
+
+  /* abas preenchem a linha toda, sem sobra torta */
+  .opcoes button { flex: 1 1 auto; padding: 10px; }
 }
 
 .container-imagem-tecnica {
@@ -756,6 +367,30 @@ img.ok{
   }
 }
 
+/* Celular estreito: continua em 2 colunas, mas o ícone fica em cima do texto
+   (lado a lado o texto ficava com ~80px de largura) */
+@media (max-width: 480px) {
+  .ES { gap: 14px; }
+
+  .ES-item {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ES-item > img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .tittleC1 { font-size: 13px; }
+
+  .ES-item p,
+  .ES-item h4 {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+}
+
 
 
 /* --- [C2] MOSTRUÁRIO DE CORES RESPONSIVO --- */
@@ -772,6 +407,7 @@ img.ok{
 /* BLOCO SUPERIOR (CORES + IMAGEM) */
 .cores-destaque-container {
   display: flex;
+  flex-wrap: wrap; /* se não couber, a imagem desce em vez de vazar */
   align-items: center;
   justify-content: center;
   gap: 12px;
@@ -813,33 +449,18 @@ img.ok{
 
 
 
-/* SWATCH */
+/* SWATCH (sem efeito hover) */
 .quadrado-cor {
   width: 90px;
   height: 55px;
   border-radius: 5px;
   margin-right: 5px;
-    transition: 90ms;
 }
 
 /* TEXTO */
 .cor-item span {
   max-width: 70px;
   line-height: 1.1;
-      transition: 95ms;
-}
-
-.cor-item:hover .quadrado-cor {
-  transition: 1s;
-   width: 100px;
-  height: 75px;
-  transform: translateY(-6px);
-
-  box-shadow:
-    0 0 0 2px rgba(73, 14, 63, 0.18),   /* borda de luz */
-    0 0 18px 6px rgba(35, 26, 36, 0.25),
-    0 0 40px 14px rgba(82, 70, 83, 0.18),
-    0 0 70px 28px rgba(213, 202, 214, 0.08);
 }
 
 
@@ -853,7 +474,7 @@ img.ok{
 .imagem-lateral-cores img {
   height: 100%;
   max-height: calc((38px * 2) + 8px); /* 2 linhas + gap */
-  width: 95;
+  width: auto;
   max-width: 190px;
   border-radius: 8px;
   object-fit: cover;
@@ -871,22 +492,46 @@ img.ok{
    RESPONSIVO
 ========================= */
 @media (max-width: 600px) {
-  .linha-topo {
-    grid-template-columns: repeat(4, 1fr);
+  #c2.conteudo {
+    padding-top: 24px;
   }
 
+  /* cores em cima, imagem embaixo, tudo na largura da tela */
+  .cores-destaque-container {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .coluna-cores-topo {
+    width: 100%;
+  }
+
+  .linha-topo,
   .grade-cores-geral {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 6px;
+    width: 100%;
   }
 
   .quadrado-cor {
-    width: 44px;
-    height: 30px;
+    width: 100%;
+    height: 44px;
+    margin-right: 0;
   }
 
   .cor-item span {
-    font-size: 9px;
-    line-height: 1.05;
+    max-width: none;
+    font-size: 10.5px;
+    line-height: 1.2;
+  }
+
+  .imagem-lateral-cores img {
+    width: 100%;
+    max-width: none;
+    height: 120px;
+    max-height: none;
   }
 }
 .conteudo {
@@ -950,7 +595,12 @@ img.ok{
   }
 }
 
-
+@media (max-width: 600px) {
+  .btn-download {
+    display: flex;
+    width: 100%;
+  }
+}
 
 
 
@@ -1025,8 +675,8 @@ img.ok{
 }
 
 /* Impede o zoom no foco de inputs, selects e textareas */
-input, 
-select, 
+input,
+select,
 textarea {
     font-size: 16px !important;
 }
@@ -1093,6 +743,14 @@ textarea {
   font-size: 14px !important;
   background: #fff;
   transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* No celular os campos ficam com 16px: o iPhone não dá zoom ao tocar */
+@media (max-width: 900px) {
+  .calc-group input,
+  .calc-group select {
+    font-size: 16px !important;
+  }
 }
 
 .calc-group input:focus,
@@ -1498,11 +1156,12 @@ textarea {
   margin-top: 3px;
 }
 
+/* quantidade quebra de linha se for longa ("2 Latas de 15 L + 3 Latas...") */
 .calc-produto-linha b {
   color: var(--roxo-veloz);
   font-size: 13px;
   text-align: right;
-  white-space: nowrap;
+  max-width: 55%;
 }
 
 
@@ -1580,6 +1239,16 @@ textarea {
 
   .calc-produto-linha b {
     text-align: left;
+    max-width: none;
+  }
+
+  .btn-remover-item {
+    width: 32px;
+    height: 32px;
+  }
+
+  .calc-insumo-header span {
+    font-size: 10px;
   }
 
 }
@@ -1731,7 +1400,8 @@ textarea {
   border: 1px solid #e1d4e8;
   border-radius: 0 12px 12px 12px;
   padding: 26px 26px 26px calc(var(--gp-seta) + 22px);
-  scroll-margin-top: 170px;
+  /* rolagem do guia para abaixo do header fixo */
+  scroll-margin-top: calc(var(--topo-h, 170px) + 10px);
 }
 
 /* Todos os painéis ocupam o mesmo lugar: a altura nunca "pula" */
@@ -1892,6 +1562,15 @@ textarea {
 }
 
 
+/* ---------- NOTEBOOK PEQUENO / TABLET (lista e texto lado a lado, mais estreitos) ---------- */
+
+@media (max-width: 1100px) {
+  #c6 .gp-cartoes {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+
+
 /* ---------- CELULAR ---------- */
 
 @media (max-width: 768px) {
@@ -1956,4 +1635,3 @@ textarea {
     transition-delay: 0s !important;
   }
 }
-       
