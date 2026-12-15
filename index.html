@@ -104,9 +104,7 @@
     </defs>
   </svg>
 
-  <!-- ===================== CARROSSEL DO BANNER =====================
-       Para cada slide: troque o href (link ao clicar) e o src da imagem.
-       Para ter mais slides, é só copiar um bloco <a class="vm-hero__slide">. -->
+  
   <section class="vm-hero" aria-roledescription="carrossel" aria-label="Destaques Tintas Veloz">
     <div class="vm-hero__viewport">
 
@@ -132,9 +130,6 @@
   </section>
 
 
-  <!-- ===================== PARA CADA AMBIENTE, UMA SOLUÇÃO =====================
-       Cena 1: bandeiras  ->  Cena 2: Exterior / Interior  ->  Cena 3: linhas e produtos
-       As imagens, nomes, linhas e links dos produtos ficam no topo do home.js (const DATA). -->
   <section class="vm-ambientes" id="ambientes" aria-labelledby="vmTitulo">
     <div class="vm-stage" id="vmStage">
 
@@ -175,10 +170,7 @@
       </button>
     </div>
   </section>
-<!-- ===================== VELOZCOLOR IA — CATÁLOGO CORES PRONTAS =====================
-       Cena 1: famílias (bandeiras sobre a foto)  ->  Cena 2: tons da família  ->  Cena 3: cor escolhida + produtos + ChatGPT
-       Cores, produtos e textos ficam no topo do velozcoloria.js.
-       Para trocar a foto de fundo, troque o src de .vc-photo. -->
+
   <section class="vc" id="velozColorIA" aria-labelledby="vcTitulo">
 
     <!-- Molde das bandeiras (clip-path). Não apagar. -->
@@ -274,113 +266,133 @@
   </section>
 
 
+  <section class="lp" id="lojaProxima" aria-labelledby="lpTitulo">
 
-<!-- ===================== ENCONTRE A LOJA MAIS PERTO DE VOCÊ =====================
-     Fica dentro do <main class="vm-main">, logo depois da seção VelozColor IA (colada, sem espaço).
-     Cards, textos e busca são gerados/ligados pelo loja-proxima.js (pega os dados no Firestore).
-     Para ajustar cores e tamanhos, veja o topo do loja-proxima.css. -->
-<section class="lp" id="lojaProxima" aria-labelledby="lpTitulo">
-
-  <!-- Moldes (clip-path). Não apagar. -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <!-- Card do parceiro -->
-      <clipPath id="lpShape" clipPathUnits="objectBoundingBox">
-        <path d="M0,0.09 Q0,0 0.09,0 H0.66 Q0.82,0 0.84,0.17 L1,1 H0 Z"/>
-      </clipPath>
-      <!-- Bloco cinza das buscas -->
-      <clipPath id="lpPanel" clipPathUnits="objectBoundingBox">
-        <path d="M0,0 H0.6 Q0.7,0 0.735,0.14 L1,1 H0 Z"/>
-      </clipPath>
-    </defs>
-  </svg>
-
-  <div class="lp-stage" id="lpStage">
-
-    <!-- Fundo de mapa (decorativo) -->
-    <svg class="lp-map" viewBox="0 0 1510 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <g fill="none" stroke-linecap="butt" stroke-linejoin="round">
-        <!-- ruas largas -->
-        <g stroke="#d4d6d9" stroke-width="24">
-          <path d="M45 0 L170 305"/>
-          <path d="M385 0 L440 140 L520 190"/>
-          <path d="M470 165 L975 0"/>
-          <path d="M365 262 L560 372 L735 480 L1510 500"/>
-        </g>
-        <!-- ruas finas -->
-        <g stroke="#cfd2d5" stroke-width="2">
-          <path d="M20 225 L160 180 L330 155 L520 160"/>
-          <path d="M0 268 L360 262"/>
-          <path d="M700 0 L720 50 L800 70"/>
-          <path d="M895 285 L985 440 L1010 500"/>
-          <path d="M1180 185 L1510 215"/>
-          <path d="M480 340 L520 250 L540 190"/>
-          <path d="M1180 0 L1210 90"/>
-        </g>
-      </g>
-    </svg>
-
-    <h2 class="lp-title lp-rise" id="lpTitulo">Encontre a loja<br>mais perto<br>de você</h2>
-
-    <!-- Pin 3D -->
-    <svg class="lp-pin lp-rise" viewBox="0 0 105 170" aria-hidden="true" focusable="false">
+    <!-- Moldes (clip-path) da seção. Não apagar. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="lpPinFront" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#9a45b4"/>
-          <stop offset="1" stop-color="#7a2c93"/>
-        </linearGradient>
-        <clipPath id="lpPinClip">
-          <path d="M44 4C20 4 2 22 2 48c0 30 28 62 42 118 12-52 40-84 40-118C84 22 68 4 44 4Z"/>
+        <!-- Cartão: canto de cima arredondado, lado direito inclinado -->
+        <clipPath id="lpCardShape" clipPathUnits="objectBoundingBox">
+          <path d="M0,0.09 Q0,0 0.09,0 H0.70 Q0.84,0 0.865,0.14 L1,1 H0.08 Q0,1 0,0.92 Z"/>
+        </clipPath>
+        <!-- Painel das buscas -->
+        <clipPath id="lpPanelShape" clipPathUnits="objectBoundingBox">
+          <path d="M0,0 H0.58 Q0.73,0 0.79,0.11 L1,1 H0 Z"/>
         </clipPath>
       </defs>
-      <!-- lateral (espessura) -->
-      <path d="M58 8c24 4 42 22 42 46 0 32-26 64-38 112L44 166c14-56 40-88 40-118C84 24 74 12 58 8Z" fill="#5a1670"/>
-      <!-- frente -->
-      <path d="M44 4C20 4 2 22 2 48c0 30 28 62 42 118 12-52 40-84 40-118C84 22 68 4 44 4Z" fill="url(#lpPinFront)"/>
-      <!-- faixa de luz -->
-      <g clip-path="url(#lpPinClip)">
-        <path d="M-4 38 L96 8 L96 52 L-4 82 Z" fill="#c08ad0" opacity=".38"/>
-      </g>
-      <!-- furo -->
-      <ellipse cx="46" cy="46" rx="18" ry="22" fill="#6a1c82"/>
-      <ellipse cx="50" cy="44" rx="14" ry="19" fill="#e5e6e8"/>
     </svg>
 
-    <!-- Bloco cinza com as buscas -->
-    <div class="lp-panel">
-      <div class="lp-field lp-rise">
-        <label for="lp-cep">Busca por CEP</label>
-        <div class="lp-input">
-          <input type="text" id="lp-cep" placeholder="00000-000" maxlength="9" inputmode="numeric" autocomplete="postal-code">
-          <button type="button" id="lp-btn-cep" aria-label="Buscar por CEP">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.5 10.9l4.8 4.8 1.4-1.4-4.8-4.8A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
-          </button>
+    <div class="lp-stage" id="lpStage">
+
+      <!-- Fundo: mapa de ruas (genérico) -->
+      <svg class="lp-map" viewBox="0 0 800 328" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#d1d3d4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40,215 L330,24"                    stroke-width="12" pathLength="1" style="--d:0"/>
+          <path d="M120,340 L330,170 L560,62 L840,-10" stroke-width="10" pathLength="1" style="--d:1"/>
+          <path d="M44,-6 L104,96 L116,240"            stroke-width="3"  pathLength="1" style="--d:2"/>
+          <path d="M-10,128 L236,108 L430,72"          stroke-width="3"  pathLength="1" style="--d:3"/>
+          <path d="M304,-10 L292,124 L350,340"         stroke-width="3"  pathLength="1" style="--d:4"/>
+          <path d="M520,-10 L548,124 L592,340"         stroke-width="3"  pathLength="1" style="--d:5"/>
+          <path d="M430,96 L840,176"                   stroke-width="3"  pathLength="1" style="--d:6"/>
+          <path d="M660,-10 L704,340"                  stroke-width="3"  pathLength="1" style="--d:7"/>
+        </g>
+      </svg>
+
+      <!-- Esquerda: título, pin e buscas -->
+      <div class="lp-left">
+        <div class="lp-head">
+          <h2 class="lp-title" id="lpTitulo">
+            <span class="lp-ln">Encontre a loja</span>
+            <span class="lp-ln">mais perto</span>
+            <span class="lp-ln">de você</span>
+          </h2>
+
+          <!-- Pin 3D -->
+          <svg class="lp-pin" viewBox="0 0 64 86" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="lpPinF" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0"   stop-color="#b883c0"/>
+                <stop offset=".55" stop-color="#8d3f9d"/>
+                <stop offset="1"   stop-color="#6d2380"/>
+              </linearGradient>
+              <linearGradient id="lpPinS" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7a2d8d"/>
+                <stop offset="1" stop-color="#4c1460"/>
+              </linearGradient>
+            </defs>
+            <ellipse class="lp-pin__shadow" cx="31" cy="82" rx="9" ry="2.6" fill="#000"/>
+            <g class="lp-pin__body">
+              <path d="M35 6C21 6 10 17 10 31c0 17 17 31 25 49 8-18 25-32 25-49C60 17 49 6 35 6z" fill="url(#lpPinS)"/>
+              <path d="M30 2C16 2 5 13 5 27c0 17 17 31 25 49 8-18 25-32 25-49C55 13 44 2 30 2z" fill="url(#lpPinF)"/>
+              <path d="M9 19C12 10 20 4.5 30 4.5" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="30" cy="27" rx="11.5" ry="12.5" fill="#5b1a6c"/>
+              <ellipse cx="32" cy="29.5" rx="9.4" ry="10.4" fill="#e6e7e8"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- O lojas.js coloca aqui, no começo, o botão que mostra a busca feita (só no celular) -->
+        <div class="lp-panel">
+          <div class="lp-fields">
+            <div class="lp-fields__in">
+
+              <div class="lp-field">
+                <label for="lp-cep">Busca por CEP</label>
+                <div class="lp-inp">
+                  <input id="lp-cep" type="text" inputmode="numeric" autocomplete="postal-code"
+                         maxlength="9" enterkeyhint="search" spellcheck="false">
+                  <button type="button" class="lp-go" id="lp-btn-cep" aria-label="Buscar por CEP">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5 5"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="lp-field">
+                <label for="lp-cidade">Busca por Cidade</label>
+                <div class="lp-inp">
+                  <input id="lp-cidade" type="text" autocomplete="address-level2"
+                         enterkeyhint="search" spellcheck="false">
+                  <button type="button" class="lp-go" id="lp-btn-cidade" aria-label="Buscar por cidade">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5 5"/></svg>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="lp-field lp-rise">
-        <label for="lp-cidade">Busca por Cidade</label>
-        <div class="lp-input">
-          <input type="text" id="lp-cidade" placeholder="Ex: Belém" autocomplete="address-level2">
-          <button type="button" id="lp-btn-cidade" aria-label="Buscar por cidade">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.5 10.9l4.8 4.8 1.4-1.4-4.8-4.8A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
-          </button>
+      <!-- Direita: cartões das lojas (o lojas.js preenche #lp-results) -->
+      <div class="lp-col" role="group" aria-roledescription="carrossel" aria-label="Lojas Veloz encontradas">
+       <div class="lp-car">
+        <div class="lp-results" id="lp-results" aria-live="polite">
+          <!-- Antes da primeira busca: cartões "fantasma" (o JS troca tudo ao buscar) -->
+          <div class="lp-card-wrap lp-ghost" style="--k:0" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="lp-card-wrap lp-ghost" style="--k:1" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="lp-card-wrap lp-ghost" style="--k:2" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="lp-card-wrap lp-ghost" style="--k:3" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="lp-card-wrap lp-ghost" style="--k:4" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="lp-card-wrap lp-ghost" style="--k:5" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="lp-card-wrap lp-ghost" style="--k:6" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="lp-card-wrap lp-ghost" style="--k:7" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
         </div>
+
+        <p class="lp-hint"><strong>Digite seu CEP ou sua cidade</strong>para ver as lojas Veloz mais perto de você.</p>
+
+        <!-- Setas e bolinhas: aparecem só quando há mais de uma página (lojas-carrossel.js) -->
+        <button type="button" class="lp-arrow lp-arrow--prev" id="lp-prev" aria-label="Lojas anteriores" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="lp-arrow lp-arrow--next" id="lp-next" aria-label="Próximas lojas" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+        <div class="lp-dots" id="lp-dots" aria-label="Páginas de lojas"></div>
+       </div>
       </div>
+
     </div>
-
-    <!-- Cards dos parceiros (gerados pelo loja-proxima.js) -->
-    <div class="lp-results" id="lp-results" aria-live="polite"></div>
-
-  </div>
-</section>
-
-
-
-
-
-
-
+  </section>
 
 </main>
 
@@ -425,85 +437,90 @@
       }
     }
   </style>
-  <footer class="footer">
-    <!-- FAIXA DEGRADÊ -->
-    <div class="footer-strip"></div>
 
-    <!-- CONTEÚDO PRINCIPAL -->
-    <div class="footer-main">
+<!-- =====================================================================
+     FOOTER — Tintas Veloz (baseado no PDF "Endereço Site 2")
+     Substitui todo o <footer class="footer"> antigo. Classes com prefixo "ft-".
+     CSS: footer.css (colar no fim do home.css / style.css ou linkar no <head>)
+     ===================================================================== -->
+<footer class="ft">
 
-      <!-- COLUNA 1 - LOGO -->
-      <div class="footer-col footer-col-logo">
-        <img class="footer-logo" src="/assets/img/width_550.png" alt="Logo Veloz">
+  <!-- Faixa roxa com corte diagonal (canto superior esquerdo) -->
+  <div class="ft-strip" aria-hidden="true"></div>
 
-        <p class="footer-text">
-          Veloz Química Derivados de Petróleo e Solventes Ltda.
-          <br>
-          Av. Getúlio Vargas, s/n<br>
-          CNPJ: 04.051.523/0001-18 - I.E: 15 213765-3 <br>
-        </p>
-      </div>
+  <div class="ft-inner">
 
-      <!-- COLUNA 2 - SELOS / REDES -->
-      <div class="footer-col footer-col-selos">
-
-        <div class="selos-top">
-          <img src="https://i.postimg.cc/RVb2DmtT/Isso-9001.png" alt="">
-          <img class="selo-quadrado" src="https://i.postimg.cc/Zn5DwsKX/SELO-ABRAFATI.png" alt="">
-
-
-        </div>
-        <div class="selos-middle">
-          <img src="selo-meio.png" alt="">
-
-
-          <img src="https://i.postimg.cc/XJwjmcX9/nopara.png" alt="">
-          <br>
-          <img class="ok" src="https://i.postimg.cc/3RVnZ8Vx/SAC-Veloz.png" alt="">
-        </div>
-
-
-
-      </div>
-
-      <!-- COLUNA 3 - MENU -->
-      <div class="footer-col footer-col-menu">
-
-        <div class="menu-col">
-          <h4>Empresa</h4>
-          <ul>
-            <li><a href="/historia/index.html">História</a></li>
-            <li>Produtos</li>
-            <li>Certificações</li>
-            <li>Download</li>
-          </ul>
-        </div>
-
-        <div class="menu-col">
-          <h4>Contato</h4>
-          <ul>
-            <li>Fale conosco</li>
-            <li>Marketing</li>
-            <li>Comercial</li>
-            <li>Trabalhe conosco</li>
-          </ul>
-        </div>
-
-        <div class="menu-col">
-          <h4>Serviços</h4>
-          <ul>
-            <li>Área do Pintor</li>
-            <li>Loja parceira</li>
-            <li>Cálculo de tinta</li>
-            <li>Escolha a cor</li>
-          </ul>
-        </div>
-
-      </div>
-
+    <!-- COLUNA 1 — LOGO + ENDEREÇO -->
+    <div class="ft-col ft-col--brand">
+      <a href="/index.html" class="ft-logo-link">
+        <img class="ft-logo" src="/assets/img/width_550.png" alt="Tintas Veloz">
+      </a>
+      <p class="ft-address">
+        Veloz Química, Derivados de Petróleo e Solventes Ltda.<br>
+        Av. Getúlio Vargas s/n - Begolândia - Benevides - Pará - CEP: 68795-000<br>
+        CNPJ:04051523/0001-18 - I.E.:15.213765-3
+      </p>
     </div>
 
-  </footer>
+    <!-- COLUNA 2 — SAC + PRODUZIDO NO PARÁ -->
+    <div class="ft-col ft-col--sac">
+      <img class="ft-sac" src="https://i.postimg.cc/3RVnZ8Vx/SAC-Veloz.png" alt="SAC Veloz - 91-3724-7100 - sac@tintasveloz.com.br">
+      <img class="ft-para" src="https://i.postimg.cc/XJwjmcX9/nopara.png" alt="Produzido no Pará">
+    </div>
+
+    <!-- COLUNA 3 — MENU -->
+    <nav class="ft-col ft-col--menu" aria-label="Rodapé">
+      <div class="ft-menu">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="/historia/index.html">História</a></li>
+          <li><a href="/produtos/index.html">Produtos</a></li>
+          <li><a href="/certificacoes/index.html">Certificações</a></li>
+          <li><a href="#">Downloads</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-menu">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="/contato/index.html">Fale conosco</a></li>
+          <li><a href="#">Marketing</a></li>
+          <li><a href="#">Comercial</a></li>
+          <li><a href="#">Trabalhe conosco</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-menu">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#">Área do Pintor</a></li>
+          <li><a href="/lojaparceira/index.html">Loja parceira</a></li>
+          <li><a href="#">Cálculo de tinta</a></li>
+          <li><a href="#">Escolha a cor</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- COLUNA 4 — REDES SOCIAIS (Instagram, Facebook, YouTube) -->
+    
+
+    <!-- COLUNA 5 — SELO DE QUALIDADE -->
+    <div class="ft-col ft-col--selo">
+      <img class="ft-selo" src="https://i.postimg.cc/Zn5DwsKX/SELO-ABRAFATI.png" alt="Programa Setorial da Qualidade - Tintas Imobiliárias - Abrafati">
+    </div>
+<div class="ft-col ft-col--social">
+      <a href="https://www.instagram.com/tintasveloz" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <img src="/assets/svg/instagram-icon-svgrepo-com.svg" alt="Instagram">
+      </a>
+      <a href="https://www.facebook.com/veloztintas" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <img src="https://www.svgrepo.com/show/521654/facebook.svg" alt="Facebook">
+      </a>
+      <a href="https://www.youtube.com/@Tintas_Veloz" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <img src="https://www.svgrepo.com/show/513089/youtube-168.svg" alt="YouTube">
+      </a>
+    </div>
+  </div>
+</footer>
 </body>
 
 </html>

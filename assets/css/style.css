@@ -252,31 +252,6 @@ main { flex: 1; }
 
 
 
-/* --- FOOTER --- */
-.footer { background: #fff; width: 100%; }
-.footer-strip { height: 60px; width: 100%; background: var(--roxo-veloz); padding: 0;}
-.footer-main { max-width: 1280px; margin: 0 auto; padding: 60px 40px; display: grid; grid-template-columns: 1.2fr 1fr 1.5fr; gap: 40px; align-items: flex-start; }
-.footer-col-logo { position: relative; margin-top: -16px; }
-.footer-logo { width: 220px; margin-top: -300px; }
-.footer-text { margin-top: 20px; font-size: 12px; color: #1d1d1f; line-height: 1.5; }
-.footer-col-selos { display: flex; flex-direction: column; gap: 25px; }
-.selos-top, .selos-middle { display: flex; gap: 20px; align-items: center; }
-.selos-top img, .selos-middle img { height: 50px; }
-.social-icons { display: flex; gap: 12px; }
-.footer-social { width: 24px; height: 24px; filter: brightness(0); transition: 0.3s; }
-.footer-col-menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-.menu-col h4 { font-size: 14px; margin-bottom: 12px; }
-.menu-col ul { list-style: none; }
-.menu-col li { font-size: 13px; margin-bottom: 8px; cursor: pointer; }
-.menu-col ul li a {
-  text-decoration: none; color: #1d1d1f;
-}
-
-img.ok{
-  width: auto;
-  height: 27px;   /* ajusta aqui */
-  object-fit: contain;
-}
 
 /* --- MOBILE --- */
 .hamburger { display: none; background: none; border: none; color: var(--roxo-veloz); font-size: 30px; cursor: pointer; z-index: 999999999999999999999999999999999999999999999; }
@@ -284,10 +259,7 @@ img.ok{
 @media (max-width: 900px) {
   .nav-desktop, .search-social { display: none; }
   .hamburger { display: block;  }
-  .footer-main { grid-template-columns: 1fr; text-align: center; }
-  .footer-logo { margin: -120px auto 0; }
-  .selos-top, .selos-middle, .social-icons { justify-content: center; }
-  .footer-col-menu { grid-template-columns: 1fr; gap: 25px; }
+  
 }
 
 
@@ -314,5 +286,219 @@ img.ok{
 
 
 
+/* =========================================================================
+   footer.css — rodapé da home (Tintas Veloz), baseado no PDF "Endereço Site 2"
+   Tudo escopado em .ft (não depende nem conflita com o .footer antigo).
+   Fonte: Exo 2 (já carregada na página).
+   ========================================================================= */
 
+.ft {
+  --ft-roxo: #6b0c79;
+  --ft-ink: #2b2b30;
+  --ft-gray: #8a8a90;
+
+  position: relative;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #fff;
+  color: var(--ft-ink);
+}
+
+.ft,
+.ft * {
+  font-family: 'Exo 2', sans-serif;
+  box-sizing: border-box;
+}
+
+.ft h4,
+.ft p,
+.ft ul {
+  margin: 0;
+  padding: 0;
+}
+
+.ft ul { list-style: none; }
+
+.ft a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Faixa roxa com corte diagonal ---------- */
+
+.ft-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 21%;
+  height: 52px;
+  background: var(--ft-roxo);
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  -webkit-clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+
+/* ---------- Grade principal (proporções do PDF) ---------- */
+
+.ft-inner {
+  position: relative;
+  display: grid;
+  /* logo e SAC flexíveis; menu, redes e selo ocupam só o espaço que precisam
+     (assim nada passa por cima de nada) e o selo fica ao lado dos ícones */
+  grid-template-columns: minmax(0, 17fr) minmax(0, 20fr) auto auto auto;
+  column-gap: clamp(20px, 3.4vw, 48px);
+  align-items: start;
+  padding: 14px 24px 44px 13%;
+}
+
+.ft-col { min-width: 0; }
+
+/* Coluna 1 — logo + endereço */
+.ft-logo-link { display: inline-block; }
+
+.ft-logo {
+  display: block;
+  width: 140px;
+  height: auto;
+}
+
+.ft-address {
+  margin-top: 14px;
+  padding-left: 12px;
+  font-size: 10.5px;
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: -.1px;
+  color: var(--ft-ink);
+}
+
+/* Coluna 2 — SAC + Produzido no Pará */
+.ft-col--sac {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding-top: 8px;
+}
+
+.ft-sac  { display: block; height: 30px; width: auto; }
+.ft-para { display: block; height: 28px; width: auto; }
+
+/* Coluna 3 — menu */
+.ft-col--menu {
+  display: flex;
+  gap: clamp(16px, 3vw, 40px);
+  padding-top: 22px;
+}
+
+.ft-menu h4 {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -.2px;
+  margin-bottom: 12px;
+  white-space: nowrap;
+}
+
+.ft-menu li + li { margin-top: 9px; }
+
+.ft-menu a {
+  font-size: 11px;
+  font-weight: 300;
+  white-space: nowrap;
+  transition: color .25s;
+}
+
+.ft-menu a:hover,
+.ft-menu a:focus-visible {
+  color: var(--ft-roxo);
+  outline: none;
+}
+
+/* Coluna 4 — redes sociais (empilhadas, cinza) */
+.ft-col--social {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 22px;
+}
+
+.ft-col--social a {
+  display: block;
+  width: 25px;
+  height: 25px;
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), opacity .25s;
+}
+
+.ft-col--social img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* deixa os ícones no cinza do PDF, qualquer que seja a cor original */
+  filter: brightness(0) invert(.55);
+}
+
+.ft-col--social a:hover,
+.ft-col--social a:focus-visible {
+  transform: translateY(-3px) scale(1.08);
+  outline: none;
+}
+
+/* Coluna 5 — selo */
+.ft-col--selo { padding-top: 22px; }
+
+.ft-selo {
+  display: block;
+  width: 80px;
+  height: auto;
+}
+
+/* =========================================================================
+   RESPONSIVO — TABLETS
+   ========================================================================= */
+
+@media (max-width: 1000px) {
+
+  .ft-strip { width: 34%; }
+
+  .ft-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 24px;
+    padding: 14px 22px 36px;
+  }
+
+  .ft-col--brand { grid-column: 1 / -1; }
+
+  .ft-address { padding-left: 0; font-size: 11.5px; }
+
+  .ft-col--sac,
+  .ft-col--menu,
+  .ft-col--social,
+  .ft-col--selo { padding-top: 0; }
+
+  .ft-col--menu {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .ft-col--social {
+    flex-direction: row;
+    gap: 20px;
+  }
+}
+
+/* =========================================================================
+   RESPONSIVO — CELULARES
+   ========================================================================= */
+
+@media (max-width: 600px) {
+
+  .ft-strip { width: 46%; height: 46px; }
+
+  .ft-inner { grid-template-columns: 1fr; }
+
+  .ft-col--sac { flex-wrap: wrap; }
+
+  .ft-col--selo { order: 5; }
+}
 
