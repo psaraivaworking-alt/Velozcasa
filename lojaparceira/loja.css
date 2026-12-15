@@ -67,11 +67,15 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
+  overflow: hidden;
 }
 
-.lp-map path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
+.lp-map img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* =========================================================================
@@ -105,28 +109,17 @@
   white-space: nowrap;
 }
 
-/* Pin 3D */
+/* Ícone de localização (PNG) */
 .lp-pin {
   position: absolute;
   left: 66%;
   top: 42%;
   width: 17%;
   height: auto;
-  overflow: visible;
+  display: block;
   pointer-events: none;
-}
-
-.lp-pin__body {
   transform-origin: 50% 95%;
-  transform-box: fill-box;
-  animation: lp-float 3.4s ease-in-out 1.7s infinite;
-}
-
-.lp-pin__shadow {
-  opacity: .18;
-  transform-origin: 50% 50%;
-  transform-box: fill-box;
-  animation: lp-shadow 3.4s ease-in-out 1.7s infinite;
+  filter: drop-shadow(0 6px 8px rgba(35, 31, 32, .22));
 }
 
 /* Painel cinza-azulado (a ponta passa por baixo dos cartões, como no PDF) */
@@ -592,7 +585,7 @@
 }
 
 /* Depois da 1ª busca o pin dá um pulinho */
-.lp-stage.is-buscou .lp-pin__body {
+.lp-stage.is-buscou .lp-pin {
   animation: lp-hop .8s cubic-bezier(.3, 1.4, .5, 1), lp-float 3.4s ease-in-out .8s infinite;
 }
 
@@ -608,9 +601,9 @@
   50%      { transform: translateY(-5px); }
 }
 
-@keyframes lp-shadow {
-  0%, 100% { transform: scale(1);  opacity: .18; }
-  50%      { transform: scale(.8); opacity: .1; }
+@keyframes lp-map-pan {
+  from { transform: scale(1.06) translate3d(-1.5%, 1%, 0); }
+  to   { transform: scale(1) translate3d(0, 0, 0); }
 }
 
 /* =========================================================================
@@ -618,7 +611,7 @@
    ========================================================================= */
 
 /* Antes de aparecer: escondido. Se o JS falhar, a "rede de segurança" mostra tudo em 6 s. */
-.lp:not(.is-in) .lp-map path,
+.lp:not(.is-in) .lp-map img,
 .lp:not(.is-in) .lp-ln,
 .lp:not(.is-in) .lp-pin,
 .lp:not(.is-in) .lp-panel,
@@ -628,20 +621,20 @@
 }
 
 @keyframes lp-failsafe {
-  to { opacity: 1; transform: none; stroke-dashoffset: 0; }
+  to { opacity: 1; transform: none; }
 }
 
-.lp:not(.is-in) .lp-map path { stroke-dashoffset: 1; }
+.lp:not(.is-in) .lp-map img { opacity: .6; transform: scale(1.06) translate3d(-1.5%, 1%, 0); }
 .lp:not(.is-in) .lp-ln       { opacity: 0; transform: translateY(55%); }
 .lp:not(.is-in) .lp-pin      { opacity: 0; }
 .lp:not(.is-in) .lp-panel    { opacity: 0; transform: translateX(-36px); }
 .lp:not(.is-in) .lp-field    { opacity: 0; transform: translateY(12px); }
 .lp:not(.is-in) .lp-ghost    { opacity: 0; }
 
-/* Ruas se desenham */
-.lp-map path {
-  transition: stroke-dashoffset 1.8s cubic-bezier(.5, 0, .2, 1);
-  transition-delay: calc(var(--d) * 110ms);
+/* Mapa entra com zoom/deslocamento suave */
+.lp.is-in .lp-map img {
+  opacity: 1;
+  animation: lp-map-pan 1.6s var(--lp-ease) both;
 }
 
 /* Linhas do título sobem */
@@ -654,23 +647,14 @@
 
 /* Pin cai e quica; depois flutua */
 .lp.is-in .lp-pin {
-  transition: opacity .3s ease .5s;
-}
-
-.lp.is-in .lp-pin__body {
+  opacity: 1;
   animation:
     lp-drop 1.1s cubic-bezier(.3, 1.3, .5, 1) .5s both,
     lp-float 3.4s ease-in-out 1.7s infinite;
 }
 
-.lp.is-in .lp-pin__shadow {
-  animation:
-    lp-shadow-in 1.1s ease .5s both,
-    lp-shadow 3.4s ease-in-out 1.7s infinite;
-}
-
 /* (o pulinho pós-busca precisa ganhar da queda inicial) */
-.lp.is-in .lp-stage.is-buscou .lp-pin__body {
+.lp.is-in .lp-stage.is-buscou .lp-pin {
   animation: lp-hop .8s cubic-bezier(.3, 1.4, .5, 1), lp-float 3.4s ease-in-out .8s infinite;
 }
 
@@ -680,11 +664,6 @@
   60%  { transform: translateY(0) scale(1.1, .88); }
   80%  { transform: translateY(-8px) scale(.97, 1.03); }
   100% { transform: none; }
-}
-
-@keyframes lp-shadow-in {
-  from { opacity: 0; transform: scale(.3); }
-  to   { opacity: .18; transform: none; }
 }
 
 /* Painel desliza da esquerda; campos aparecem em sequência */
@@ -821,7 +800,7 @@
     animation: none !important;
   }
 
-  .lp:not(.is-in) .lp-map path,
+  .lp:not(.is-in) .lp-map img,
   .lp:not(.is-in) .lp-ln,
   .lp:not(.is-in) .lp-pin,
   .lp:not(.is-in) .lp-panel,
@@ -829,6 +808,5 @@
   .lp:not(.is-in) .lp-ghost {
     opacity: 1;
     transform: none;
-    stroke-dashoffset: 0;
   }
 }

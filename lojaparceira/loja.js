@@ -1,4 +1,3 @@
-
 // ============================================================================
 // ENCONTRE A LOJA MAIS PERTO DE VOCÊ
 // Busca de parceiros, renderização dos resultados e carrossel
@@ -63,6 +62,22 @@ function normalizar(texto) {
         .replace(/[\u0300-\u036f]/g, "")
         .toUpperCase()
         .trim();
+}
+
+function limparCep(cep) {
+    return String(cep ?? "").replace(/\D/g, "");
+}
+
+function formatarCep(cepLimpo) {
+    return cepLimpo.replace(/^(\d{5})(\d{3})$/, "$1-$2");
+}
+
+function obterDataMs(valor) {
+    if (!valor) return 0;
+    if (typeof valor.toMillis === "function") return valor.toMillis();
+    if (typeof valor.seconds === "number") return valor.seconds * 1000;
+    const ms = new Date(valor).getTime();
+    return Number.isNaN(ms) ? 0 : ms;
 }
 
 const ehCelular = () => window.matchMedia('(max-width: 900px)').matches;
@@ -145,12 +160,12 @@ function mensagem(titulo, texto) {
     `;
 }
 
-function renderizarLista(snap) {
+function renderizarLista(lista) {
     resultsList.innerHTML = "";
 
     let k = 0;
 
-    snap.forEach(docSnap => {
+    lista.forEach(docSnap => {
         const emp = docSnap.data();
 
         if (emp && emp.aparecerboolemn !== false) {
@@ -190,15 +205,12 @@ async function buscar(campo, valor, termo) {
                 "📍 Nenhum parceiro Veloz encontrado",
                 "Tente buscar por uma cidade vizinha ou verifique o CEP."
             );
-
             return;
         }
 
-        renderizarLista(snap);
-
+        renderizarLista(snap.docs);
     } catch (e) {
         console.error("Erro ao buscar:", e);
-
         mensagem(
             "Erro ao buscar dados",
             "Tente novamente em instantes."
@@ -278,10 +290,9 @@ function avisar(input) {
 }
 
 // Formatação automática do CEP
-
 if (cepInput) {
     cepInput.addEventListener('input', (e) => {
-        let value = e.target.value.replace(/\D/g, '');
+        let value = limparCep(e.target.value);
 
         if (value.length > 8) {
             value = value.slice(0, 8);
@@ -295,22 +306,55 @@ if (cepInput) {
     });
 }
 
-// Busca por CEP
-
-function buscarPorCep() {
+// Busca por CEP (aceita formatado "00000-000" ou limpo "00000000" e ordena sem exigir índice composto)
+async function buscarPorCep() {
     if (!cepInput) return;
 
-    const val = cepInput.value.trim();
+    const cepLimpo = limparCep(cepInput.value);
 
-    if (val.length < 9) {
+    if (cepLimpo.length !== 8) {
         return avisar(cepInput);
     }
 
-    buscar("endereco.cep", val, `CEP ${val}`);
+    const cepFormatado = formatarCep(cepLimpo);
+    modoCompacto(`CEP ${cepFormatado}`);
+
+    mensagem(
+        "Buscando parceiros...",
+        "Localizando lojas na região selecionada."
+    );
+
+    try {
+        const q = query(
+            collection(db, "usuarios"),
+            where("endereco.cep", "in", [cepFormatado, cepLimpo])
+        );
+
+        const snap = await getDocs(q);
+
+        if (snap.empty) {
+            mensagem(
+                "📍 Nenhum parceiro Veloz encontrado",
+                "Tente buscar por uma cidade vizinha ou verifique o CEP."
+            );
+            return;
+        }
+
+        const docsOrdenados = [...snap.docs].sort(
+            (a, b) => obterDataMs(a.data()?.data_cadastro) - obterDataMs(b.data()?.data_cadastro)
+        );
+
+        renderizarLista(docsOrdenados);
+    } catch (e) {
+        console.error("Erro ao buscar por CEP:", e);
+        mensagem(
+            "Erro ao buscar dados",
+            "Tente novamente em instantes."
+        );
+    }
 }
 
 // Busca por cidade
-
 function buscarPorCidade() {
     if (!cidadeInput) return;
 
@@ -328,7 +372,6 @@ function buscarPorCidade() {
 }
 
 // Eventos dos botões
-
 document.getElementById('lp-btn-cep')
     ?.addEventListener('click', buscarPorCep);
 
@@ -336,7 +379,6 @@ document.getElementById('lp-btn-cidade')
     ?.addEventListener('click', buscarPorCidade);
 
 // Eventos do teclado
-
 cepInput?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') buscarPorCep();
 });

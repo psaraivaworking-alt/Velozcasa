@@ -266,133 +266,103 @@
   </section>
 
 
-  <section class="lp" id="lojaProxima" aria-labelledby="lpTitulo">
+<section class="lp" id="lojaProxima" aria-labelledby="lpTitulo">
 
-    <!-- Moldes (clip-path) da seção. Não apagar. -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-      <defs>
-        <!-- Cartão: canto de cima arredondado, lado direito inclinado -->
-        <clipPath id="lpCardShape" clipPathUnits="objectBoundingBox">
-          <path d="M0,0.09 Q0,0 0.09,0 H0.70 Q0.84,0 0.865,0.14 L1,1 H0.08 Q0,1 0,0.92 Z"/>
-        </clipPath>
-        <!-- Painel das buscas -->
-        <clipPath id="lpPanelShape" clipPathUnits="objectBoundingBox">
-          <path d="M0,0 H0.58 Q0.73,0 0.79,0.11 L1,1 H0 Z"/>
-        </clipPath>
-      </defs>
-    </svg>
+  <!-- Moldes (clip-path) da seção. Não apagar. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Cartão: canto de cima arredondado, lado direito inclinado -->
+      <clipPath id="lpCardShape" clipPathUnits="objectBoundingBox">
+        <path d="M0,0.09 Q0,0 0.09,0 H0.70 Q0.84,0 0.865,0.14 L1,1 H0.08 Q0,1 0,0.92 Z"/>
+      </clipPath>
+      <!-- Painel das buscas -->
+      <clipPath id="lpPanelShape" clipPathUnits="objectBoundingBox">
+        <path d="M0,0 H0.58 Q0.73,0 0.79,0.11 L1,1 H0 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
 
-    <div class="lp-stage" id="lpStage">
+  <div class="lp-stage" id="lpStage">
 
-      <!-- Fundo: mapa de ruas (genérico) -->
-      <svg class="lp-map" viewBox="0 0 800 328" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <g fill="none" stroke="#d1d3d4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M40,215 L330,24"                    stroke-width="12" pathLength="1" style="--d:0"/>
-          <path d="M120,340 L330,170 L560,62 L840,-10" stroke-width="10" pathLength="1" style="--d:1"/>
-          <path d="M44,-6 L104,96 L116,240"            stroke-width="3"  pathLength="1" style="--d:2"/>
-          <path d="M-10,128 L236,108 L430,72"          stroke-width="3"  pathLength="1" style="--d:3"/>
-          <path d="M304,-10 L292,124 L350,340"         stroke-width="3"  pathLength="1" style="--d:4"/>
-          <path d="M520,-10 L548,124 L592,340"         stroke-width="3"  pathLength="1" style="--d:5"/>
-          <path d="M430,96 L840,176"                   stroke-width="3"  pathLength="1" style="--d:6"/>
-          <path d="M660,-10 L704,340"                  stroke-width="3"  pathLength="1" style="--d:7"/>
-        </g>
-      </svg>
+    <!-- Fundo: imagem de mapa -->
+    <div class="lp-map" aria-hidden="true">
+      <img src="https://ik.imagekit.io/r5go3drjx/WhatsApp%20Image%202026-12-14%20at%2017.29.23.jpeg" alt="" loading="lazy" decoding="async">
+    </div>
 
-      <!-- Esquerda: título, pin e buscas -->
-      <div class="lp-left">
-        <div class="lp-head">
-          <h2 class="lp-title" id="lpTitulo">
-            <span class="lp-ln">Encontre a loja</span>
-            <span class="lp-ln">mais perto</span>
-            <span class="lp-ln">de você</span>
-          </h2>
+    <!-- Esquerda: título, pin e buscas -->
+    <div class="lp-left">
+      <div class="lp-head">
+        <h2 class="lp-title" id="lpTitulo">
+          <span class="lp-ln">Encontre a loja</span>
+          <span class="lp-ln">mais perto</span>
+          <span class="lp-ln">de você</span>
+        </h2>
 
-          <!-- Pin 3D -->
-          <svg class="lp-pin" viewBox="0 0 64 86" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="lpPinF" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0"   stop-color="#b883c0"/>
-                <stop offset=".55" stop-color="#8d3f9d"/>
-                <stop offset="1"   stop-color="#6d2380"/>
-              </linearGradient>
-              <linearGradient id="lpPinS" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#7a2d8d"/>
-                <stop offset="1" stop-color="#4c1460"/>
-              </linearGradient>
-            </defs>
-            <ellipse class="lp-pin__shadow" cx="31" cy="82" rx="9" ry="2.6" fill="#000"/>
-            <g class="lp-pin__body">
-              <path d="M35 6C21 6 10 17 10 31c0 17 17 31 25 49 8-18 25-32 25-49C60 17 49 6 35 6z" fill="url(#lpPinS)"/>
-              <path d="M30 2C16 2 5 13 5 27c0 17 17 31 25 49 8-18 25-32 25-49C55 13 44 2 30 2z" fill="url(#lpPinF)"/>
-              <path d="M9 19C12 10 20 4.5 30 4.5" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
-              <ellipse cx="30" cy="27" rx="11.5" ry="12.5" fill="#5b1a6c"/>
-              <ellipse cx="32" cy="29.5" rx="9.4" ry="10.4" fill="#e6e7e8"/>
-            </g>
-          </svg>
-        </div>
+        <!-- Ícone de localização -->
+        <img class="lp-pin" src="https://ik.imagekit.io/r5go3drjx/Icone%20Maps.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </div>
 
-        <!-- O lojas.js coloca aqui, no começo, o botão que mostra a busca feita (só no celular) -->
-        <div class="lp-panel">
-          <div class="lp-fields">
-            <div class="lp-fields__in">
+      <!-- O lojas.js coloca aqui, no começo, o botão que mostra a busca feita (só no celular) -->
+      <div class="lp-panel">
+        <div class="lp-fields">
+          <div class="lp-fields__in">
 
-              <div class="lp-field">
-                <label for="lp-cep">Busca por CEP</label>
-                <div class="lp-inp">
-                  <input id="lp-cep" type="text" inputmode="numeric" autocomplete="postal-code"
-                         maxlength="9" enterkeyhint="search" spellcheck="false">
-                  <button type="button" class="lp-go" id="lp-btn-cep" aria-label="Buscar por CEP">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5 5"/></svg>
-                  </button>
-                </div>
+            <div class="lp-field">
+              <label for="lp-cep">Busca por CEP</label>
+              <div class="lp-inp">
+                <input id="lp-cep" type="text" inputmode="numeric" autocomplete="postal-code"
+                       maxlength="9" enterkeyhint="search" spellcheck="false">
+                <button type="button" class="lp-go" id="lp-btn-cep" aria-label="Buscar por CEP">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5 5"/></svg>
+                </button>
               </div>
-
-              <div class="lp-field">
-                <label for="lp-cidade">Busca por Cidade</label>
-                <div class="lp-inp">
-                  <input id="lp-cidade" type="text" autocomplete="address-level2"
-                         enterkeyhint="search" spellcheck="false">
-                  <button type="button" class="lp-go" id="lp-btn-cidade" aria-label="Buscar por cidade">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5 5"/></svg>
-                  </button>
-                </div>
-              </div>
-
             </div>
+
+            <div class="lp-field">
+              <label for="lp-cidade">Busca por Cidade</label>
+              <div class="lp-inp">
+                <input id="lp-cidade" type="text" autocomplete="address-level2"
+                       enterkeyhint="search" spellcheck="false">
+                <button type="button" class="lp-go" id="lp-btn-cidade" aria-label="Buscar por cidade">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5 5"/></svg>
+                </button>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Direita: cartões das lojas (o lojas.js preenche #lp-results) -->
-      <div class="lp-col" role="group" aria-roledescription="carrossel" aria-label="Lojas Veloz encontradas">
-       <div class="lp-car">
-        <div class="lp-results" id="lp-results" aria-live="polite">
-          <!-- Antes da primeira busca: cartões "fantasma" (o JS troca tudo ao buscar) -->
-          <div class="lp-card-wrap lp-ghost" style="--k:0" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="lp-card-wrap lp-ghost" style="--k:1" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="lp-card-wrap lp-ghost" style="--k:2" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="lp-card-wrap lp-ghost" style="--k:3" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="lp-card-wrap lp-ghost" style="--k:4" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="lp-card-wrap lp-ghost" style="--k:5" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="lp-card-wrap lp-ghost" style="--k:6" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="lp-card-wrap lp-ghost" style="--k:7" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-
-        <p class="lp-hint"><strong>Digite seu CEP ou sua cidade</strong>para ver as lojas Veloz mais perto de você.</p>
-
-        <!-- Setas e bolinhas: aparecem só quando há mais de uma página (lojas-carrossel.js) -->
-        <button type="button" class="lp-arrow lp-arrow--prev" id="lp-prev" aria-label="Lojas anteriores" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-        </button>
-        <button type="button" class="lp-arrow lp-arrow--next" id="lp-next" aria-label="Próximas lojas" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-        </button>
-        <div class="lp-dots" id="lp-dots" aria-label="Páginas de lojas"></div>
-       </div>
+    <!-- Direita: cartões das lojas (o lojas.js preenche #lp-results) -->
+    <div class="lp-col" role="group" aria-roledescription="carrossel" aria-label="Lojas Veloz encontradas">
+     <div class="lp-car">
+      <div class="lp-results" id="lp-results" aria-live="polite">
+        <!-- Antes da primeira busca: cartões "fantasma" (o JS troca tudo ao buscar) -->
+        <div class="lp-card-wrap lp-ghost" style="--k:0" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="lp-card-wrap lp-ghost" style="--k:1" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="lp-card-wrap lp-ghost" style="--k:2" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="lp-card-wrap lp-ghost" style="--k:3" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="lp-card-wrap lp-ghost" style="--k:4" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="lp-card-wrap lp-ghost" style="--k:5" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="lp-card-wrap lp-ghost" style="--k:6" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="lp-card-wrap lp-ghost" style="--k:7" aria-hidden="true"><div class="lp-card"><i></i><i></i><i></i><i></i><i></i></div></div>
       </div>
 
+
+      <!-- Setas e bolinhas: aparecem só quando há mais de uma página (lojas-carrossel.js) -->
+      <button type="button" class="lp-arrow lp-arrow--prev" id="lp-prev" aria-label="Lojas anteriores" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="lp-arrow lp-arrow--next" id="lp-next" aria-label="Próximas lojas" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+      <div class="lp-dots" id="lp-dots" aria-label="Páginas de lojas"></div>
+     </div>
     </div>
-  </section>
+
+  </div>
+</section>
 
 </main>
 
