@@ -1,36 +1,30 @@
 /* =========================================================================
-   loja.css — Seção "Encontre a loja mais perto de você"
-   Tudo escopado em .lp (não mexe no resto do site).
+   lojas.css — Seção "Encontre a loja mais perto de você"
+   Feito em cima do lojas.js do projeto (que não muda). Tudo escopado em .lp
+   (não mexe em header, menu, footer nem nas outras seções da home).
+   Fonte: Exo 2 (já carregada na home).
 
-   1) Variáveis e base
-   2) Palco (desktop)
-   3) Título, pin e busca
-   4) Cards e mensagens
-   5) Animações
-   6) Tablet e celular (até 900px)
-   7) Celular pequeno (até 480px)
-   8) Movimento reduzido
-   ========================================================================= */
-
-/* =========================================================================
-   1) VARIÁVEIS E BASE
+   Classes que o JS controla:
+     .lp.is-in ............ a seção apareceu na tela (anima a entrada)
+     #lpStage.is-buscou ... já houve uma busca
+     #lpStage.is-expanded . (celular) buscas abertas de novo
+     .lp-toggle-busca ..... botão "termo buscado + Alterar" (só celular)
+     .lp-card-wrap / .lp-card / .lp-msg ... resultados e mensagens
+     input.is-erro ........ campo vazio/incompleto (balança)
    ========================================================================= */
 
 .lp {
-  --lp-bg: #e5e6e8;
-  --lp-painel: #9eabb4;
-  --lp-ink: #2b2b30;
-  --lp-roxo: var(--roxo-veloz, #6b0c79);
+  --lp-bg: #e6e7e8;
+  --lp-panel: #9caab3;
+  --lp-ink: #231f20;
+  --lp-accent: var(--roxo-veloz, #6b0c79);
   --lp-ease: cubic-bezier(.22, 1, .36, 1);
   --lp-pop: cubic-bezier(.34, 1.56, .64, 1);
-  --lp-pad: clamp(22px, 4vw, 48px);   /* mesma margem interna da VelozColor */
-  --lp-header: 85px;                  /* altura do header fixo no celular */
 
-  /* Mesma largura das outras seções */
   width: 90%;
   max-width: 1200px;
   margin: 0 auto;
-  scroll-margin-top: var(--lp-header);
+  scroll-margin-top: 100px;            /* o JS rola até a seção no celular; deixa o header fixo livre */
 }
 
 .lp,
@@ -47,27 +41,24 @@
   cursor: pointer;
 }
 
-.lp h2,
-.lp h3,
-.lp p,
-.lp label {
+:where(.lp) h2,
+:where(.lp) h3,
+:where(.lp) p {
   margin: 0;
   padding: 0;
 }
 
 /* =========================================================================
-   2) PALCO (desktop): coluna de busca à esquerda, lojas à direita
+   1) PALCO E MAPA
    ========================================================================= */
 
 .lp-stage {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(310px, 36%) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto;
-  height: clamp(480px, 43vw, 520px);  /* mesma altura das outras seções */
+  grid-template-columns: 35.4% 1fr;
+  aspect-ratio: 2.44 / 1;              /* proporção do PDF (cresce se precisar) */
   overflow: hidden;
   background: var(--lp-bg);
-  color: var(--lp-ink);
 }
 
 .lp-map {
@@ -78,389 +69,747 @@
   pointer-events: none;
 }
 
+.lp-map path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
 /* =========================================================================
-   3) TÍTULO, PIN E BUSCA
+   2) ESQUERDA — TÍTULO, PIN E BUSCAS
    ========================================================================= */
 
-.lp .lp-title {
+.lp-left {
   position: relative;
-  z-index: 2;
-  grid-area: 1 / 1;
-  align-self: start;
-  padding: clamp(30px, 4.3vw, 52px) 0 0 var(--lp-pad);
-  font-size: clamp(28px, 3.1vw, 40px);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -.5px;
-}
-
-.lp-pin {
-  position: relative;
-  z-index: 2;
-  grid-area: 1 / 1;
-  align-self: end;
-  justify-self: end;
-  width: clamp(48px, 5.5vw, 76px);
-  height: auto;
-  margin: 0 24px 6px 0;
-}
-
-.lp-panel {
-  position: relative;
-  z-index: 2;
-  grid-area: 2 / 1;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 30px 25% 34px var(--lp-pad);
-  background: var(--lp-painel);
-  clip-path: url(#lpPanel);
-  -webkit-clip-path: url(#lpPanel);
+  min-width: 0;
 }
 
-.lp .lp-field label {
+.lp-head {
+  position: relative;
+  flex: 1 1 auto;
+  padding: 13% 0 4% 8.5%;
+}
+
+.lp-title {
+  font-size: clamp(24px, 2.95vw, 37px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.4px;
+  color: var(--lp-ink);
+}
+
+.lp-ln {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Pin 3D */
+.lp-pin {
+  position: absolute;
+  left: 66%;
+  top: 42%;
+  width: 17%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lp-pin__body {
+  transform-origin: 50% 95%;
+  transform-box: fill-box;
+  animation: lp-float 3.4s ease-in-out 1.7s infinite;
+}
+
+.lp-pin__shadow {
+  opacity: .18;
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: lp-shadow 3.4s ease-in-out 1.7s infinite;
+}
+
+/* Painel cinza-azulado (a ponta passa por baixo dos cartões, como no PDF) */
+.lp-panel {
+  position: relative;
+  flex: 0 0 auto;
+  width: 109%;
+  padding: 8% 0 8.2% 17%;
+  background: var(--lp-panel);
+  clip-path: url(#lpPanelShape);
+  -webkit-clip-path: url(#lpPanelShape);
+}
+
+.lp-fields { display: block; }
+
+.lp-field + .lp-field {
+  margin-top: clamp(14px, 2.1vw, 26px);
+}
+
+.lp-field label {
   display: block;
   margin-bottom: 6px;
-  font-size: 16px;
+  font-size: clamp(13px, 1.45vw, 18px);
   font-weight: 300;
-  line-height: 1.2;
+  line-height: 1.1;
   color: #fff;
 }
 
-.lp-input {
+.lp-inp {
   position: relative;
-  width: min(250px, 100%);
+  width: 53%;
 }
 
-.lp .lp-input input {
+.lp-inp input {
+  display: block;
   width: 100%;
-  height: 40px;
-  margin: 0;
-  padding: 0 44px 0 12px;
+  min-width: 0;
+  height: clamp(30px, 3.1vw, 39px);
+  padding: 0 40px 0 12px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--lp-ink);
+  font-size: clamp(14px, 1.3vw, 16px);
+  letter-spacing: .3px;
+  outline: none;
+  transition: box-shadow .3s, transform .35s var(--lp-pop);
+}
+
+.lp-inp input:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .55), 0 6px 14px rgba(35, 31, 32, .16);
+}
+
+/* Lupa discreta dentro do campo (o PDF não mostra botão; o JS aceita Enter ou clique) */
+.lp-go {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 0 6px 6px 0;
+  color: #8a949b;
+  transition: color .25s, transform .3s var(--lp-pop);
+}
+
+.lp-go svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.lp-go:hover,
+.lp-go:focus-visible {
+  color: var(--lp-accent);
+  transform: scale(1.14);
+  outline: none;
+}
+
+/* Campo vazio / CEP incompleto: o JS põe .is-erro por 1,6 s */
+.lp-inp input.is-erro {
+  animation: lp-shake .5s ease;
+  box-shadow: 0 0 0 3px rgba(200, 40, 55, .75);
+}
+
+@keyframes lp-shake {
+  0%, 100% { transform: none; }
+  20%      { transform: translateX(-7px); }
+  45%      { transform: translateX(6px); }
+  70%      { transform: translateX(-4px); }
+  88%      { transform: translateX(2px); }
+}
+
+/* Botão "CEP 00000-000 · Alterar" (criado pelo JS; só aparece no celular) */
+.lp-toggle-busca {
+  display: none;
+  width: 100%;
+  height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  border-radius: 6px;
   background: #fff;
   color: var(--lp-ink);
   font-size: 15px;
+  text-align: left;
+  transition: box-shadow .3s, transform .35s var(--lp-pop);
+}
+
+.lp-toggle-busca:hover { transform: translateY(-1px); }
+
+.lp-toggle-busca:focus-visible {
   outline: none;
-  transition: box-shadow .25s ease;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .6);
 }
 
-.lp .lp-input input::placeholder { color: #9a9aa2; }
-
-.lp .lp-input input:focus {
-  box-shadow: 0 0 0 3px rgba(107, 12, 121, .35);
+.lp-busca-termo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
 }
 
-.lp .lp-input input.is-erro {
-  box-shadow: 0 0 0 3px #d6453d;
-  animation: lp-shake .32s ease;
+.lp-busca-acao {
+  flex: 0 0 auto;
+  font-weight: 600;
+  color: var(--lp-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-
-.lp .lp-input button {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border-radius: 4px;
-  display: grid;
-  place-items: center;
-  background: var(--lp-roxo);
-  transition: filter .25s, transform .3s var(--lp-pop);
-}
-
-.lp .lp-input button:hover,
-.lp .lp-input button:focus-visible {
-  transform: scale(1.06);
-  filter: brightness(1.2);
-}
-
-.lp-input button svg {
-  width: 20px;
-  height: 20px;
-  fill: #fff;
-}
-
-/* Barra compacta: só existe no celular, depois da busca */
-.lp .lp-toggle-busca { display: none; }
 
 /* =========================================================================
-   4) CARDS E MENSAGENS
+   3) DIREITA — CARROSSEL DE CARTÕES
+      Desktop: páginas de 8 (2 linhas de 4, como no PDF).
+      Celular: páginas de 4 (2 x 2). Setas e bolinhas passam de página.
    ========================================================================= */
 
-.lp-results {
+.lp-col {
   position: relative;
   z-index: 2;
-  grid-area: 1 / 2 / 3 / 3;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  grid-auto-rows: max-content;
-  align-content: start;
-  gap: 18px;
-  padding: 32px var(--lp-pad) 32px 16px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--lp-painel) transparent;
+  align-self: center;
+  min-width: 0;
+  padding: 0 2.4% 0 0;
+  margin-top: -1.5%;
+  container-type: inline-size;         /* base das medidas em cqw */
 }
 
-.lp-results:empty { display: none; }
+.lp-car {
+  --gap: clamp(8px, 1.2vw, 14px);
+  --cols: 4;                           /* colunas por página */
+  --rowh: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) * 1.02);
+
+  position: relative;
+}
+
+.lp-results {
+  display: grid;
+  /* --tc (total de colunas) é calculado pelo lojas-carrossel.js: páginas x colunas */
+  grid-template-columns: repeat(var(--tc, var(--cols)), calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)));
+  grid-template-rows: repeat(2, minmax(var(--rowh), auto));   /* nome grande? a linha cresce, nada é cortado */
+  gap: var(--gap);
+  padding: 8px 0 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.lp-results::-webkit-scrollbar { display: none; }
 
 .lp-card-wrap {
-  display: flex;
+  container-type: inline-size;         /* o texto do cartão escala com a largura dele */
   min-width: 0;
-  animation: lp-pop .65s var(--lp-pop) both;
-  animation-delay: calc(var(--k, 0) * 55ms + 60ms);
-  transition: filter .3s ease;
+  transition: transform .45s var(--lp-pop);
+  animation: lp-born .85s var(--lp-pop) backwards;
+  animation-delay: calc(var(--v, var(--k, 0)) * 85ms);
 }
 
-/* A sombra fica no "pai", porque o clip-path corta a sombra do card */
+/* Ordem de leitura por página (linha 1 depois linha 2), mesmo com a lista vindo do JS */
+@media (min-width: 601px) {
+  .lp-results > .lp-card-wrap:nth-child(8n+1),
+  .lp-results > .lp-card-wrap:nth-child(8n+2),
+  .lp-results > .lp-card-wrap:nth-child(8n+3),
+  .lp-results > .lp-card-wrap:nth-child(8n+4) { grid-row: 1; }
+
+  .lp-results > .lp-card-wrap:nth-child(8n+5),
+  .lp-results > .lp-card-wrap:nth-child(8n+6),
+  .lp-results > .lp-card-wrap:nth-child(8n+7),
+  .lp-results > .lp-card-wrap:nth-child(8n+8) { grid-row: 2; }
+
+  /* início de cada página: a rolagem "encaixa" aqui */
+  .lp-results > .lp-card-wrap:nth-child(8n+1),
+  .lp-results > .lp-card-wrap:nth-child(8n+5) { scroll-snap-align: start; }
+}
+
+/* Antes de aparecer, o cartão fica escondido; o lojas-carrossel.js liga .is-vis
+   quando ele entra na tela (ao descer a página ou ao passar de página). */
+.lp.has-car .lp-card-wrap:not(.is-vis) {
+  animation: none;
+  opacity: 0;
+  transform: translateY(28px) scale(.45) rotate(-7deg);
+}
+
+/* Setas */
+.lp-arrow {
+  position: absolute;
+  z-index: 4;
+  top: calc(50% + 4px - 18px);                             /* no meio, entre as duas linhas */
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff !important;
+  color: var(--lp-ink) !important;
+  box-shadow: 0 3px 12px rgba(35, 31, 32, .22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, background .25s, color .25s, transform .3s var(--lp-pop);
+}
+
+.lp-arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lp-arrow--prev { left: -18px; }
+.lp-arrow--next { right: -18px; }
+
+.lp.has-pages .lp-arrow:not(:disabled) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lp-arrow:hover:not(:disabled),
+.lp-arrow:focus-visible {
+  background: var(--lp-accent) !important;
+  color: #fff !important;
+  transform: scale(1.1);
+  outline: none;
+}
+
+/* Bolinhas */
+.lp-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 12px);
+  display: none;
+  justify-content: center;
+  gap: 7px;
+}
+
+.lp.has-pages .lp-dots { display: flex; }
+
+.lp-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 99px;
+  background: rgba(35, 31, 32, .28) !important;
+  transition: width .4s var(--lp-ease), background .3s;
+}
+
+.lp-dot.is-on {
+  width: 24px;
+  background: var(--lp-ink) !important;
+}
+
+.lp-dot:focus-visible {
+  outline: 2px solid var(--lp-ink);
+  outline-offset: 3px;
+}
+
+@keyframes lp-born {
+  from { opacity: 0; transform: translateY(28px) scale(.45) rotate(-7deg); }
+  to   { opacity: 1; transform: none; }
+}
+
 .lp-card-wrap:hover {
-  filter: drop-shadow(0 8px 12px rgba(29, 29, 27, .16));
+  transform: translateY(-5px) rotate(-.6deg);
 }
 
 .lp-card {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: 200px;               /* cresce se o texto for longo */
-  padding: 18px 16px 14px 18px;
+  height: 100%;
+  padding: 9.5cqw 0 8cqw 9.5cqw;
   background: #fff;
-  clip-path: url(#lpShape);
-  -webkit-clip-path: url(#lpShape);
+  color: var(--lp-ink);
+  clip-path: url(#lpCardShape);
+  -webkit-clip-path: url(#lpCardShape);
 }
 
-.lp .lp-card h3 {
-  margin-bottom: 10px;
-  padding-right: 24%;              /* desvia do canto recortado */
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-
-.lp .lp-cidade {
-  padding-right: 10%;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.25;
-}
-
-.lp .lp-end {
-  padding-right: 10%;
+.lp-card h3 {
+  margin-bottom: 7cqw;
   font-size: 13px;
+  font-size: clamp(11.5px, 8.6cqw, 17px);
   font-weight: 300;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
+  line-height: 1.05;
+  padding-right: 17cqw;                /* a quina de cima é arredondada: o texto precisa de folga */
+  overflow-wrap: break-word;           /* nome inteiro; se não couber, desce para a linha de baixo */
 }
 
-.lp .lp-zap {
-  margin-top: auto;
-  padding-top: 12px;
-  align-self: flex-end;
+.lp-cidade {
+  font-size: 12px;
+  font-size: clamp(10.5px, 7.8cqw, 15.5px);
+  font-weight: 500;
+  line-height: 1.1;
+  padding-right: 14cqw;
+  overflow-wrap: break-word;
+}
+
+.lp-end {
+  margin-top: 1cqw;
+  font-size: 11px;
+  font-size: clamp(9.5px, 7.2cqw, 14px);
+  font-weight: 300;
+  line-height: 1.08;
+  padding-right: 12cqw;
+  overflow-wrap: break-word;
+}
+
+.lp-zap {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: 2.4cqw;
+  align-self: flex-end;
+  margin: auto 8cqw 0 0;
+  padding-top: 3cqw;
+  font-size: 10px;
+  font-size: clamp(9.5px, 6.7cqw, 13px);
+  font-weight: 300;
   color: var(--lp-ink);
   text-decoration: none;
-  white-space: nowrap;
 }
 
 .lp-zap svg {
-  width: 26px;
-  height: 26px;
-  flex: none;
-  transition: transform .35s var(--lp-pop);
+  width: 13cqw;
+  min-width: 19px;
+  height: auto;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  transition: transform .4s var(--lp-pop);
 }
 
 .lp-zap:hover svg,
 .lp-zap:focus-visible svg {
-  transform: scale(1.15) rotate(-6deg);
+  transform: scale(1.18) rotate(-10deg);
 }
 
-/* Mensagem (buscando / sem resultado / erro) */
-.lp-msg {
-  grid-column: 1 / -1;
-  padding: 24px 18px;
-  background: #fff;
-  text-align: center;
+.lp-zap:focus-visible {
+  outline: 2px solid var(--lp-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.lp-msg-in { animation: lp-pop .45s var(--lp-ease) both; }
+/* Cartões "fantasma" (antes da primeira busca) */
+.lp-ghost { animation: lp-ghost .8s var(--lp-ease) backwards; animation-delay: calc(var(--v, var(--k, 0)) * 70ms + 250ms); }
+.lp-ghost:hover { transform: none; }
+.lp-ghost .lp-card { background: rgba(255, 255, 255, .55); }
 
-.lp .lp-msg h3 {
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--lp-roxo);
-}
-
-.lp .lp-msg p {
-  margin-top: 6px;
-  font-size: 14px;
-  font-weight: 300;
-}
-
-/* =========================================================================
-   5) ANIMAÇÕES
-   ========================================================================= */
-
-.lp-rise {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity .7s ease, transform .8s var(--lp-ease);
-  transition-delay: calc(var(--r, 0) * 90ms + 200ms);
-}
-
-.lp.is-in .lp-rise {
-  opacity: 1;
-  transform: none;
-}
-
-.lp.is-in .lp-pin { animation: lp-pin-float 3.4s ease-in-out 1s infinite; }
-
-.lp-field:nth-of-type(1) { --r: 1; }
-.lp-field:nth-of-type(2) { --r: 2; }
-
-@keyframes lp-pin-float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-6px); }
-}
-
-@keyframes lp-shake {
-  0%, 100% { transform: translateX(0); }
-  25%      { transform: translateX(-5px); }
-  75%      { transform: translateX(5px); }
-}
-
-@keyframes lp-pop {
-  from { opacity: 0; transform: translateY(20px) scale(.92); }
+@keyframes lp-ghost {
+  from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: none; }
 }
 
+.lp-ghost i {
+  display: block;
+  height: 7px;
+  margin-bottom: 7px;
+  border-radius: 4px;
+  background: #d7d9db;
+}
+
+.lp-ghost i:nth-child(1) { width: 72%; }
+.lp-ghost i:nth-child(2) { width: 58%; margin-bottom: 16px; }
+.lp-ghost i:nth-child(3) { width: 46%; }
+.lp-ghost i:nth-child(4) { width: 66%; }
+.lp-ghost i:nth-child(5) { width: 40%; }
+
+/* Mensagens ("Buscando…", "Nenhum parceiro…", "Erro…") ocupam a área toda */
+.lp-msg {
+  grid-column: 1 / span var(--cols);
+  grid-row: 1 / span 2;
+  place-self: center;
+  width: min(92%, 380px);
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 8px 28px rgba(35, 31, 32, .14);
+  color: var(--lp-ink);
+  text-align: center;
+}
+
+.lp-msg h3 {
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lp-msg p {
+  margin-top: 4px;
+  font-size: clamp(13px, 1.2vw, 15px);
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+.lp-msg-in { animation: lp-msg .6s var(--lp-pop) backwards; }
+
+@keyframes lp-msg {
+  from { opacity: 0; transform: translateY(14px) scale(.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Convite antes da primeira busca */
+.lp-hint {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: min(86%, 360px);
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 8px 28px rgba(35, 31, 32, .14);
+  color: var(--lp-ink);
+  font-size: clamp(13px, 1.3vw, 16px);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  transform: translate(-50%, -46%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease, transform .6s var(--lp-ease);
+}
+
+.lp-hint strong {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 700;
+}
+
+.lp.is-in .lp-stage:not(.is-buscou) .lp-hint {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  transition-delay: 1.1s;
+}
+
+/* Depois da 1ª busca o pin dá um pulinho */
+.lp-stage.is-buscou .lp-pin__body {
+  animation: lp-hop .8s cubic-bezier(.3, 1.4, .5, 1), lp-float 3.4s ease-in-out .8s infinite;
+}
+
+@keyframes lp-hop {
+  0%   { transform: none; }
+  30%  { transform: translateY(-16px) scale(.94, 1.08); }
+  60%  { transform: translateY(0) scale(1.08, .92); }
+  100% { transform: none; }
+}
+
+@keyframes lp-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+@keyframes lp-shadow {
+  0%, 100% { transform: scale(1);  opacity: .18; }
+  50%      { transform: scale(.8); opacity: .1; }
+}
+
 /* =========================================================================
-   6) TABLET E CELULAR
+   4) ENTRADA (liga quando o JS põe .is-in na seção)
+   ========================================================================= */
+
+/* Antes de aparecer: escondido. Se o JS falhar, a "rede de segurança" mostra tudo em 6 s. */
+.lp:not(.is-in) .lp-map path,
+.lp:not(.is-in) .lp-ln,
+.lp:not(.is-in) .lp-pin,
+.lp:not(.is-in) .lp-panel,
+.lp:not(.is-in) .lp-field,
+.lp:not(.is-in) .lp-ghost {
+  animation: lp-failsafe .01s 6s forwards;
+}
+
+@keyframes lp-failsafe {
+  to { opacity: 1; transform: none; stroke-dashoffset: 0; }
+}
+
+.lp:not(.is-in) .lp-map path { stroke-dashoffset: 1; }
+.lp:not(.is-in) .lp-ln       { opacity: 0; transform: translateY(55%); }
+.lp:not(.is-in) .lp-pin      { opacity: 0; }
+.lp:not(.is-in) .lp-panel    { opacity: 0; transform: translateX(-36px); }
+.lp:not(.is-in) .lp-field    { opacity: 0; transform: translateY(12px); }
+.lp:not(.is-in) .lp-ghost    { opacity: 0; }
+
+/* Ruas se desenham */
+.lp-map path {
+  transition: stroke-dashoffset 1.8s cubic-bezier(.5, 0, .2, 1);
+  transition-delay: calc(var(--d) * 110ms);
+}
+
+/* Linhas do título sobem */
+.lp-ln {
+  transition: opacity .6s ease, transform .9s var(--lp-ease);
+}
+.lp-ln:nth-child(1) { transition-delay: .15s; }
+.lp-ln:nth-child(2) { transition-delay: .26s; }
+.lp-ln:nth-child(3) { transition-delay: .37s; }
+
+/* Pin cai e quica; depois flutua */
+.lp.is-in .lp-pin {
+  transition: opacity .3s ease .5s;
+}
+
+.lp.is-in .lp-pin__body {
+  animation:
+    lp-drop 1.1s cubic-bezier(.3, 1.3, .5, 1) .5s both,
+    lp-float 3.4s ease-in-out 1.7s infinite;
+}
+
+.lp.is-in .lp-pin__shadow {
+  animation:
+    lp-shadow-in 1.1s ease .5s both,
+    lp-shadow 3.4s ease-in-out 1.7s infinite;
+}
+
+/* (o pulinho pós-busca precisa ganhar da queda inicial) */
+.lp.is-in .lp-stage.is-buscou .lp-pin__body {
+  animation: lp-hop .8s cubic-bezier(.3, 1.4, .5, 1), lp-float 3.4s ease-in-out .8s infinite;
+}
+
+@keyframes lp-drop {
+  0%   { transform: translateY(-70px) scale(.9, 1.1); opacity: 0; }
+  45%  { opacity: 1; }
+  60%  { transform: translateY(0) scale(1.1, .88); }
+  80%  { transform: translateY(-8px) scale(.97, 1.03); }
+  100% { transform: none; }
+}
+
+@keyframes lp-shadow-in {
+  from { opacity: 0; transform: scale(.3); }
+  to   { opacity: .18; transform: none; }
+}
+
+/* Painel desliza da esquerda; campos aparecem em sequência */
+.lp-panel {
+  transition: opacity .7s ease, transform 1s var(--lp-ease);
+  transition-delay: .3s;
+}
+
+.lp-field {
+  transition: opacity .6s ease, transform .8s var(--lp-ease);
+}
+.lp-field:nth-of-type(1) { transition-delay: .75s; }
+.lp-field:nth-of-type(2) { transition-delay: .85s; }
+
+/* =========================================================================
+   5) RESPONSIVO — TABLETS E CELULARES
    ========================================================================= */
 
 @media (max-width: 900px) {
 
-  .lp { --lp-pad: 22px; }
-
   .lp-stage {
-    display: flex;
-    flex-direction: column;
-    height: auto;
-    overflow: visible;             /* permite a barra fixar no topo */
+    display: block;
+    aspect-ratio: auto;
   }
 
-  .lp .lp-title {
-    padding: 28px 84px 22px var(--lp-pad);
-    font-size: clamp(26px, 7vw, 36px);
+  .lp-left { display: block; }
+
+  .lp-head {
+    padding: 30px 22px 8px;
+    min-height: 150px;
   }
+
+  .lp-title { font-size: clamp(26px, 6.2vw, 36px); }
 
   .lp-pin {
-    position: absolute;
-    top: 24px;
-    right: 14px;
-    width: 46px;
-    margin: 0;
+    left: auto;
+    right: 9%;
+    top: 14px;
+    width: clamp(46px, 11vw, 64px);
   }
 
   .lp-panel {
-    gap: 14px;
-    padding: 22px var(--lp-pad) 24px;
+    width: 100%;
+    padding: 24px 22px 26px;
     clip-path: none;
     -webkit-clip-path: none;
+    border-top-right-radius: 64px;
   }
 
-  .lp .lp-field label { font-size: 15px; }
+  .lp-field label { font-size: 16px; }
 
-  .lp-input { width: 100%; }
+  .lp-inp { width: min(100%, 420px); }
 
-  /* 16px evita o zoom automático do iPhone */
-  .lp .lp-input input {
-    height: 46px;
-    padding-right: 52px;
-    font-size: 16px;
+  .lp-inp input {
+    height: 42px;
+    font-size: 16px;                   /* evita o zoom do iOS ao focar */
   }
 
-  .lp .lp-input button {
-    width: 38px;
-    height: 38px;
+  /* Depois de buscar, as buscas recolhem e sobra espaço para os resultados */
+  .lp-stage.is-buscou .lp-toggle-busca { display: flex; }
+
+  .lp-fields {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows .55s var(--lp-ease);
   }
 
-  .lp-results {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    padding: 18px 14px 24px;
-    overflow: visible;
-  }
-
-  /* ---------- Depois de buscar: título some e a busca sobe ---------- */
-
-  .lp-stage.is-buscou .lp-title,
-  .lp-stage.is-buscou .lp-pin,
-  .lp-stage.is-buscou:not(.is-expanded) .lp-field {
-    display: none;
-  }
-
-  .lp-stage.is-buscou .lp-panel {
-    padding: 10px 14px;
-  }
-
-  .lp-stage.is-buscou:not(.is-expanded) .lp-panel {
-    position: sticky;              /* continua à mão ao rolar as lojas */
-    top: var(--lp-header);
-    z-index: 4;
-  }
-
-  .lp-stage.is-buscou.is-expanded .lp-panel {
-    padding-bottom: 20px;
-  }
-
-  .lp .lp-stage.is-buscou .lp-toggle-busca {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    min-height: 46px;
-    padding: 8px 14px;
-    border-radius: 4px;
-    background: #fff;
-    color: var(--lp-ink);
-    font-size: 15px;
-    text-align: left;
-  }
-
-  .lp-busca-termo {
-    min-width: 0;
+  .lp-fields__in {
+    min-height: 0;
     overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
   }
 
-  .lp-busca-acao {
-    flex: none;
-    font-weight: 700;
-    color: var(--lp-roxo);
+  .lp-stage.is-buscou .lp-field:first-child { margin-top: 18px; }
+
+  .lp-stage.is-buscou:not(.is-expanded) .lp-fields { grid-template-rows: 0fr; }
+
+  .lp-stage.is-buscou:not(.is-expanded) .lp-fields__in {
+    visibility: hidden;                /* some do foco do teclado quando recolhido */
+    transition: visibility 0s .55s;
   }
+
+  .lp-stage.is-buscou:not(.is-expanded) .lp-panel { padding-bottom: 22px; }
+
+  .lp-col {
+    align-self: auto;
+    margin-top: 0;
+    padding: 22px 22px 46px;           /* espaço embaixo para as bolinhas */
+  }
+
+  .lp-hint { top: 50%; }
+}
+
+/* Celular: páginas de 4 cartões (2 x 2) */
+@media (max-width: 600px) {
+
+  .lp-car { --cols: 2; }
+
+  .lp-results > .lp-card-wrap:nth-child(4n+1),
+  .lp-results > .lp-card-wrap:nth-child(4n+2) { grid-row: 1; }
+
+  .lp-results > .lp-card-wrap:nth-child(4n+3),
+  .lp-results > .lp-card-wrap:nth-child(4n+4) { grid-row: 2; }
+
+  .lp-results > .lp-card-wrap:nth-child(4n+1),
+  .lp-results > .lp-card-wrap:nth-child(4n+3) { scroll-snap-align: start; }
+
+  .lp-col { padding: 22px 30px 46px; }
+
+  .lp-arrow {
+    top: calc(50% + 4px - 13px);
+    width: 26px;
+    height: 26px;
+    background: rgba(255, 255, 255, .85) !important;
+    color: rgba(35, 31, 32, .75) !important;
+    box-shadow: 0 1px 6px rgba(35, 31, 32, .18);
+  }
+
+  .lp-arrow svg { width: 14px; height: 14px; stroke-width: 2.4; }
+
+  .lp-arrow--prev { left: -28px; }
+  .lp-arrow--next { right: -28px; }
 }
 
 /* =========================================================================
-   7) CELULAR PEQUENO
-   ========================================================================= */
-
-@media (max-width: 480px) {
-  .lp-results { grid-template-columns: minmax(0, 1fr); }
-
-  .lp-card { min-height: 175px; }
-}
-
-/* =========================================================================
-   8) MOVIMENTO REDUZIDO
+   6) ACESSIBILIDADE — MOVIMENTO REDUZIDO
    ========================================================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -470,5 +819,16 @@
     transition-duration: .01ms !important;
     transition-delay: 0s !important;
     animation: none !important;
+  }
+
+  .lp:not(.is-in) .lp-map path,
+  .lp:not(.is-in) .lp-ln,
+  .lp:not(.is-in) .lp-pin,
+  .lp:not(.is-in) .lp-panel,
+  .lp:not(.is-in) .lp-field,
+  .lp:not(.is-in) .lp-ghost {
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
   }
 }
