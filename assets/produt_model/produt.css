@@ -527,11 +527,18 @@ main {
     line-height: 1.2;
   }
 
+  /* desenho fica no topo de tudo, pequeno e centralizado */
+  .imagem-lateral-cores {
+    order: -1;
+    justify-content: center;
+  }
+
   .imagem-lateral-cores img {
-    width: 100%;
-    max-width: none;
-    height: 120px;
-    max-height: none;
+    width: auto;
+    max-width: 190px;
+    height: auto;
+    max-height: 84px;
+    object-fit: contain;
   }
 }
 .conteudo {
