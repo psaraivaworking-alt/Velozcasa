@@ -44,8 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!targetItem) return;
 
     mosaicItems.forEach((item) => {
-      const isSelected = item === targetItem;
-      item.classList.toggle("active", isSelected);
+      const isSelected = item === targetItem; 
       item.setAttribute("aria-selected", String(isSelected));
     });
 

@@ -1642,3 +1642,441 @@ textarea {
     transition-delay: 0s !important;
   }
 }
+
+
+
+/* --- HEADER --- */
+
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--roxo-veloz);
+}
+
+.header-top-bar {
+  padding: 12px 0 0;
+  background: var(--roxo-veloz);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Bloco branco com canto superior esquerdo arredondado e ponta direita chanfrada */
+.header-card {
+  position: relative;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M 16,0 H 1140 Q 1154,0 1161,13 L 1196,71 Q 1202,84 1188,84 H 16 Q 0,84 0,68 V 16 Q 0,0 16,0 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  padding: 12px 54px 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo {
+  height: 54px;
+  width: auto;
+  display: block;
+}
+
+.search-social {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28px;
+  flex-grow: 1;
+}
+
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  font-size: 13px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.search-bar input {
+  width: 280px;
+  padding: 7px 14px 7px 34px;
+  background: #e5e5e5;
+  border: 1px solid #d4d4d4;
+  border-radius: 2px;
+  font-size: 14px;
+  color: #222;
+  outline: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.search-bar input:focus {
+  background: #f2f2f2;
+  border-color: var(--roxo-veloz);
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #111;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social-icon:hover {
+  transform: scale(1.1);
+  opacity: 0.8;
+}
+
+/* --- NAVEGAÇÃO --- */
+.site-header .branco {
+  background: var(--roxo-veloz);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-desktop {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 16px;
+}
+
+.nav-desktop a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 8px 16px;
+  border-radius: 2px;
+  transition: background-color 0.25s ease;
+}
+
+.nav-desktop a:hover,
+.nav-desktop a.here {
+  background-color: var(--roxo-escuro);
+  font-weight: 500;
+}
+
+/* Botão mobile (oculto no desktop) */
+.hamburger {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: var(--roxo-veloz);
+  cursor: pointer;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .header-card {
+    background-image: none;
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 10px 16px;
+  }
+
+  .search-bar input {
+    width: 180px;
+  }
+}
+@media (max-width: 768px) {
+  .search-social,
+  .nav-desktop {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+
+
+
+
+/* --- MOBILE --- */
+.hamburger { display: none; background: none; border: none; color: var(--roxo-veloz); font-size: 30px; cursor: pointer; z-index: 999999999999999999999999999999999999999999999; }
+
+@media (max-width: 900px) {
+  .nav-desktop, .search-social { display: none; }
+  .hamburger { display: block;  }
+  
+}
+
+
+
+
+.menu-mobile { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: var(--roxo-escuro); padding: 30px; z-index: 100; transition: 0.4s;  z-index: 99999999999999999999999999999999999999;}
+.menu-mobile.active { right: 0;  }
+.nav-mobile { display: flex; flex-direction: column; margin-top: 40px; }
+.nav-mobile a { color: white; text-decoration: none; font-size: 18px; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; z-index: 90; }
+.overlay.active { display: block; }
+
+.page-indicator { 
+  background: #a86cac; 
+  color: white; 
+  padding: 12px 0; 
+  font-weight: 700; 
+  text-transform: uppercase; 
+  font-size: 14px; 
+}
+
+
+
+
+
+
+/* =========================================================================
+   footer.css — rodapé da home (Tintas Veloz), baseado no PDF "Endereço Site 2"
+   Tudo escopado em .ft (não depende nem conflita com o .footer antigo).
+   Fonte: Exo 2 (já carregada na página).
+   ========================================================================= */
+
+.ft {
+  --ft-roxo: #6b0c79;
+  --ft-ink: #2b2b30;
+  --ft-gray: #8a8a90;
+
+  position: relative;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #fff;
+  color: var(--ft-ink);
+}
+
+.ft,
+.ft * {
+  font-family: 'Exo 2', sans-serif;
+  box-sizing: border-box;
+}
+
+.ft h4,
+.ft p,
+.ft ul {
+  margin: 0;
+  padding: 0;
+}
+
+.ft ul { list-style: none; }
+
+.ft a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Faixa roxa com corte diagonal ---------- */
+
+.ft-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 21%;
+  height: 52px;
+  background: var(--ft-roxo);
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  -webkit-clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+
+/* ---------- Grade principal (proporções do PDF) ---------- */
+
+.ft-inner {
+  position: relative;
+  display: grid;
+  /* logo e SAC flexíveis; menu, redes e selo ocupam só o espaço que precisam
+     (assim nada passa por cima de nada) e o selo fica ao lado dos ícones */
+  grid-template-columns: minmax(0, 17fr) minmax(0, 20fr) auto auto auto;
+  column-gap: clamp(20px, 3.4vw, 48px);
+  align-items: start;
+  padding: 14px 24px 44px 13%;
+}
+
+.ft-col { min-width: 0; }
+
+/* Coluna 1 — logo + endereço */
+.ft-logo-link { display: inline-block; }
+
+.ft-logo {
+  display: block;
+  width: 140px;
+  height: auto;
+}
+
+.ft-address {
+  margin-top: 14px;
+  padding-left: 12px;
+  font-size: 10.5px;
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: -.1px;
+  color: var(--ft-ink);
+}
+
+/* Coluna 2 — SAC + Produzido no Pará */
+.ft-col--sac {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding-top: 8px;
+}
+
+.ft-sac  { display: block; height: 30px; width: auto; }
+.ft-para { display: block; height: 28px; width: auto; }
+
+/* Coluna 3 — menu */
+.ft-col--menu {
+  display: flex;
+  gap: clamp(16px, 3vw, 40px);
+  padding-top: 22px;
+}
+
+.ft-menu h4 {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -.2px;
+  margin-bottom: 12px;
+  white-space: nowrap;
+}
+
+.ft-menu li + li { margin-top: 9px; }
+
+.ft-menu a {
+  font-size: 11px;
+  font-weight: 300;
+  white-space: nowrap;
+  transition: color .25s;
+}
+
+.ft-menu a:hover,
+.ft-menu a:focus-visible {
+  color: var(--ft-roxo);
+  outline: none;
+}
+
+/* Coluna 4 — redes sociais (empilhadas, cinza) */
+.ft-col--social {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 22px;
+}
+
+.ft-col--social a {
+  display: block;
+  width: 25px;
+  height: 25px;
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), opacity .25s;
+}
+
+.ft-col--social img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* deixa os ícones no cinza do PDF, qualquer que seja a cor original */
+  filter: brightness(0) invert(.55);
+}
+
+.ft-col--social a:hover,
+.ft-col--social a:focus-visible {
+  transform: translateY(-3px) scale(1.08);
+  outline: none;
+}
+
+/* Coluna 5 — selo */
+.ft-col--selo { padding-top: 22px; }
+
+.ft-selo {
+  display: block;
+  width: 80px;
+  height: auto;
+}
+
+/* =========================================================================
+   RESPONSIVO — TABLETS
+   ========================================================================= */
+
+@media (max-width: 1000px) {
+
+  .ft-strip { width: 34%; }
+
+  .ft-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 24px;
+    padding: 14px 22px 36px;
+  }
+
+  .ft-col--brand { grid-column: 1 / -1; }
+
+  .ft-address { padding-left: 0; font-size: 11.5px; }
+
+  .ft-col--sac,
+  .ft-col--menu,
+  .ft-col--social,
+  .ft-col--selo { padding-top: 0; }
+
+  .ft-col--menu {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .ft-col--social {
+    flex-direction: row;
+    gap: 20px;
+  }
+}
+
+/* =========================================================================
+   RESPONSIVO — CELULARES
+   ========================================================================= */
+
+@media (max-width: 600px) {
+
+  .ft-strip { width: 46%; height: 46px; }
+
+  .ft-inner { grid-template-columns: 1fr; }
+
+  .ft-col--sac { flex-wrap: wrap; }
+
+  .ft-col--selo { order: 5; }
+}
+
