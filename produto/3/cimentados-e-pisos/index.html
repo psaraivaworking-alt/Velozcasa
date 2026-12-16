@@ -6,51 +6,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/produt_model/produt.css"> 
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
 </head>
 <body>
-  <header>
-    <div class="container">
-      <div class="header-top">
-        <img src="/assets/img/width_550.png" class="logo" alt="Veloz">
-        <div class="search-social">
-          <div class="search-bar">
-            <input type="text" id="inputBusca" placeholder="Pesquisar produtos...">
+<header class="site-header">
+    <div class="header-top-bar">
+      <div class="container">
+        <div class="header-card">
+          <a href="/index.html" class="logo-link">
+            <img src="/assets/img/width_550.png" class="logo" alt="Tintas Veloz">
+          </a>
+
+          <div class="search-social">
+            <div class="search-bar">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="text" id="inputBusca" placeholder="Pesquisar produtos...">
+            </div>
+            <div class="social-links">
+              <span>Siga-nos</span>
+              <a href="https://www.instagram.com/tintasveloz" target="_blank" rel="noopener noreferrer">
+                <img src="/assets/svg/instagram-icon-svgrepo-com.svg" class="social-icon" alt="Instagram">
+              </a>
+              <a href="https://www.facebook.com/veloztintas" target="_blank" rel="noopener noreferrer">
+                <img src="https://www.svgrepo.com/show/521654/facebook.svg" class="social-icon" alt="Facebook">
+              </a>
+              <a href="https://www.youtube.com/@Tintas_Veloz" target="_blank" rel="noopener noreferrer">
+                <img src="https://www.svgrepo.com/show/513089/youtube-168.svg" class="social-icon" alt="YouTube">
+              </a>
+            </div>
+
           </div>
-          <div class="social-links">
-            <span>Siga-nos</span>
-            <a href="https://www.instagram.com/tintasveloz"><img src="/assets/svg/instagram-icon-svgrepo-com.svg" class="social-icon" alt="Instagram"></a>
-            <a href="https://www.facebook.com/veloztintas"><img src="https://www.svgrepo.com/show/521654/facebook.svg" class="social-icon" alt="Facebook"></a>
-          </div>
+
+          <button class="hamburger" id="openMenu" aria-label="Abrir menu">☰</button>
+          
         </div>
-        <button class="hamburger" id="openMenu">☰</button>
-      </div> 
-    </div> 
-    <div class="branco"> 
+      </div>
+      
+    </div>
+
+    <div class="branco">
       <nav class="nav-desktop">
-        <a href="/index.html">Home</a> 
+        <a  href="/index.html">Home</a>
         <a href="/index.html">História</a>
         <a class="here" href="/produtos/index.html">Produtos</a>
         <a href="/certificacoes/index.html">Certificações</a>
-        <a href="#">Downloads</a>
+        <a href="/donwloads/index.html">Downloads</a>
         <a href="/contato/index.html">Contato</a>
-        <a href="/lojaparceira/index.html">Loja parceira</a>
+        <a href="/index.html#lojaProxima">Loja parceira</a>
       </nav>
     </div>
-    <div class="page-indicator">
-      <div class="container">Produtos - Cimentados e pisos</div>
+  </div>
+      <div class="page-indicator">
+      <div class="container">Produtos - Cimentados e Pisos</div>
     </div>
   </header>
-
+  
   <aside class="menu-mobile" id="menuMobile">
     <nav class="nav-mobile">
       <a href="/index.html">Home</a>
       <a href="/index.html">História</a>
       <a href="/produtos/index.html">Produtos</a>
       <a href="/certificacoes/index.html">Certificações</a>
-      <a href="">Downloads</a>
+      <a href="/donwloads/index.html">Downloads</a>
       <a href="/contato/index.html">Contato</a>
-      <a href="/lojaparceira/index.html">Loja parceira</a>
+      <a href="/index.html#lojaProxima">Loja parceira</a>
     </nav>
   </aside>
 
@@ -1063,65 +1084,84 @@ defeitos decorrentes da má aplicação do produto.
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-strip"></div>
-    <div class="footer-main">
-      <div class="footer-col footer-col-logo">
-        <img class="footer-logo" src="/assets/img/width_550.png" alt="Logo Veloz">
-        <p class="footer-text">
-          Veloz Química Derivados de Petróleo e Solventes Ltda.
-          <br>
-          Av. Getúlio Vargas, s/n<br>
-          CNPJ: 04.051.523/0001-18 - I.E: 15 213765-3 <br>
-          Quim. Resp: Karine Cardoso C. Pastana <br>
-          CRQ: 06201025 - 6ª Região
-        </p>
-      </div>
+<footer class="ft">
 
-      <div class="footer-col footer-col-selos">
-        <div class="selos-top">
-          <img src="https://i.postimg.cc/RVb2DmtT/Isso-9001.png" alt="ISO 9001">
-          <img class="selo-quadrado" src="https://i.postimg.cc/Zn5DwsKX/SELO-ABRAFATI.png" alt="Selo ABRAFATI">
-        </div>
-        <div class="selos-middle">
-          <img src="selo-meio.png" alt="">
-          <img src="https://i.postimg.cc/XJwjmcX9/nopara.png" alt="Produzido no Pará">
-          <br>
-          <img class="ok" src="https://i.postimg.cc/3RVnZ8Vx/SAC-Veloz.png" alt="SAC Veloz">
-        </div>
-      </div>
+  <!-- Faixa roxa com corte diagonal (canto superior esquerdo) -->
+  <div class="ft-strip" aria-hidden="true"></div>
 
-      <div class="footer-col footer-col-menu">
-        <div class="menu-col">
-          <h4>Empresa</h4>
-          <ul>
-            <li><a href="/historia/index.html">História</a></li>
-            <li>Produtos</li>
-            <li>Certificações</li>
-            <li>Download</li>
-          </ul>
-        </div>
-        <div class="menu-col">
-          <h4>Contato</h4>
-          <ul>
-            <li>Fale conosco</li>
-            <li>Marketing</li>
-            <li>Comercial</li>
-            <li>Trabalhe conosco</li>
-          </ul>
-        </div>
-        <div class="menu-col">
-          <h4>Serviços</h4>
-          <ul>
-            <li>Área do Pintor</li>
-            <li>Loja parceira</li>
-            <li>Cálculo de tinta</li>
-            <li>Escolha a cor</li>
-          </ul>
-        </div>
-      </div>
+  <div class="ft-inner">
+
+    <!-- COLUNA 1 — LOGO + ENDEREÇO -->
+    <div class="ft-col ft-col--brand">
+      <a href="/index.html" class="ft-logo-link">
+        <img class="ft-logo" src="/assets/img/width_550.png" alt="Tintas Veloz">
+      </a>
+      <p class="ft-address">
+        Veloz Química, Derivados de Petróleo e Solventes Ltda.<br>
+        Av. Getúlio Vargas s/n - Begolândia - Benevides - Pará - CEP: 68795-000<br>
+        CNPJ:04051523/0001-18 - I.E.:15.213765-3
+      </p>
     </div>
-  </footer>
+
+    <!-- COLUNA 2 — SAC + PRODUZIDO NO PARÁ -->
+    <div class="ft-col ft-col--sac">
+      <img class="ft-sac" src="https://i.postimg.cc/3RVnZ8Vx/SAC-Veloz.png" alt="SAC Veloz - 91-3724-7100 - sac@tintasveloz.com.br">
+      <img class="ft-para" src="https://i.postimg.cc/XJwjmcX9/nopara.png" alt="Produzido no Pará">
+    </div>
+
+    <!-- COLUNA 3 — MENU -->
+    <nav class="ft-col ft-col--menu" aria-label="Rodapé">
+      <div class="ft-menu">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="/historia/index.html">História</a></li>
+          <li><a href="/produtos/index.html">Produtos</a></li>
+          <li><a href="/certificacoes/index.html">Certificações</a></li>
+          <li><a href="#">Downloads</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-menu">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="/contato/index.html">Fale conosco</a></li>
+          <li><a href="#">Marketing</a></li>
+          <li><a href="#">Comercial</a></li>
+          <li><a href="#">Trabalhe conosco</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-menu">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#">Área do Pintor</a></li>
+          <li><a href="/lojaparceira/index.html">Loja parceira</a></li>
+          <li><a href="#">Cálculo de tinta</a></li>
+          <li><a href="#">Escolha a cor</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- COLUNA 4 — REDES SOCIAIS (Instagram, Facebook, YouTube) -->
+    
+
+    <!-- COLUNA 5 — SELO DE QUALIDADE -->
+    <div class="ft-col ft-col--selo">
+      <img class="ft-selo" src="https://i.postimg.cc/Zn5DwsKX/SELO-ABRAFATI.png" alt="Programa Setorial da Qualidade - Tintas Imobiliárias - Abrafati">
+    </div>
+<div class="ft-col ft-col--social">
+      <a href="https://www.instagram.com/tintasveloz" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <img src="/assets/svg/instagram-icon-svgrepo-com.svg" alt="Instagram">
+      </a>
+      <a href="https://www.facebook.com/veloztintas" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <img src="https://www.svgrepo.com/show/521654/facebook.svg" alt="Facebook">
+      </a>
+      <a href="https://www.youtube.com/@Tintas_Veloz" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <img src="https://www.svgrepo.com/show/513089/youtube-168.svg" alt="YouTube">
+      </a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
 <script src="/assets/produt_model/produt.js"></script>
