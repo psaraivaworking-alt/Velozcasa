@@ -1520,3 +1520,25 @@ button.vm-shape:focus-visible {
     animation: none !important;
   }
 }
+/* "Para cada ambiente, uma solução": 15px a mais em cima e embaixo.
+   O espaço fica em cada cena, para entrar na altura que o home.js calcula. */
+.vm-scene {
+  min-height: 490px;
+  padding-block: 85px;
+}
+
+@media (max-width: 900px) {
+  .vm-scene,
+  .vm-scene--3 { min-height: 0; }
+
+  /* as cenas 2 e 3 já tinham 46px embaixo, para o botão Voltar */
+  .vm-scene--2,
+  .vm-scene--3 { padding-bottom: 61px; }
+
+
+  .vm-scene {
+  min-height: 350px;
+  padding-block: 20px;
+  padding-top: 0px;
+}
+}
