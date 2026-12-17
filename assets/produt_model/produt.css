@@ -1875,10 +1875,13 @@ textarea {
   --ft-ink: #2b2b30;
   --ft-gray: #8a8a90;
 
+  /* margem interna igual à antiga (90% da tela, máx. 1200px) */
+  --ft-lado: max(5%, calc((100% - 1200px) / 2));
+
   position: relative;
-  width: 90%;
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
+  padding-inline: var(--ft-lado);
   background: #fff;
   color: var(--ft-ink);
 }
@@ -1909,11 +1912,12 @@ textarea {
   position: absolute;
   top: 0;
   left: 0;
-  width: 21%;
+  --ft-fracao: .21;
+  width: calc(var(--ft-lado) + (100% - 2 * var(--ft-lado)) * var(--ft-fracao));
   height: 52px;
   background: var(--ft-roxo);
-  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
-  -webkit-clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 30px) 100%, 0 100%);
+  -webkit-clip-path: polygon(0 0, 100% 0, calc(100% - 30px) 100%, 0 100%);
 }
 
 /* ---------- Grade principal (proporções do PDF) ---------- */
@@ -2036,7 +2040,7 @@ textarea {
 
 @media (max-width: 1000px) {
 
-  .ft-strip { width: 34%; }
+  .ft-strip { --ft-fracao: .34; }
 
   .ft-inner {
     grid-template-columns: 1fr 1fr;
@@ -2071,7 +2075,7 @@ textarea {
 
 @media (max-width: 600px) {
 
-  .ft-strip { width: 46%; height: 46px; }
+  .ft-strip { --ft-fracao: .46; height: 46px; }
 
   .ft-inner { grid-template-columns: 1fr; }
 
@@ -2080,3 +2084,145 @@ textarea {
   .ft-col--selo { order: 5; }
 }
 
+/* =========================================================================
+   ABAS NA LATERAL (o restante da página continua igual)
+   ========================================================================= */
+.texto-produto-2 {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+}
+
+.texto-produto-2 > .opcoes {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0;
+}
+
+/* todos os botões do mesmo tamanho */
+.texto-produto-2 > .opcoes button {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.25;
+  border-radius: 6px;
+}
+
+/* Todas as abas ocupam o mesmo lugar: a altura é sempre a da maior.
+   O :is(..., #x) só serve para vencer as regras antigas de #c2, #c3 e #c4. */
+.texto-produto-2 > :is(.conteudo, #x) {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  position: relative;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.texto-produto-2 > :is(.conteudo, #x).ativo {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity .3s ease;
+}
+.texto-produto-2 > #c2.conteudo {
+  display: flex;
+  padding-top: 0;
+}
+#c6:not(.ativo) .gp-painel { visibility: hidden; }
+#c5:not(.ativo) #calcResultado { display: none !important; }
+#c6 .gp,
+.calc-container { margin-top: 0; }
+
+/* Guia de Pintura: se a coluna for estreita, a lista vai para cima do texto */
+#c6 { container-type: inline-size; }
+@container (min-width: 481px) and (max-width: 640px) {
+  #c6 .gp { padding: 14px; }
+  #c6 .gp-corpo { grid-template-columns: 190px minmax(0, 1fr); }
+  #c6 .gp-paineis { padding: 14px 12px 14px 28px; }
+  #c6 .gp-cartoes { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 480px) {
+  #c6 .gp { padding: 16px; }
+  #c6 .gp-corpo { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #c6 .gp-indicador { display: none; }
+  #c6 .gp-item { border-radius: 8px; }
+  #c6 .gp-item.ativo,
+  #c6 .gp-item.ativo:hover { background: var(--roxo-veloz); }
+  #c6 .gp-paineis { border-radius: 12px; padding: 18px; }
+  #c6 .gp-cartoes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Celular: não cabe menu do lado, então os botões ficam em 2 colunas em cima */
+@media (max-width: 600px) {
+  .texto-produto-2 { grid-template-columns: minmax(0, 1fr); }
+
+  .texto-produto-2 > .opcoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 14px;
+  }
+  .texto-produto-2 > .opcoes button { text-align: center; }
+
+  .texto-produto-2 > :is(.conteudo, #x) {
+    grid-column: 1;
+    grid-row: 2;
+    display: none;
+  }
+  .texto-produto-2 > :is(.conteudo, #x).ativo { display: block; }
+  .texto-produto-2 > #c2.conteudo:not(.ativo) { display: none; }
+  .texto-produto-2 > #c2.conteudo.ativo { display: flex; }
+}
+
+/* o texto de segurança é longo: rola dentro da caixa, para não esticar todas as abas */
+@media (min-width: 601px) {
+  #c6 #gp7 .gp-destaque {
+    max-height: 380px;
+    overflow-y: auto;
+  }
+}
+
+/* Celular: as 20 cores numa grade única, maiores, em 2 colunas */
+@media (max-width: 600px) {
+  .texto-produto-2 > #c2.conteudo.ativo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px 12px;
+  }
+
+  /* desfaz os dois blocos separados, para todas as cores seguirem a mesma grade */
+  #c2 .cores-destaque-container,
+  #c2 .coluna-cores-topo,
+  #c2 .linha-topo,
+  #c2 .grade-cores-geral { display: contents; }
+
+  #c2 .imagem-lateral-cores {
+    grid-column: 1 / -1;
+    order: -1;
+    justify-content: center;
+  }
+
+  #c2 .cor-item { padding: 0; gap: 6px; }
+
+  #c2 .quadrado-cor {
+    width: 100%;
+    height: 80px;
+    margin: 0;
+    border-radius: 8px;
+  }
+
+  #c2 .cor-item span {
+    max-width: none;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+}

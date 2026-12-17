@@ -297,10 +297,13 @@ main { flex: 1; }
   --ft-ink: #2b2b30;
   --ft-gray: #8a8a90;
 
+  /* margem interna igual à antiga (90% da tela, máx. 1200px) */
+  --ft-lado: max(5%, calc((100% - 1200px) / 2));
+
   position: relative;
-  width: 90%;
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
+  padding-inline: var(--ft-lado);
   background: #fff;
   color: var(--ft-ink);
 }
@@ -331,11 +334,12 @@ main { flex: 1; }
   position: absolute;
   top: 0;
   left: 0;
-  width: 21%;
+  --ft-fracao: .21;
+  width: calc(var(--ft-lado) + (100% - 2 * var(--ft-lado)) * var(--ft-fracao));
   height: 52px;
   background: var(--ft-roxo);
-  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
-  -webkit-clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 30px) 100%, 0 100%);
+  -webkit-clip-path: polygon(0 0, 100% 0, calc(100% - 30px) 100%, 0 100%);
 }
 
 /* ---------- Grade principal (proporções do PDF) ---------- */
@@ -458,7 +462,7 @@ main { flex: 1; }
 
 @media (max-width: 1000px) {
 
-  .ft-strip { width: 34%; }
+  .ft-strip { --ft-fracao: .34; }
 
   .ft-inner {
     grid-template-columns: 1fr 1fr;
@@ -493,7 +497,7 @@ main { flex: 1; }
 
 @media (max-width: 600px) {
 
-  .ft-strip { width: 46%; height: 46px; }
+  .ft-strip { --ft-fracao: .46; height: 46px; }
 
   .ft-inner { grid-template-columns: 1fr; }
 
@@ -501,4 +505,3 @@ main { flex: 1; }
 
   .ft-col--selo { order: 5; }
 }
-

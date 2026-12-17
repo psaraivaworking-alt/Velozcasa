@@ -1,4 +1,3 @@
-
 /* =========================================================================
    home.css — novo <main> da home (Tintas Veloz)
    Tudo escopado em .vm-main, então não mexe em header, menu mobile e footer.
@@ -11,6 +10,9 @@
   --vm-card: #e4e4e8;
   --vm-ease: cubic-bezier(.22, 1, .36, 1);
   --vm-pop: cubic-bezier(.34, 1.56, .64, 1);
+  /* espaço lateral: as cores vão até a borda, o conteúdo fica onde estava
+     (90% da tela, no máximo 1200px) */
+  --lado: max(5%, calc((100% - 1200px) / 2));
 }
 
 .vm-main,
@@ -34,10 +36,9 @@
    ========================================================================= */
 
 .vm-hero {
-  width: 90%;
-  max-width: 1200px;
+  width: 100%;
   /* 155px = referência da altura do header fixo */
-  margin: 134px auto 0;
+  margin: 134px 0 0;
 }
 
 .vm-hero__viewport {
@@ -139,14 +140,14 @@
    ========================================================================= */
 
 .vm-ambientes {
-  width: 90%;
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
 }
 
 .vm-stage {
   position: relative;
   display: grid;
+  padding-inline: var(--lado);
   background: var(--vm-card);
   border-radius: 0;
   overflow: hidden;
@@ -486,7 +487,7 @@ button.vm-shape:focus-visible {
 
 .vm-back {
   position: absolute;
-  right: 26px;
+  right: calc(var(--lado) + 26px);
   bottom: 10px;
   z-index: 6;
   padding: 6px 4px;
@@ -512,11 +513,10 @@ button.vm-shape:focus-visible {
 @media (max-width: 900px) {
 
   .vm-hero {
-  width: 90%;
-  max-width: 1200px;
-  /* 155px = referência da altura do header fixo */
-  margin: 85px auto 0;
-}
+    width: 100%;
+    /* 155px = referência da altura do header fixo */
+    margin: 85px 0 0;
+  }
 
   .vm-hero__viewport {
     aspect-ratio: 2.4 / 1;
@@ -570,7 +570,7 @@ button.vm-shape:focus-visible {
   }
 
   .vm-back {
-    right: 18px;
+    right: calc(var(--lado) + 18px);
     bottom: 8px;
   }
 
@@ -662,10 +662,10 @@ button.vm-shape:focus-visible {
   --vc-pop: cubic-bezier(.34, 1.56, .64, 1);
   --vc-pad: clamp(22px, 4vw, 48px); /* margem lateral interna */
   --vc-right: 4.5%;                 /* margem direita da foto / quadro */
+  --lado: max(5%, calc((100% - 1200px) / 2));
 
-  width: 90%;
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
 }
 
 .vc,
@@ -707,6 +707,7 @@ button.vm-shape:focus-visible {
 .vc-stage {
   position: relative;
   display: grid;
+  padding-inline: var(--lado);
   overflow: hidden;
   color: #fff;
   background-color: var(--vc-bg);
@@ -750,7 +751,7 @@ button.vm-shape:focus-visible {
   position: absolute;
   z-index: 5;
   top: clamp(30px, 4.3vw, 52px);
-  left: var(--vc-pad);
+  left: calc(var(--lado) + var(--vc-pad));
   pointer-events: none;
 }
 
@@ -815,7 +816,7 @@ button.vm-shape:focus-visible {
   position: absolute;
   z-index: 5;
   top: clamp(18px, 2.2vw, 26px);
-  right: var(--vc-right);
+  right: calc(var(--lado) + (100% - 2 * var(--lado)) * .045);
   font-size: clamp(14px, 1.55vw, 20px);
   font-weight: 300;
   letter-spacing: -.2px;
@@ -1373,7 +1374,7 @@ button.vm-shape:focus-visible {
 .vc-back {
   position: absolute;
   z-index: 6;
-  right: var(--vc-right);
+  right: calc(var(--lado) + (100% - 2 * var(--lado)) * .045);
   bottom: 14px;
   padding: 4px 2px;
   font-size: clamp(15px, 1.4vw, 18px);
@@ -1454,12 +1455,14 @@ button.vm-shape:focus-visible {
   .vc-catalog {
     top: auto;
     right: auto;
-    left: var(--vc-pad);
+    left: calc(var(--lado) + var(--vc-pad));
     top: 92px;
     font-size: 14px;
   }
 
   .vc-side { padding-top: 124px; }
+
+  .vc-back { right: calc(var(--lado) + var(--vc-right)); }
 }
 
 /* =========================================================================
